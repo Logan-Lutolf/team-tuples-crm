@@ -1,14 +1,11 @@
-import { DashboardTable } from '@/components/records/dashboard-table'
 import { PageActionLink } from '@/components/records/page-action-link'
-import { RecordLink } from '@/components/records/record-link'
-import Link from 'next/link'
 import { or } from '@prisma/orm-postgres/orm-client'
 import { db } from '@/prisma/db'
-import { Search } from '@/components/custom/searches/search'
-import { Suspense } from 'react'
-import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { Trash } from 'lucide-react'
+import { Plus, Trash } from 'lucide-react'
 import { MunicipalityTableContainer } from './municipality-table-container'
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
+import { AddMunicipalityForm } from './add-municipality-form'
 
 export default async function MunicipalitiesPage({ searchParams }: { searchParams?: Promise<{ search?: string; page?: string }> }) {
     const params = await searchParams
@@ -21,7 +18,12 @@ export default async function MunicipalitiesPage({ searchParams }: { searchParam
     const rows = result.slice(0, 20)
     const href = (page: number) => `/municipalities?${new URLSearchParams({ search, page: String(page) })}`
     return <div className="m-10 flex min-w-0 flex-1 flex-col gap-4">
-        <PageActionLink href="/create/municipalities" fullWidth>Add a Municipality</PageActionLink>
+        <Dialog>
+            <DialogTrigger render={<Button><Plus/> Add a Municipality</Button>} />
+            <DialogContent>
+                <AddMunicipalityForm/>
+            </DialogContent>
+        </Dialog>
 
         <MunicipalityTableContainer/>
     </div>
