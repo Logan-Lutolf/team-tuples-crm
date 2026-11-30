@@ -133,8 +133,10 @@ export default async function RecordPage({ params }: { params: Promise<{ type: s
             
             content = <BranchDetailsPage branch={branch} employees={employees} contacts={contacts} />
         } else if (type === 'programs') {
-            
-            content = <ProgramDetailsPage />
+            const program = await db.orm.public.Program.where({id: id}).first()
+            if (!program) return
+
+            content = <ProgramDetailsPage program={program} />
         } else if (type === 'municipalities') {
             const municipality = await db.orm.public.Municipality.where({id: id}).first()
             const municipalityPrograms = await db.orm.public.MunicipalityPrograms.where({municipalityId: id}).all().toArray()

@@ -56,8 +56,7 @@ const configs: {[K in EntityType]:  Config<LoadedMap[K]>} = {
         update: updateParticipationNameAndType // change this later
     },
     program: {
-        getName: p => p.name,
-        getSubtitle: p => p.description ?? "No description.",
+        getName: p => p.name ?? "Unknown Program",
         update: updateProgram
     },
     municipality: {
