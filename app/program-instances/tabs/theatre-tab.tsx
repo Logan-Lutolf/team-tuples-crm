@@ -10,15 +10,11 @@ import { AddTheatreForm } from "../forms/add-theatre-form";
 export function TheatreTab({data}: {data: Participation[]}) {
     return (
         <div className="flex flex-col gap-4 mt-4">
-            <div className="flex flex-row justify-between">
-                <div className="w-1/2">
-                    <Search placeholder={"Search Theatre Program Participations"} />
-                </div>
-                
+            <div className="flex flex-row justify-end">
                 <AddTheatreForm/>
             </div>
             
-            <DataTable columns={columns} data={data}/>
+            <DataTable columns={columns} data={data} dataType="Memory of Nations Theatre participations"/>
         </div>
     )
 }
