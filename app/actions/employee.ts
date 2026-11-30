@@ -3,6 +3,8 @@
 import { db } from "@/prisma/db"
 import { revalidatePath } from "next/cache"
 import { RoleTypes } from "../types"
+import z from "zod"
+import { redirect } from "next/navigation"
 
 export async function searchEmployees(query: string) {
     const q = query.trim().toLowerCase()
@@ -20,10 +22,20 @@ export async function searchEmployees(query: string) {
 
 
 // OTP feature endpoint
+const newPasswordSchema = z.object({
+    userId: z.string().nonempty(),
+    newPassword: z.string().nonempty(),
+    confirmPassword: z.string().nonempty()
+})
+
 export async function changePassword(formData: FormData) {
-    const userId = formData.get("employee-id") as string
-    const newPassword = formData.get("new-password") as string
-    const confirmPassword = formData.get("confirm-password") as string
+
+    const parsed = newPasswordSchema.safeParse(Object.fromEntries(formData))
+    if (parsed.data == undefined) return {success: "Error", message: "Failed to change password: Try again."}
+
+    const {userId, newPassword, confirmPassword} = parsed.data
+
+    console.log("NEW PASSWORD: " + newPassword)
 
     if (newPassword !== confirmPassword) 
         return {success: false, message: "Passwords do not match."}
@@ -34,7 +46,6 @@ export async function changePassword(formData: FormData) {
             .update({password: newPassword, mustChangePassword: false})
 
             if (employee) {
-                revalidatePath("/dashboard")
                 return {success: "Success", message: "Password changed successfully."}
             }
             else

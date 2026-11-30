@@ -14,7 +14,7 @@ export function OtpForm({employeeId}: {employeeId: number}) {
     async function handleSubmit(formData: FormData) {
         const result = await changePassword(formData)
         
-        if (result.success === "success"){
+        if (result.success === "Success"){
             showToast("Success", result.message, "success")
             redirect("/dashboard")
         } 
@@ -24,19 +24,19 @@ export function OtpForm({employeeId}: {employeeId: number}) {
     return (    
             <form action={handleSubmit} className="flex flex-col gap-4 w-full">
                 <Field>
-                    <Input hidden value={employeeId} name="employee-id"/>
+                    <Input hidden value={employeeId} name="userId"/>
                 </Field>
                 <Field>
                     <FieldLabel>Enter a new password: </FieldLabel>
                     <Input 
-                        name="new-password"
+                        name="newPassword"
                         type="password"
                     />
                 </Field>
                 <Field>
                     <FieldLabel>Confirm new password:</FieldLabel>
                     <Input 
-                        name="confirm-password"
+                        name="confirmPassword"
                         type="password"
                     />
                 </Field>
