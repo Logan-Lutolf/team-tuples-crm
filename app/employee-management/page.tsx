@@ -24,7 +24,6 @@ export default async function EmployeeManagementPage(
                     <AddEmployeeForm />
                 </DialogContent>
             </Dialog>
-            <Search placeholder={""}/>
 
             <div className="min-w-0 overflow-auto">
                 <Suspense key={search} fallback={<SkeletonTable />}>
