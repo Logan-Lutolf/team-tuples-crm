@@ -23,6 +23,7 @@ interface DataTableProps<TData extends RowData> {
     data: TData[]
     paginationEnabled?: boolean
     visibleRows?: number
+    dataType?: string
 }
 
 const ROW_HEIGHT_REM = 2.75  
@@ -32,7 +33,8 @@ export function DataTable<TData extends RowData>({
     columns,
     data,
     paginationEnabled = true,
-    visibleRows
+    visibleRows,
+    dataType
 }: DataTableProps<TData>) {
     const [columnVisibility, setColumnVisibility] = React.useState<ColumnVisibilityState>({})
     const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
@@ -72,7 +74,7 @@ export function DataTable<TData extends RowData>({
                 /> */}
                 <Input
                     id="name-filter"
-                    placeholder="Search contacts by name..."
+                    placeholder={`Search ${dataType ?? ""}...`}
                     value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
                     onChange={(event) =>
                         table.getColumn("name")?.setFilterValue(event.target.value)
