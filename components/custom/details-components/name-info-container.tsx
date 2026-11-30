@@ -4,7 +4,6 @@ import "server-only"
 import { db } from "@/prisma/db"
 import { canEdit } from "@/lib/auth"
 import { NameInfo } from "./name-info"
-import type { Branch, Organization, Person, PersonRoles, PersonWithRole } from "@/app/types"
 import { EntityType, LoadedMap, RawMap } from "./name-info-types"
 
 
@@ -20,6 +19,8 @@ const loaders: { [K in EntityType]: (obj: RawMap[K]) => Promise<LoadedMap[K]> } 
     org: async (o) => o,
     branch: async (b) => b,
     participation: async (p) => p,
+    program: async (p) => p,
+    municipality: async (m) => m
 }
 
 export async function NameInfoContainer<K extends EntityType>({

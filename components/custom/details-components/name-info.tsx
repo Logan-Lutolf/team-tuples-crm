@@ -1,6 +1,6 @@
 "use client"
 
-import { Branch, CONTACT_TYPES, ORG_TYPES, Organization, PersonWithRole, PROGRAM_TYPES } from "@/app/types";
+import { CONTACT_TYPES, ORG_TYPES } from "@/app/types";
 import { Pencil, Save, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../ui/button";
@@ -8,11 +8,13 @@ import { Input } from "../../ui/input";
 import { Field } from "../../ui/field";
 import { CustomSelect } from "../custom-dropdowns";
 import { updateNameAndRole } from "@/app/actions/person";
-import { camelCaseIt, displayResult, showToast } from "@/lib/utils";
+import { camelCaseIt, displayResult } from "@/lib/utils";
 import { updateOrg } from "@/app/actions/organization";
 import { updateBranch } from "@/app/actions/branches";
 import { EntityType, LoadedMap } from "./name-info-types";
 import { updateParticipationNameAndType } from "@/app/actions/participation";
+import { updateProgram } from "@/app/actions/program";
+import { updateMunicipality } from "@/app/actions/municipality";
 
 
 // Registry & Strategy Pattern for generic components!!!!!
@@ -53,6 +55,14 @@ const configs: {[K in EntityType]:  Config<LoadedMap[K]>} = {
         getSubtitle: p => p.programType? camelCaseIt(p.programType) : "Unkown Program Type",
         update: updateParticipationNameAndType // change this later
     },
+    program: {
+        getName: p => p.name ?? "Unknown Program",
+        update: updateProgram
+    },
+    municipality: {
+        getName: m => m.name,
+        update: updateMunicipality
+    }
 }
 
 
@@ -110,3 +120,4 @@ export function NameInfo<K extends EntityType>({type, obj, editPermission}: {
         )
     }
 }
+

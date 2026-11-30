@@ -7,8 +7,11 @@ import { db } from '@/prisma/db'
 import { Search } from '@/components/custom/searches/search'
 import { Suspense } from 'react'
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
-import { Trash } from 'lucide-react'
+import { Plus, Trash } from 'lucide-react'
 import { ProgramTableContainer } from './program-table-container'
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
+import { AddProgramForm } from './add-program-form'
 
 export default async function ProgramsPage({ searchParams }: { searchParams?: Promise<{ search?: string; page?: string }> }) {
     const params = await searchParams
@@ -23,7 +26,13 @@ export default async function ProgramsPage({ searchParams }: { searchParams?: Pr
     
     
     return <div className="m-10 flex min-w-0 flex-1 flex-col gap-4">
-        <PageActionLink href="/create/programs" fullWidth>Add a Program</PageActionLink>
+        {/* <PageActionLink href="/create/programs" fullWidth>Add a Program</PageActionLink> */}
+        <Dialog>
+            <DialogTrigger render={<Button><Plus/> Add a Program</Button>}/>
+            <DialogContent>
+                <AddProgramForm/>
+            </DialogContent>
+        </Dialog>
         
         <ProgramTableContainer/>
     </div>
