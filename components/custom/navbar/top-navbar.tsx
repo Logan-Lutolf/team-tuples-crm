@@ -2,7 +2,7 @@
 
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger } from "../../ui/navigation-menu"
 import { Avatar, AvatarImage, AvatarFallback } from "../../ui/avatar"
-import { HelpCircle, LogOut, Settings, SettingsIcon } from "lucide-react"
+import { HelpCircle, LogOut, RefreshCcw, Settings, SettingsIcon } from "lucide-react"
 import { logout } from "@/app/actions/login"
 import { useState } from "react"
 import { Dialog, DialogTrigger } from "../../ui/dialog"
@@ -87,6 +87,10 @@ export function TopNavbar({employee, person}: TopNavbarProps) {
             >
               <SettingsIcon/>
               Settings
+            </NavigationMenuLink>
+            <NavigationMenuLink className="flex flex-row gap-2 cursor-pointer" href="/updates">
+              <RefreshCcw/>
+              Updates
             </NavigationMenuLink>
             <NavigationMenuLink onClick={logout} className="flex flex-row gap-2 cursor-pointer">
               <LogOut/>
