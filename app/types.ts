@@ -15,6 +15,7 @@ export type Employee = Scalars<Models.public_Employee>
 
 export type Person = Scalars<Models.public_Person>
 export type Program = Scalars<Models.public_Program>
+export type Municipality = Scalars<Models.public_Municipality>
 
 
 export type RoleTypes = Scalars<Models.public_Employee>["role"]
