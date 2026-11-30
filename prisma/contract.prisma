@@ -206,7 +206,6 @@ model Municipality {
   mayor String
 
   program MunicipalityPrograms[]
-
 }
 
 model MunicipalityPrograms {

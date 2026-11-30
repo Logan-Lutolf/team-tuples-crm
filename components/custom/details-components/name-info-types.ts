@@ -1,4 +1,4 @@
-import type { Branch, Organization, Participation, Person, PersonWithRole } from "@/app/types"
+import type { Branch, Municipality, Organization, Participation, Person, PersonWithRole, Program } from "@/app/types"
 
 // Defines type of entities that might be loaded into this component
 // Says "if the key is 'person', the object type is PersonWithRole"
@@ -8,6 +8,8 @@ export type RawMap = {
     org: Organization
     branch: Branch
     participation: Participation
+    program: Program
+    municipality: Municipality
 }
 
 // List of valid keys for this react component
@@ -16,6 +18,8 @@ export type LoadedMap = {
     org: Organization
     branch: Branch
     participation: Participation
+    program: Program
+    municipality: Municipality
 }
 
 export type EntityType = keyof RawMap

@@ -1,9 +1,8 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { getMunicipalityDetails } from '@/app/municipalities/actions'
 import { timeDetails } from '@/lib/detail-timing'
 import { isRecordType } from '@/lib/record-links'
-import { MunicipalityPageContent } from '@/app/municipalities/municipality-page-content'
+import { MunicipalityDetailsPage } from '../../pages/municipality-details-page'
 import { OrganizationDetailsPage } from '@/app/details/pages/organization-details-page'
 import { db } from '@/prisma/db'
 import { PersonDetailsPage } from '../../pages/person-details-page'
@@ -137,8 +136,25 @@ export default async function RecordPage({ params }: { params: Promise<{ type: s
             
             content = <ProgramDetailsPage />
         } else if (type === 'municipalities') {
-            const details = await loadRecord('municipalities', () => getMunicipalityDetails(id))
-            content = <MunicipalityPageContent key={id} municipality={details.municipality} mode="view" initialDetails={details} />
+            const municipality = await db.orm.public.Municipality.where({id: id}).first()
+            const municipalityPrograms = await db.orm.public.MunicipalityPrograms.where({municipalityId: id}).all().toArray()
+
+            if (!municipalityPrograms) return
+
+            const programIds = [
+                ...new Set(municipalityPrograms.map((i) => i.programId).filter((x): x is number => x != null)),
+            ]
+
+            const results = await Promise.all(
+                programIds.map((programId) =>
+                    db.orm.public.Program.where({ id: programId }).first()
+                )
+            )
+            const programs = results.filter((p) => p !== null)
+
+            if (!municipality || !programs) return
+
+            content = <MunicipalityDetailsPage municipality={municipality} programs={programs}/>
         } else if (type === 'participations') {
 
             const participation = await db.orm.public.Participation.where({id: id}).first()
