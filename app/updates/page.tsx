@@ -11,41 +11,51 @@ export default function UpdatesPage() {
                     <AccordionTrigger>25/11/2026</AccordionTrigger>
                     <AccordionContent>
                         <h3 className="underline">Update Panel:</h3>
-                        <p>The dashboard now has this simple update section. We will use this to notify you all of any changes we make.
-                            <br/>
-                            That way, if you are coming back to test the app after some time, you'll know what's new!
-                        </p>
+                        <ul className="list-disc pl-5 marker:text-black">
+                            <li>Dashboard has simple update section (DEPRECATED)</li>
+                        </ul>
+                        <br/>
                     
                         <h3 className="underline">Branches:</h3>
-                        <p>The branch page no longer has a table. Instead, it displays a grid of all nine branches.
-                            <br/>
-                            If you click a branch, it will take you to the details page for that branch.
-                        </p>
-                        
-                        <h3 className="underline">Column Visibility:</h3>
-                        <p>You can now select which columns you'd like to see in a given data table!
-                            <br/>
-                            Let us know if you want us to add specific columns to any given table.
-                        </p>
-                        
-                        <h3 className="underline">Table Filtering/Search:</h3>
-                        <p>Optimized table search by using the built-in table feature rather than a search query.
-                            <br/>
-                            We will be adding more options to search by, such as email, phone, etc.
-                        </p>
+                        <ul className="list-disc pl-5 marker:text-black">
+                            <li>Branch page no longer has a table.</li>
+                            <li>Page consists of a grid containing links to each branch's page</li>
+                        </ul>
+                        <br/>
+
+                        <h3 className="underline">Table Changes:</h3>
+                        <ul className="list-disc pl-5 marker:text-black">
+                            <li>You can now select which columns you'd like to see in a given data table!</li>
+                            <li>Optimized table search by using the built-in table feature rather than a search query. </li>
+                            <li>Let us know if you want more filtering or column visibility options.</li>
+                        </ul>
+                        <br/>
                         
                         <h3 className="underline">Organization Page:</h3>
-                        <p>Converted organization page and respective table to the correct type of data table.</p>
+                        <ul className="list-disc pl-5 marker:text-black">
+                            <li>Converted organization page table to standardized version of the data table</li>
+                        </ul>
                     </AccordionContent>
                 </AccordionItem>
                 <AccordionItem>
                     <AccordionTrigger>30/11/2026</AccordionTrigger>
                     <AccordionContent>
                         <h3 className="underline">OTP Fixes:</h3>
-                        <p>The OTP changing form should now change your password correctly, and immediately redirect you to the dashboard page on success.</p>
+                        <ul className="list-disc pl-5 marker:text-black">
+                            <li>OTP form should now change password correctly</li>
+                            <li>On form submission, you will be redirected to the dashboard immediately.</li>
+                        </ul>
+                        <br/>
+                        
+                        <h3 className="underline">Programs and Municipalities</h3>
+                        <ul className="list-disc pl-5 marker:text-black">
+                            <li>New creation forms/dialogs</li>
+                            <li>Detail pages implemented (programs needs tables though)</li>
+                            <li>Fixed deletion bugs for these types</li>
+                            <li>Converted page tables to our standardized DataTable component, improving functionality</li>
+                            <li>Updated database endpoints</li>
+                        </ul>
 
-                        <h3 className="underline">Program and Municipality Tables:</h3>
-                        <p>Both of these pages have had their tables converted to the standard data table component we use. Now all tables work exactly the same site-wide.</p>
                     </AccordionContent>
                 </AccordionItem>
             </Accordion>
