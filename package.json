@@ -17,11 +17,13 @@
     "smartemailing:sync": "node --env-file-if-exists=.env.local scripts/sync-smartemailing.mjs",
     "email-tracking:sync": "node --env-file-if-exists=.env.local scripts/sync-cc-mailbox.mjs",
     "email-tracking:check": "node --env-file-if-exists=.env.local scripts/sync-cc-mailbox.mjs --check",
-    "test:email": "node --test tests/email/contacts.test.mjs tests/email/smartemailing-scheduler.test.mjs tests/email/microsoft365-connector.test.mjs",
-    "test:email:integration": "node --test tests/email/features.integration.mjs"
+    "test:email": "node --test tests/email/contacts.test.mjs tests/email/smartemailing-scheduler.test.mjs tests/email/google-workspace-connector.test.mjs tests/email/gmail-authorization.test.mjs",
+    "test:email:integration": "node --test tests/email/features.integration.mjs",
+    "email-tracking:authorize": "node --env-file-if-exists=.env.local scripts/authorize-gmail.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
     "@prisma/orm-postgres": "8.0.0-rc.17",
     "@tanstack/react-form": "^1.33.5",
     "@tanstack/react-table": "^9.3.1",

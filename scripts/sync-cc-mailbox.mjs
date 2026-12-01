@@ -1,12 +1,13 @@
-import { microsoft365TrackingSettings, mailboxStatePaths, syncMicrosoft365Mailbox } from '../lib/microsoft365-cc-connector.mjs';
+import { googleTrackingSettings, mailboxStatePaths, syncGoogleMailbox } from '../lib/google-workspace-cc-connector.mjs';
 
 try {
-    const settings = microsoft365TrackingSettings();
+    const settings = googleTrackingSettings();
     if (process.argv.includes('--check')) {
         console.log(JSON.stringify({ mailbox: settings.mailbox, crmEndpoint: settings.endpoint,
-            cursorFile: mailboxStatePaths(settings).state, note: 'Configuration syntax checked; Microsoft permissions and mailbox delivery have not been tested.' }));
+            progressFile: mailboxStatePaths(settings).state, authorizationFile: mailboxStatePaths(settings).credentials,
+            note: 'Configuration syntax checked; Google authorization, administrator rules and delivery have not been tested.' }));
     } else {
-        const result = await syncMicrosoft365Mailbox(settings);
+        const result = await syncGoogleMailbox(settings);
         console.log(JSON.stringify(result));
         if (result.more) { console.error('Mailbox import still has more pages. Run the job again.'); process.exitCode = 1; }
     }

@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { currentEmployee } from '@/lib/current-employee'
 import { db } from '@/prisma/db'
 
-const recordTypes = ['Program instance', 'Program', 'Branch', 'Municipality', 'Organization', 'Employee']
+const recordTypes = ['Program instance', 'Program', 'Branch', 'Municipality', 'Organization', 'Employee', 'School contact']
 const dateFormat = new Intl.DateTimeFormat('en-GB', {
     dateStyle: 'medium',
     timeStyle: 'medium',
