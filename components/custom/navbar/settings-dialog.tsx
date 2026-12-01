@@ -1,5 +1,6 @@
 "use client"
 
+import { useTheme } from "next-themes";
 import { Avatar, AvatarFallback, AvatarImage } from "../../ui/avatar";
 import { DialogContent, DialogHeader } from "../../ui/dialog";
 import { Input } from "../../ui/input";
@@ -9,7 +10,9 @@ import { nameInitials, showToast } from "@/lib/utils";
 import { Separator } from "../../ui/separator";
 import { Employee, Person } from "@/app/types";
 import { Attachment, AttachmentContent, AttachmentMedia } from "@/components/ui/attachment";
-import { ImageIcon } from "lucide-react";
+import { ImageIcon, Moon, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Switch } from "@/components/ui/switch";
 
 
 
@@ -21,6 +24,17 @@ interface SettingsDialogProps {
 export function SettingsDialog({employee, person}: SettingsDialogProps) {
     const router = useRouter()
     
+    const { resolvedTheme, setTheme } = useTheme()
+    const [mounted, setMounted] = useState(false)
+
+    useEffect(() => setMounted(true), [])
+
+    const isDark = mounted && resolvedTheme === "dark"
+
+    function handleThemeChange(checked: boolean) {
+        setTheme(checked ? "dark" : "light")
+    }
+
     async function handleSubmit(formData: FormData) {
         const file = formData.get("img")
         if (file instanceof File && file.size > 3_000_000) {
@@ -71,7 +85,13 @@ export function SettingsDialog({employee, person}: SettingsDialogProps) {
 
                 <Separator orientation="vertical"/>
 
-                
+                <div className="flex flex-col gap-2 items-center justify-start">
+                    {isDark ?  <Moon/> : <Sun/>}
+                    <Switch
+                        defaultChecked={isDark}
+                        onCheckedChange={handleThemeChange}
+                    />
+                </div>
 
             </div>
         </DialogContent>
