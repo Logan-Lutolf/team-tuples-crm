@@ -7,6 +7,7 @@ import "./globals.css";
 import { ToastProvider, Toaster } from "@/components/ui/toast";
 import { TopNavbarContainer } from "@/components/custom/navbar/top-navbar-container";
 import { NavbarGate } from "@/components/custom/navbar/navbar-gate";
+import { ThemeProvider } from "next-themes";
 
 
 const geistSans = Geist({
@@ -33,7 +34,8 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${inter.variable} h-full antialiased`}>    
-      <body className="min-h-full flex bg-var(--background-primary)">  
+      <body className="min-h-full flex bg-var(--background-primary)">
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>  
         <ToastProvider>
           <div className="flex min-w-0 flex-1 flex-col">  
             <div className="w-full">
@@ -47,6 +49,7 @@ export default function RootLayout({
             <Toaster />
           </div>
         </ToastProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

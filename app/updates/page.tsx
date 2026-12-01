@@ -61,6 +61,33 @@ export default function UpdatesPage() {
                             <li>Created new endpoint for changing employee name and role.</li>
                             <li>Selection list for editing employee roles now renders employee roles rather than contact roles.</li>
                         </ul>
+                        <br/>
+
+                        <h3 className="underline">CC Tracking:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>CC the CRM tracking address in your outgoing emails to have them tracked and logged in the contact history of any matches.</li>
+                            <li>Click Email and then View all emails to see who sent which tracked email and when, as well as to whom.</li>
+                        </ul>
+                        <br/>
+
+                        <h3 className="underline">SmartEmailing:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>See the newsletter history in the contacts' details and filter the contacts according to the mailing list, subscriptions, bounces, opens, and clicks.</li>
+                        </ul>
+                        <br/>
+
+                        <h3 className="underline">MCP Server:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li> Claude connector enables you to find schools, school contacts, and programs, and to preview and approve spreadsheets imported into the school, contact, and participation tables.</li>
+                        </ul>
+                        <br/>
+
+                        <h3 className="underline">Settings:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>Added light and dark mode switch.</li>
+                            <li>Improved the layout and design of the settings dialog (specifically changing pfp).</li>
+                        </ul>
+
                     </AccordionContent>
                 </AccordionItem>
             </Accordion>
