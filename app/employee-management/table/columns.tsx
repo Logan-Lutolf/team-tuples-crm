@@ -9,6 +9,9 @@ import { nameInitials } from "@/lib/utils"
 import { EmployeePerson } from '@/app/types'
 import { PageActionLink } from '@/components/records/page-action-link'
 import { Trash } from 'lucide-react'
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
+import { DeleteEmployeeForm } from '../forms/delete-form'
+import { Button } from '@/components/ui/button'
 
 
 const columnHelper = createColumnHelper<DataTableFeatures, EmployeePerson>()
@@ -51,12 +54,12 @@ export const columns = columnHelper.columns([
             <PageActionLink href={`/details/employees/${row.original.person.id}`}>
                 View details
             </PageActionLink>
-            <PageActionLink
-                href={`/details/employees/${row.original.person.id}/delete`}
-                destructive
-            >
-            <Trash />
-            </PageActionLink>
+            <Dialog>
+                <DialogTrigger render={<Button variant="destructive"><Trash/></Button>}/>
+                <DialogContent>
+                    <DeleteEmployeeForm employeeId={row.original.person.id} employeeName={row.original.person.name} onSuccess={() => {}}/>
+                </DialogContent>
+            </Dialog>
         </div>
         ),
     }),

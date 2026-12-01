@@ -50,6 +50,19 @@ export default function UpdatesPage() {
                         </ul>
                     </AccordionContent>
                 </AccordionItem>
+                <AccordionItem>
+                    <AccordionTrigger>01/12/2026</AccordionTrigger>
+                    <AccordionContent>
+                        <h3 className="underline">Employees:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>Updated all employee endpoints to be more consistent and reusable.</li>
+                            <li>Employee deletion is now a dialog instead of a page.</li>
+                            <li>Fixed bug where employees were not able to be deleted.</li>
+                            <li>Created new endpoint for changing employee name and role.</li>
+                            <li>Selection list for editing employee roles now renders employee roles rather than contact roles.</li>
+                        </ul>
+                    </AccordionContent>
+                </AccordionItem>
             </Accordion>
         </div>
     )
