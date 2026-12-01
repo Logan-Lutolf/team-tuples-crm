@@ -11,41 +11,56 @@ export default function UpdatesPage() {
                     <AccordionTrigger>25/11/2026</AccordionTrigger>
                     <AccordionContent>
                         <h3 className="underline">Update Panel:</h3>
-                        <p>The dashboard now has this simple update section. We will use this to notify you all of any changes we make.
-                            <br/>
-                            That way, if you are coming back to test the app after some time, you'll know what's new!
-                        </p>
-                    
+                        <ul className="list-disc list-inside pl-5">
+                            <li>Added an update panel to the dashboard.</li>
+                            <li className="font-semibold">This is now deprecated.</li>
+                        </ul>
+                        <br/>
+                        
                         <h3 className="underline">Branches:</h3>
-                        <p>The branch page no longer has a table. Instead, it displays a grid of all nine branches.
-                            <br/>
-                            If you click a branch, it will take you to the details page for that branch.
-                        </p>
-                        
-                        <h3 className="underline">Column Visibility:</h3>
-                        <p>You can now select which columns you'd like to see in a given data table!
-                            <br/>
-                            Let us know if you want us to add specific columns to any given table.
-                        </p>
-                        
-                        <h3 className="underline">Table Filtering/Search:</h3>
-                        <p>Optimized table search by using the built-in table feature rather than a search query.
-                            <br/>
-                            We will be adding more options to search by, such as email, phone, etc.
-                        </p>
-                        
-                        <h3 className="underline">Organization Page:</h3>
-                        <p>Converted organization page and respective table to the correct type of data table.</p>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>Branch page now displays a grid of all nine branches.</li>
+                            <li>If you click a branch, it will take you to the details page for that branch.</li>
+                        </ul>
+                        <br/>
+
+                        <h3 className="underline">Data Table Changes:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>You can now select which columns you'd like to see in a given data table!</li>
+                            <li>Optimized table search by using the built-in table feature rather than a search query.</li>
+                            <li>The organization page has been converted to use the standard data table component.</li>
+                        </ul>
                     </AccordionContent>
                 </AccordionItem>
                 <AccordionItem>
                     <AccordionTrigger>30/11/2026</AccordionTrigger>
                     <AccordionContent>
                         <h3 className="underline">OTP Fixes:</h3>
-                        <p>The OTP changing form should now change your password correctly, and immediately redirect you to the dashboard page on success.</p>
-
-                        <h3 className="underline">Program and Municipality Tables:</h3>
-                        <p>Both of these pages have had their tables converted to the standard data table component we use. Now all tables work exactly the same site-wide.</p>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>Fixed a bug where the OTP changing form would not change your password.</li>
+                            <li>Fixed a bug where the OTP changing form would not redirect you to the dashboard page on success.</li>
+                        </ul>
+                        <br/>
+                        
+                        <h3 className="underline">Program and Municipality Pages:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>Both the program and municipality pages have been converted to use the standard data table component.</li>
+                            <li>All tables now have a consistent look and feel across the application.</li>
+                            <li>Detail pages for programs and municipalities have been implemented (Program details page still needs some work though).</li>
+                        </ul>
+                    </AccordionContent>
+                </AccordionItem>
+                <AccordionItem>
+                    <AccordionTrigger>01/12/2026</AccordionTrigger>
+                    <AccordionContent>
+                        <h3 className="underline">Employees:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>Updated all employee endpoints to be more consistent and reusable.</li>
+                            <li>Employee deletion is now a dialog instead of a page.</li>
+                            <li>Fixed bug where employees were not able to be deleted.</li>
+                            <li>Created new endpoint for changing employee name and role.</li>
+                            <li>Selection list for editing employee roles now renders employee roles rather than contact roles.</li>
+                        </ul>
                     </AccordionContent>
                 </AccordionItem>
             </Accordion>

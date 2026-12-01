@@ -32,6 +32,13 @@ export const RELATIONSHIP_TYPES = [
 ] as const
 
 
+export const ROLE_TYPES = [
+    "ADMIN",
+    "MAIN_COORDINATOR",
+    "LOCAL_COORDINATOR",
+] as const
+
+
 export const ORG_TYPES = [
     "PRIMARY_SCHOOL",
     "SECONDARY_SCHOOL",

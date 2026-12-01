@@ -1,6 +1,6 @@
 "use client"
 
-import { CONTACT_TYPES, ORG_TYPES } from "@/app/types";
+import { CONTACT_TYPES, ORG_TYPES, PersonWithEmployee, ROLE_TYPES } from "@/app/types";
 import { Pencil, Save, X } from "lucide-react";
 import { useState } from "react";
 import { Button } from "../../ui/button";
@@ -15,6 +15,7 @@ import { EntityType, LoadedMap } from "./name-info-types";
 import { updateParticipationNameAndType } from "@/app/actions/participation";
 import { updateProgram } from "@/app/actions/program";
 import { updateMunicipality } from "@/app/actions/municipality";
+import { updateEmployeeRoleAndName } from "@/app/actions/employee";
 
 
 // Registry & Strategy Pattern for generic components!!!!!
@@ -62,6 +63,12 @@ const configs: {[K in EntityType]:  Config<LoadedMap[K]>} = {
     municipality: {
         getName: m => m.name,
         update: updateMunicipality
+    },
+    employee: {
+        getName: e => e.name,
+        getSubtitle: e => e.employee.role? camelCaseIt(String(e.employee.role)) : "Unknown Role",
+        update: updateEmployeeRoleAndName,
+        extraField: (e: PersonWithEmployee) => <CustomSelect name="role" type={ROLE_TYPES} defVal={e.employee.role?.toString() ?? "Unknown Role"} />
     }
 }
 

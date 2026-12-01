@@ -39,7 +39,8 @@ export function DeleteEmployeeForm({ employeeId, employeeName, onSuccess }: Dele
             <Input type="hidden" name="employee-id" value={employeeId} />
             <Field>
                 <FieldLabel>
-                    Are you sure you want to delete {employeeName}? <br/> If so, type &apos;delete&apos; to confirm.
+                    Are you sure you want to delete {employeeName}? Related schools, contacts, employees, programs, branches, and municipalities are kept. Their links to this record are cleared automatically. Assignment and join records belonging to this record are removed. This action cannot be undone.
+                    <br/> If so, type &apos;delete&apos; to confirm.
                 </FieldLabel>
                 <Input 
                     name='confirm-delete'

@@ -20,7 +20,8 @@ const loaders: { [K in EntityType]: (obj: RawMap[K]) => Promise<LoadedMap[K]> } 
     branch: async (b) => b,
     participation: async (p) => p,
     program: async (p) => p,
-    municipality: async (m) => m
+    municipality: async (m) => m,
+    employee: async (e) => e
 }
 
 export async function NameInfoContainer<K extends EntityType>({
