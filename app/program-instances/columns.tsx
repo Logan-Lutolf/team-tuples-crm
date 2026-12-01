@@ -29,9 +29,9 @@ export const columns = columnHelper.columns([
         header: "Name",
         cell: ({ row }) => <RecordLink type="participations" id={row.original.id}>{row.original.name}</RecordLink>,
     }),
-    columnHelper.accessor("organizationId", {
-        header: "School ID",
-    }),
+    // columnHelper.accessor("organizationId", {
+    //     header: "School ID",
+    // }),
     columnHelper.accessor("startDate", {
         header: "Start Date",
         cell: ({row}) => dateParsing(row.original.startDate)
@@ -53,8 +53,9 @@ export const studentColumns = columnHelperStudents.columns([
         header: "Student Name"
     }),
     columnHelperStudents.accessor("dob", {
-        header: "Date of Birth", 
-    }),
+        header: "Date of Birth",
+        cell: ({row}) => dateParsing(row.original.dob) 
+    }), 
     columnHelperStudents.accessor("orgName", {
         header: "Organization Name"
     }),

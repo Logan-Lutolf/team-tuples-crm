@@ -194,13 +194,13 @@ export function AddSoonForm() {
 
 
                 <Sheet open={createNew}>
-                    <SheetContent className="px-4">
-                        <SheetHeader className="mt-2 -px-4">
+                    <SheetContent className="">
+                        <SheetHeader className="mt-2">
                             <SheetTitle>Create New Student</SheetTitle>
                             <SheetDescription>This will automatically create a new student in the list below, as well as the database.</SheetDescription>
                         </SheetHeader>
 
-                        <FieldGroup className="flex flex-col gap-2">
+                        <FieldGroup className="flex flex-col gap-2 px-4">
                             <Field>
                                 <FieldLabel>Student Name:</FieldLabel>
                                 <Input 
