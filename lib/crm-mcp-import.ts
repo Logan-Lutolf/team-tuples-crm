@@ -32,7 +32,7 @@ export const escapeLike = (value: string) => value.replace(/[\\%_]/g, '\\$&')
 export async function isAuthorized(orm: typeof db.orm.public, employeeId: number) {
     const employee = await orm.Employee.where({ personId: employeeId }).select('role', 'mustChangePassword').first()
     return Boolean(employee && !employee.mustChangePassword &&
-        employee.role.some(role => role === 'ADMIN' || role === 'HEAD_OF_EDUCATION'))
+        employee.role.some(role => role === 'ADMIN'))
 }
 
 function signingKey(secret: string) {
