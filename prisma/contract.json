@@ -365,60 +365,12 @@
                 "value": "ADMIN"
               },
               {
-                "name": "WORKSHOPS_COORDINATOR",
-                "value": "WORKSHOPS_COORDINATOR"
+                "name": "MAIN_COORDINATOR",
+                "value": "MAIN_COORDINATOR"
               },
               {
-                "name": "SCHOOL_NETWORK_COORDINATOR",
-                "value": "SCHOOL_NETWORK_COORDINATOR"
-              },
-              {
-                "name": "STORIES_OF_OUR_NEIGHBORS_COORDINATOR",
-                "value": "STORIES_OF_OUR_NEIGHBORS_COORDINATOR"
-              },
-              {
-                "name": "VETERANS_DAY_COORDINATOR",
-                "value": "VETERANS_DAY_COORDINATOR"
-              },
-              {
-                "name": "NEWSLETTER_COORDINATOR",
-                "value": "NEWSLETTER_COORDINATOR"
-              },
-              {
-                "name": "BRANCH_DIRECTOR",
-                "value": "BRANCH_DIRECTOR"
-              },
-              {
-                "name": "HEAD_OF_EDUCATION",
-                "value": "HEAD_OF_EDUCATION"
-              },
-              {
-                "name": "PROJECT_MANAGER",
-                "value": "PROJECT_MANAGER"
-              },
-              {
-                "name": "COORDINATOR",
-                "value": "COORDINATOR"
-              },
-              {
-                "name": "DEVELOPMENT_LEAD",
-                "value": "DEVELOPMENT_LEAD"
-              },
-              {
-                "name": "PRODUCTION",
-                "value": "PRODUCTION"
-              },
-              {
-                "name": "STUDIO_LEAD",
-                "value": "STUDIO_LEAD"
-              },
-              {
-                "name": "LECTURER",
-                "value": "LECTURER"
-              },
-              {
-                "name": "METHODOLOGY_LEAD",
-                "value": "METHODOLOGY_LEAD"
+                "name": "LOCAL_COORDINATOR",
+                "value": "LOCAL_COORDINATOR"
               }
             ]
           }
@@ -2877,8 +2829,8 @@
             "Employee": {
               "checks": [
                 {
-                  "expression": "array_remove(\"role\", NULL) <@ '{\"ADMIN\",\"WORKSHOPS_COORDINATOR\",\"SCHOOL_NETWORK_COORDINATOR\",\"STORIES_OF_OUR_NEIGHBORS_COORDINATOR\",\"VETERANS_DAY_COORDINATOR\",\"NEWSLETTER_COORDINATOR\",\"BRANCH_DIRECTOR\",\"HEAD_OF_EDUCATION\",\"PROJECT_MANAGER\",\"COORDINATOR\",\"DEVELOPMENT_LEAD\",\"PRODUCTION\",\"STUDIO_LEAD\",\"LECTURER\",\"METHODOLOGY_LEAD\"}'",
-                  "name": "Employee_role_check_4cda3a2c",
+                  "expression": "array_remove(\"role\", NULL) <@ '{\"ADMIN\",\"MAIN_COORDINATOR\",\"LOCAL_COORDINATOR\"}'",
+                  "name": "Employee_role_check_e94bb52a",
                   "prefix": "Employee_role_check"
                 },
                 {
@@ -2974,8 +2926,8 @@
                   "prefix": "EmployeeAssignment_region_check"
                 },
                 {
-                  "expression": "\"role\" IN ('ADMIN', 'WORKSHOPS_COORDINATOR', 'SCHOOL_NETWORK_COORDINATOR', 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR', 'VETERANS_DAY_COORDINATOR', 'NEWSLETTER_COORDINATOR', 'BRANCH_DIRECTOR', 'HEAD_OF_EDUCATION', 'PROJECT_MANAGER', 'COORDINATOR', 'DEVELOPMENT_LEAD', 'PRODUCTION', 'STUDIO_LEAD', 'LECTURER', 'METHODOLOGY_LEAD')",
-                  "name": "EmployeeAssignment_role_check_2f516525",
+                  "expression": "\"role\" IN ('ADMIN', 'MAIN_COORDINATOR', 'LOCAL_COORDINATOR')",
+                  "name": "EmployeeAssignment_role_check_51743757",
                   "prefix": "EmployeeAssignment_role_check"
                 }
               ],
@@ -4713,20 +4665,8 @@
               "kind": "valueSet",
               "values": [
                 "ADMIN",
-                "WORKSHOPS_COORDINATOR",
-                "SCHOOL_NETWORK_COORDINATOR",
-                "STORIES_OF_OUR_NEIGHBORS_COORDINATOR",
-                "VETERANS_DAY_COORDINATOR",
-                "NEWSLETTER_COORDINATOR",
-                "BRANCH_DIRECTOR",
-                "HEAD_OF_EDUCATION",
-                "PROJECT_MANAGER",
-                "COORDINATOR",
-                "DEVELOPMENT_LEAD",
-                "PRODUCTION",
-                "STUDIO_LEAD",
-                "LECTURER",
-                "METHODOLOGY_LEAD"
+                "MAIN_COORDINATOR",
+                "LOCAL_COORDINATOR"
               ]
             }
           }
@@ -4735,7 +4675,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "65df5e8ad03cc070e8c31aa984bcdd2356625b6e8a0816f2ef7b48ed18b51976"
+    "storageHash": "9a921cd1414135690c064c7bf8559d818fdc64aae07d96b3badb617b3465fc32"
   },
   "execution": {
     "executionHash": "14c7516309eafe84ffffc5c92343e7ca806a3666570a05043144ed505dc95bf9",

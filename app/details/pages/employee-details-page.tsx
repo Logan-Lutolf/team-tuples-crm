@@ -20,10 +20,12 @@ interface EmployeeDetailsPageProps {
 }
 
 export function EmployeeDetailsPage({person, participations, assignments, employee, interactions} : EmployeeDetailsPageProps) {
+    const personWithEmployee: Person & { employee: Employee } = { ...person, employee }
+    
     return (
         <div className="flex flex-col gap-8">
             {/* Name and status*/}
-            <NameInfoContainer obj={person} type={'person'}/>
+            <NameInfoContainer obj={personWithEmployee} type={'employee'}/>
             
             {/* Contact and other information */}
             <div className="flex flex-row gap-4">

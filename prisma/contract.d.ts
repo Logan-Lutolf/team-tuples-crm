@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'65df5e8ad03cc070e8c31aa984bcdd2356625b6e8a0816f2ef7b48ed18b51976'>;
+  StorageHashBase<'9a921cd1414135690c064c7bf8559d818fdc64aae07d96b3badb617b3465fc32'>;
 export type ExecutionHash =
   ExecutionHashBase<'14c7516309eafe84ffffc5c92343e7ca806a3666570a05043144ed505dc95bf9'>;
 export type ProfileHash =
@@ -290,23 +290,7 @@ export type FieldOutputTypes = {
       readonly password: CodecTypes['pg/text@1']['output'];
       readonly personId: CodecTypes['pg/int4@1']['output'];
       readonly pfpImgUrl: CodecTypes['pg/text@1']['output'];
-      readonly role: ReadonlyArray<
-        | 'ADMIN'
-        | 'WORKSHOPS_COORDINATOR'
-        | 'SCHOOL_NETWORK_COORDINATOR'
-        | 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR'
-        | 'VETERANS_DAY_COORDINATOR'
-        | 'NEWSLETTER_COORDINATOR'
-        | 'BRANCH_DIRECTOR'
-        | 'HEAD_OF_EDUCATION'
-        | 'PROJECT_MANAGER'
-        | 'COORDINATOR'
-        | 'DEVELOPMENT_LEAD'
-        | 'PRODUCTION'
-        | 'STUDIO_LEAD'
-        | 'LECTURER'
-        | 'METHODOLOGY_LEAD'
-      >;
+      readonly role: ReadonlyArray<'ADMIN' | 'MAIN_COORDINATOR' | 'LOCAL_COORDINATOR'>;
     };
     readonly EmployeeAssignment: {
       readonly branch:
@@ -349,22 +333,7 @@ export type FieldOutputTypes = {
         | 'MORAVSKOSLEZSKÝ'
         | 'JIHLAVA'
         | null;
-      readonly role:
-        | 'ADMIN'
-        | 'WORKSHOPS_COORDINATOR'
-        | 'SCHOOL_NETWORK_COORDINATOR'
-        | 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR'
-        | 'VETERANS_DAY_COORDINATOR'
-        | 'NEWSLETTER_COORDINATOR'
-        | 'BRANCH_DIRECTOR'
-        | 'HEAD_OF_EDUCATION'
-        | 'PROJECT_MANAGER'
-        | 'COORDINATOR'
-        | 'DEVELOPMENT_LEAD'
-        | 'PRODUCTION'
-        | 'STUDIO_LEAD'
-        | 'LECTURER'
-        | 'METHODOLOGY_LEAD';
+      readonly role: 'ADMIN' | 'MAIN_COORDINATOR' | 'LOCAL_COORDINATOR';
     };
     readonly Interaction: {
       readonly contactedAt: CodecTypes['pg/timestamptz-string@1']['output'];
@@ -597,23 +566,7 @@ export type FieldInputTypes = {
       readonly password: CodecTypes['pg/text@1']['input'];
       readonly personId: CodecTypes['pg/int4@1']['input'];
       readonly pfpImgUrl: CodecTypes['pg/text@1']['input'];
-      readonly role: ReadonlyArray<
-        | 'ADMIN'
-        | 'WORKSHOPS_COORDINATOR'
-        | 'SCHOOL_NETWORK_COORDINATOR'
-        | 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR'
-        | 'VETERANS_DAY_COORDINATOR'
-        | 'NEWSLETTER_COORDINATOR'
-        | 'BRANCH_DIRECTOR'
-        | 'HEAD_OF_EDUCATION'
-        | 'PROJECT_MANAGER'
-        | 'COORDINATOR'
-        | 'DEVELOPMENT_LEAD'
-        | 'PRODUCTION'
-        | 'STUDIO_LEAD'
-        | 'LECTURER'
-        | 'METHODOLOGY_LEAD'
-      >;
+      readonly role: ReadonlyArray<'ADMIN' | 'MAIN_COORDINATOR' | 'LOCAL_COORDINATOR'>;
     };
     readonly EmployeeAssignment: {
       readonly branch:
@@ -656,22 +609,7 @@ export type FieldInputTypes = {
         | 'MORAVSKOSLEZSKÝ'
         | 'JIHLAVA'
         | null;
-      readonly role:
-        | 'ADMIN'
-        | 'WORKSHOPS_COORDINATOR'
-        | 'SCHOOL_NETWORK_COORDINATOR'
-        | 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR'
-        | 'VETERANS_DAY_COORDINATOR'
-        | 'NEWSLETTER_COORDINATOR'
-        | 'BRANCH_DIRECTOR'
-        | 'HEAD_OF_EDUCATION'
-        | 'PROJECT_MANAGER'
-        | 'COORDINATOR'
-        | 'DEVELOPMENT_LEAD'
-        | 'PRODUCTION'
-        | 'STUDIO_LEAD'
-        | 'LECTURER'
-        | 'METHODOLOGY_LEAD';
+      readonly role: 'ADMIN' | 'MAIN_COORDINATOR' | 'LOCAL_COORDINATOR';
     };
     readonly Interaction: {
       readonly contactedAt: CodecTypes['pg/timestamptz-string@1']['input'];
@@ -904,23 +842,7 @@ export type StorageColumnTypes = {
       readonly password: CodecTypes['pg/text@1']['output'];
       readonly personId: CodecTypes['pg/int4@1']['output'];
       readonly pfpImgUrl: CodecTypes['pg/text@1']['output'];
-      readonly role: ReadonlyArray<
-        | 'ADMIN'
-        | 'WORKSHOPS_COORDINATOR'
-        | 'SCHOOL_NETWORK_COORDINATOR'
-        | 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR'
-        | 'VETERANS_DAY_COORDINATOR'
-        | 'NEWSLETTER_COORDINATOR'
-        | 'BRANCH_DIRECTOR'
-        | 'HEAD_OF_EDUCATION'
-        | 'PROJECT_MANAGER'
-        | 'COORDINATOR'
-        | 'DEVELOPMENT_LEAD'
-        | 'PRODUCTION'
-        | 'STUDIO_LEAD'
-        | 'LECTURER'
-        | 'METHODOLOGY_LEAD'
-      >;
+      readonly role: ReadonlyArray<'ADMIN' | 'MAIN_COORDINATOR' | 'LOCAL_COORDINATOR'>;
     };
     readonly EmployeeAssignment: {
       readonly branch:
@@ -963,22 +885,7 @@ export type StorageColumnTypes = {
         | 'MORAVSKOSLEZSKÝ'
         | 'JIHLAVA'
         | null;
-      readonly role:
-        | 'ADMIN'
-        | 'WORKSHOPS_COORDINATOR'
-        | 'SCHOOL_NETWORK_COORDINATOR'
-        | 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR'
-        | 'VETERANS_DAY_COORDINATOR'
-        | 'NEWSLETTER_COORDINATOR'
-        | 'BRANCH_DIRECTOR'
-        | 'HEAD_OF_EDUCATION'
-        | 'PROJECT_MANAGER'
-        | 'COORDINATOR'
-        | 'DEVELOPMENT_LEAD'
-        | 'PRODUCTION'
-        | 'STUDIO_LEAD'
-        | 'LECTURER'
-        | 'METHODOLOGY_LEAD';
+      readonly role: 'ADMIN' | 'MAIN_COORDINATOR' | 'LOCAL_COORDINATOR';
     };
     readonly Interaction: {
       readonly contactedAt: CodecTypes['pg/timestamptz-string@1']['output'];
@@ -1211,23 +1118,7 @@ export type StorageColumnInputTypes = {
       readonly password: CodecTypes['pg/text@1']['input'];
       readonly personId: CodecTypes['pg/int4@1']['input'];
       readonly pfpImgUrl: CodecTypes['pg/text@1']['input'];
-      readonly role: ReadonlyArray<
-        | 'ADMIN'
-        | 'WORKSHOPS_COORDINATOR'
-        | 'SCHOOL_NETWORK_COORDINATOR'
-        | 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR'
-        | 'VETERANS_DAY_COORDINATOR'
-        | 'NEWSLETTER_COORDINATOR'
-        | 'BRANCH_DIRECTOR'
-        | 'HEAD_OF_EDUCATION'
-        | 'PROJECT_MANAGER'
-        | 'COORDINATOR'
-        | 'DEVELOPMENT_LEAD'
-        | 'PRODUCTION'
-        | 'STUDIO_LEAD'
-        | 'LECTURER'
-        | 'METHODOLOGY_LEAD'
-      >;
+      readonly role: ReadonlyArray<'ADMIN' | 'MAIN_COORDINATOR' | 'LOCAL_COORDINATOR'>;
     };
     readonly EmployeeAssignment: {
       readonly branch:
@@ -1270,22 +1161,7 @@ export type StorageColumnInputTypes = {
         | 'MORAVSKOSLEZSKÝ'
         | 'JIHLAVA'
         | null;
-      readonly role:
-        | 'ADMIN'
-        | 'WORKSHOPS_COORDINATOR'
-        | 'SCHOOL_NETWORK_COORDINATOR'
-        | 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR'
-        | 'VETERANS_DAY_COORDINATOR'
-        | 'NEWSLETTER_COORDINATOR'
-        | 'BRANCH_DIRECTOR'
-        | 'HEAD_OF_EDUCATION'
-        | 'PROJECT_MANAGER'
-        | 'COORDINATOR'
-        | 'DEVELOPMENT_LEAD'
-        | 'PRODUCTION'
-        | 'STUDIO_LEAD'
-        | 'LECTURER'
-        | 'METHODOLOGY_LEAD';
+      readonly role: 'ADMIN' | 'MAIN_COORDINATOR' | 'LOCAL_COORDINATOR';
     };
     readonly Interaction: {
       readonly contactedAt: CodecTypes['pg/timestamptz-string@1']['input'];
@@ -1523,23 +1399,7 @@ export namespace Models {
     password: CodecTypes['pg/text@1']['output'];
     personId: CodecTypes['pg/int4@1']['output'];
     pfpImgUrl: CodecTypes['pg/text@1']['output'];
-    role: ReadonlyArray<
-      | 'ADMIN'
-      | 'WORKSHOPS_COORDINATOR'
-      | 'SCHOOL_NETWORK_COORDINATOR'
-      | 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR'
-      | 'VETERANS_DAY_COORDINATOR'
-      | 'NEWSLETTER_COORDINATOR'
-      | 'BRANCH_DIRECTOR'
-      | 'HEAD_OF_EDUCATION'
-      | 'PROJECT_MANAGER'
-      | 'COORDINATOR'
-      | 'DEVELOPMENT_LEAD'
-      | 'PRODUCTION'
-      | 'STUDIO_LEAD'
-      | 'LECTURER'
-      | 'METHODOLOGY_LEAD'
-    >;
+    role: ReadonlyArray<'ADMIN' | 'MAIN_COORDINATOR' | 'LOCAL_COORDINATOR'>;
     assignments: public_EmployeeAssignment[];
     interactions: public_Interaction[];
     participation: public_ParticipationEmployees[];
@@ -1587,22 +1447,7 @@ export namespace Models {
       | 'MORAVSKOSLEZSKÝ'
       | 'JIHLAVA'
       | null;
-    role:
-      | 'ADMIN'
-      | 'WORKSHOPS_COORDINATOR'
-      | 'SCHOOL_NETWORK_COORDINATOR'
-      | 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR'
-      | 'VETERANS_DAY_COORDINATOR'
-      | 'NEWSLETTER_COORDINATOR'
-      | 'BRANCH_DIRECTOR'
-      | 'HEAD_OF_EDUCATION'
-      | 'PROJECT_MANAGER'
-      | 'COORDINATOR'
-      | 'DEVELOPMENT_LEAD'
-      | 'PRODUCTION'
-      | 'STUDIO_LEAD'
-      | 'LECTURER'
-      | 'METHODOLOGY_LEAD';
+    role: 'ADMIN' | 'MAIN_COORDINATOR' | 'LOCAL_COORDINATOR';
     employee: public_Employee;
     program: public_Program | null;
     readonly [RelationKeys]?: 'employee' | 'program';
@@ -3441,23 +3286,7 @@ type ContractBase = Omit<
             };
             readonly RoleTypes: {
               readonly kind: 'valueSet';
-              readonly values: readonly [
-                'ADMIN',
-                'WORKSHOPS_COORDINATOR',
-                'SCHOOL_NETWORK_COORDINATOR',
-                'STORIES_OF_OUR_NEIGHBORS_COORDINATOR',
-                'VETERANS_DAY_COORDINATOR',
-                'NEWSLETTER_COORDINATOR',
-                'BRANCH_DIRECTOR',
-                'HEAD_OF_EDUCATION',
-                'PROJECT_MANAGER',
-                'COORDINATOR',
-                'DEVELOPMENT_LEAD',
-                'PRODUCTION',
-                'STUDIO_LEAD',
-                'LECTURER',
-                'METHODOLOGY_LEAD',
-              ];
+              readonly values: readonly ['ADMIN', 'MAIN_COORDINATOR', 'LOCAL_COORDINATOR'];
             };
           };
         };
@@ -5082,29 +4911,8 @@ type ContractBase = Omit<
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
               { readonly name: 'ADMIN'; readonly value: 'ADMIN' },
-              { readonly name: 'WORKSHOPS_COORDINATOR'; readonly value: 'WORKSHOPS_COORDINATOR' },
-              {
-                readonly name: 'SCHOOL_NETWORK_COORDINATOR';
-                readonly value: 'SCHOOL_NETWORK_COORDINATOR';
-              },
-              {
-                readonly name: 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR';
-                readonly value: 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR';
-              },
-              {
-                readonly name: 'VETERANS_DAY_COORDINATOR';
-                readonly value: 'VETERANS_DAY_COORDINATOR';
-              },
-              { readonly name: 'NEWSLETTER_COORDINATOR'; readonly value: 'NEWSLETTER_COORDINATOR' },
-              { readonly name: 'BRANCH_DIRECTOR'; readonly value: 'BRANCH_DIRECTOR' },
-              { readonly name: 'HEAD_OF_EDUCATION'; readonly value: 'HEAD_OF_EDUCATION' },
-              { readonly name: 'PROJECT_MANAGER'; readonly value: 'PROJECT_MANAGER' },
-              { readonly name: 'COORDINATOR'; readonly value: 'COORDINATOR' },
-              { readonly name: 'DEVELOPMENT_LEAD'; readonly value: 'DEVELOPMENT_LEAD' },
-              { readonly name: 'PRODUCTION'; readonly value: 'PRODUCTION' },
-              { readonly name: 'STUDIO_LEAD'; readonly value: 'STUDIO_LEAD' },
-              { readonly name: 'LECTURER'; readonly value: 'LECTURER' },
-              { readonly name: 'METHODOLOGY_LEAD'; readonly value: 'METHODOLOGY_LEAD' },
+              { readonly name: 'MAIN_COORDINATOR'; readonly value: 'MAIN_COORDINATOR' },
+              { readonly name: 'LOCAL_COORDINATOR'; readonly value: 'LOCAL_COORDINATOR' },
             ];
           };
         };
@@ -5190,29 +4998,8 @@ type ContractBase = Omit<
           ];
           readonly RoleTypes: readonly [
             { readonly name: 'ADMIN'; readonly value: 'ADMIN' },
-            { readonly name: 'WORKSHOPS_COORDINATOR'; readonly value: 'WORKSHOPS_COORDINATOR' },
-            {
-              readonly name: 'SCHOOL_NETWORK_COORDINATOR';
-              readonly value: 'SCHOOL_NETWORK_COORDINATOR';
-            },
-            {
-              readonly name: 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR';
-              readonly value: 'STORIES_OF_OUR_NEIGHBORS_COORDINATOR';
-            },
-            {
-              readonly name: 'VETERANS_DAY_COORDINATOR';
-              readonly value: 'VETERANS_DAY_COORDINATOR';
-            },
-            { readonly name: 'NEWSLETTER_COORDINATOR'; readonly value: 'NEWSLETTER_COORDINATOR' },
-            { readonly name: 'BRANCH_DIRECTOR'; readonly value: 'BRANCH_DIRECTOR' },
-            { readonly name: 'HEAD_OF_EDUCATION'; readonly value: 'HEAD_OF_EDUCATION' },
-            { readonly name: 'PROJECT_MANAGER'; readonly value: 'PROJECT_MANAGER' },
-            { readonly name: 'COORDINATOR'; readonly value: 'COORDINATOR' },
-            { readonly name: 'DEVELOPMENT_LEAD'; readonly value: 'DEVELOPMENT_LEAD' },
-            { readonly name: 'PRODUCTION'; readonly value: 'PRODUCTION' },
-            { readonly name: 'STUDIO_LEAD'; readonly value: 'STUDIO_LEAD' },
-            { readonly name: 'LECTURER'; readonly value: 'LECTURER' },
-            { readonly name: 'METHODOLOGY_LEAD'; readonly value: 'METHODOLOGY_LEAD' },
+            { readonly name: 'MAIN_COORDINATOR'; readonly value: 'MAIN_COORDINATOR' },
+            { readonly name: 'LOCAL_COORDINATOR'; readonly value: 'LOCAL_COORDINATOR' },
           ];
         };
       };

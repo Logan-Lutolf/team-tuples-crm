@@ -1,10 +1,11 @@
 "use server"
 
 import { db } from "@/prisma/db"
-import { revalidatePath } from "next/cache"
+import { refresh, revalidatePath } from "next/cache"
 import { RoleTypes } from "../types"
 import z from "zod"
 import { redirect } from "next/navigation"
+import { Letters } from "lucide-react"
 
 export async function searchEmployees(query: string) {
     const q = query.trim().toLowerCase()
@@ -168,5 +169,35 @@ export async function createEmployee(formData: FormData) {
     } catch(error) { 
         console.log(error)
         return { success: false, message: 'Could not create employee. Check the fields and whether the email is already in use.' } 
+    }
+}
+
+
+export async function updateEmployeeRoleAndName(formData: FormData, personId: number) {
+    let role: RoleTypes = formData.getAll("role") as RoleTypes
+    const name = formData.get("name") as string
+
+    if (!role || !name) {
+        return { result: "Error", message: "Role and name are required." }
+    }
+
+    try {
+        const person = await db.orm.public.Person
+            .where({ id: personId })
+            .update({ name })
+        
+        const employee = await db.orm.public.Employee
+            .where({ personId })
+            .update({ role: role })
+
+        if (person && employee) {
+            refresh()
+            return { result: "Success", message: "Employee updated successfully." }
+        } else {
+            return { result: "Error", message: "Failed to update employee. Person or Employee not found." }
+        }
+    } catch (error) {
+        console.error("Error updating employee:", error)
+        return { result: "Error", message: "Failed to update employee." }
     }
 }
