@@ -83,6 +83,10 @@ with `NEXT_PUBLIC_`.
 | `EMAIL_TRACKING_CC_ADDRESS` | CRM | Dedicated mailbox from IT |
 | `EMAIL_TRACKING_WEBHOOK_SECRET` | CRM and mailbox connector | Generate a random secret, at least 32 characters |
 | `EMAIL_TRACKING_ALLOWED_SENDERS` | CRM | Optional comma-separated shared organization addresses |
+| `EMAIL_TRACKING_SYNC_URL` | Gmail connector | CRM HTTPS URL ending `/api/email-tracking` |
+| `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET` | Gmail connector | Google Desktop OAuth client |
+| `GMAIL_VERIFIED_SENDER_SECRET` | Gmail connector and Workspace rule | Separate random 32+ character marker |
+| `EMAIL_TRACKING_STATE_DIRECTORY` | Gmail connector | Persistent private directory for authorization/progress |
 | `SMARTEMAILING_USERNAME`, `SMARTEMAILING_API_KEY` | CRM | SmartEmailing API account |
 | `SMARTEMAILING_EVENT_STREAM_ID` | CRM | A dedicated SmartEmailing event stream |
 | `SMARTEMAILING_SYNC_SECRET` | CRM and scheduler | A different random secret, at least 32 characters |
@@ -92,10 +96,11 @@ For example, generate each integration secret independently with `openssl rand -
 Restart/redeploy after setting environment variables.
 
 The pages and contact selection work before external integrations are configured.
-The CC address falls back to `pb-tracker@YOUR-TENANT.onmicrosoft.com` and its copy button is
-disabled until a real tenant address and secret are configured. `YOUR-TENANT` is
-an example, not a provisioned mailbox. Imports have no newsletter data until a successful sync. An unconfigured
-integration endpoint returns HTTP 503; an incorrect bearer token returns HTTP 401.
+The CC address falls back to `pb-tracker@postbellum.cz` as a **suggestion only**;
+Tereza must confirm/provision the actual mailbox. Copying stays disabled until
+an address and webhook secret are explicitly configured. Imports have no newsletter
+data until a successful sync. An unconfigured endpoint returns HTTP 503; an
+incorrect bearer token returns HTTP 401.
 
 The **View all emails** button below the CC address opens `/email/tracked`, a
 paginated list of all `TrackedEmail` records available to administrators/coordinators.
@@ -106,10 +111,11 @@ attachments, manually entered/spreadsheet-imported interactions, or SmartEmailin
 
 ## Connect the CC mailbox
 
-The CRM receives metadata at its tracking endpoint. The included Microsoft 365
-connector (`scripts/sync-cc-mailbox.mjs`) reads a dedicated Inbox through Microsoft
-Graph and posts verified messages to that endpoint. IT must create/designate and
-authorize the mailbox. A CRM user login and mailbox password are not used by the connector.
+The CRM receives metadata at its existing tracking endpoint. The Google Workspace
+connector (`scripts/sync-cc-mailbox.mjs`) reads a dedicated Gmail Inbox using OAuth
+and posts verified metadata to the CRM. It does not use a mailbox password or
+require domain-wide access to staff mailboxes. The prior Microsoft connector and
+Exchange script have been removed; `M365_*` settings are no longer used.
 
 For each received message, verify its original sender and send metadata to:
 
@@ -150,132 +156,151 @@ the existing `lastContactedDate` uses the Prague calendar date and
 `lastContactedById` uses `Employee.personId`. Older notifications cannot move newer
 dates backwards. Allowed shared senders have no employee attribution.
 
-### Temporary Microsoft 365 mailbox and later cutover
+### Google Workspace setup for Tereza
 
-Use a **work/school Microsoft 365 mailbox**, for example
-`crm-tracking-test@YOUR-TEST-TENANT.onmicrosoft.com`. The tenant/domain must actually
-belong to the team; this is a suggested name, not an account that has been created.
-This application-credential implementation does not support a personal Outlook.com
-mailbox. A shared mailbox can be used without adding its password to the app.
-If a regular test mailbox needs a password, generate one in your password manager.
-Keep the mailbox password separate from the app-registration secret and integration secrets.
-
-1. IT creates a dedicated, initially empty mailbox. Keep tracked messages in its
-   Inbox until collected: the connector monitors that folder, not all folders.
-   Use an address that is also the mailbox's Microsoft user principal name; this
-   simple connector does not resolve aliases, distribution lists, or forwarding addresses.
-2. Register a single-tenant Entra application. Grant read-only mail access and
-   restrict it to the tracking mailbox using the tenant's Exchange application
-   access controls. If granting Graph `Mail.Read` application permission, obtain
-   admin consent and apply mailbox access restrictions; verify unrelated mailboxes
-   cannot be read. `Mail.ReadWrite` is not needed. See Microsoft's
-   [permission reference](https://learn.microsoft.com/en-us/graph/permissions-reference).
-3. Fill the following settings on the connector host. The CRM server needs the
-   same CC address and webhook secret. Nothing is prefixed `NEXT_PUBLIC_`.
+1. Create or designate a **real Gmail user mailbox**, ideally
+   `pb-tracker@postbellum.cz` if available. Use its primary Google account address,
+   not an alias, forwarding-only address, or Google Group. Keep tracked messages
+   in the Inbox until collected. A personal Gmail account cannot supply the
+   Workspace administrator verification rules required by this implementation.
+2. In a Google Cloud project owned by Post Bellum, enable the Gmail API and create
+   an OAuth client of type **Desktop app**. Configure an Internal audience for the
+   Workspace organization, with IT approval of the client and its one scope:
+   `https://www.googleapis.com/auth/gmail.metadata`. This scope reads headers/labels,
+   not bodies or attachments. Domain-wide delegation, service-account keys, mail
+   send/write/delete access and staff mailbox passwords are not needed. See the
+   [Gmail scopes](https://developers.google.com/workspace/gmail/api/auth/scopes) and
+   [Desktop authorization flow](https://developers.google.com/identity/protocols/oauth2/native-app).
+   An externally configured OAuth app in Testing can have short-lived test grants;
+   IT should choose the appropriate internal production setup rather than assuming
+   test credentials are permanent.
+3. Set these on the connector host, using the actual mailbox Tereza confirms:
 
 ```dotenv
-EMAIL_TRACKING_CC_ADDRESS="crm-tracking-test@YOUR-TEST-TENANT.onmicrosoft.com"
-EMAIL_TRACKING_WEBHOOK_SECRET="<random-secret-at-least-32-characters>"
+EMAIL_TRACKING_CC_ADDRESS="pb-tracker@postbellum.cz"
+EMAIL_TRACKING_WEBHOOK_SECRET="<random-32-or-more-character-secret>"
 EMAIL_TRACKING_SYNC_URL="http://localhost:3000/api/email-tracking"
-M365_TENANT_ID="<tenant-guid>"
-M365_CLIENT_ID="<application-guid>"
-M365_CLIENT_SECRET="<application-secret-value-not-its-id>"
-M365_VERIFIED_SENDER_SECRET="<different-random-secret-at-least-32-characters>"
+GMAIL_CLIENT_ID="<desktop-client-id>.apps.googleusercontent.com"
+GMAIL_CLIENT_SECRET="<desktop-client-secret>"
+GMAIL_VERIFIED_SENDER_SECRET="<different-random-32-or-more-character-secret>"
 EMAIL_TRACKING_STATE_DIRECTORY=".local/cc-tracking"
 ```
 
-Generate each integration secret separately with `openssl rand -hex 32`. The
-Microsoft app uses [OAuth client credentials](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow),
-not the mailbox login password. For production, use the deployed HTTPS endpoint.
-For local testing, run the connector on a machine that can reach the local CRM.
+Generate each integration secret separately with `openssl rand -hex 32`. Only
+`EMAIL_TRACKING_CC_ADDRESS` and `EMAIL_TRACKING_WEBHOOK_SECRET` are needed by the
+CRM server; the connector host also needs the Google settings. Use the deployed
+HTTPS URL in production. Never put these values in `NEXT_PUBLIC_*` or Git.
+The real mailbox is not automatically created by setting environment variables.
 
-4. **Before sending test messages**, the email administrator must configure two
-   ordered Exchange mail-flow rules for the mailbox: first remove any incoming
-   `X-CRM-Verified-Sender` header; then stamp that header with
-   `M365_VERIFIED_SENDER_SECRET` only for authenticated internal senders. An arbitrary
-   sender-provided marker must never be trusted. After `Connect-ExchangeOnline`,
-   the included script creates/updates these rules at priorities 0 and 1:
+### Verify staff senders in Google Workspace
 
-```powershell
-./scripts/configure-cc-mail-rules.ps1 `
-  -Mailbox $env:EMAIL_TRACKING_CC_ADDRESS `
-  -VerifiedSenderSecret $env:M365_VERIFIED_SENDER_SECRET
-```
+The connector accepts exactly one `X-CRM-Verified-Sender` header equal to
+`GMAIL_VERIFIED_SENDER_SECRET`. A sender-provided header or a matching From address
+alone is not sufficient. Before enabling collection, Tereza must establish the
+following tenant-side rules, scoped to the tracking mailbox, then test them:
 
-Use administrator-provided environment variables/secret storage rather than
-putting the proof value directly in command history. Review rule ordering,
-enabled/enforced state, and the tenant's authenticated-sender protections. Test
-that an externally forged header is removed, while an authenticated internal
-message is stamped. The script updates mail-flow configuration; it does not
-create mailboxes or grant app permissions. Microsoft documents the
-[internal-sender condition](https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/conditions-and-exceptions)
-and [header actions](https://learn.microsoft.com/en-us/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions).
+- **Reject forged markers:** for external/inbound mail to the tracking mailbox,
+  use a Content compliance full-header match for
+  `(?i)^X-CRM-Verified-Sender\s*:` and reject or quarantine matching messages.
+  This applies regardless of the header's value, so copying a legitimate marker
+  does not allow an external sender to forge a tracked message.
+- **Stamp approved authenticated mail:** for internal inbound/receiving mail to
+  this mailbox, require Google's **Message authentication → Message is authenticated**
+  metadata condition and a From domain restricted to the approved staff domain(s).
+  Use Modify message → Add custom headers to add `X-CRM-Verified-Sender` with the
+  secret value. Scope the envelope recipient to the actual tracking mailbox. Do
+  not add this marker to unauthenticated mail or merely because From looks internal.
+- Google evaluates its own authentication/routing conditions. Do not replace them
+  with a regex searching sender-supplied `Authentication-Results` text. Preserve
+  anti-spoofing controls and test any authorized relays or alternate staff domains.
 
-This first connector deliberately accepts only those verified internal messages.
-External staff accounts in another tenant and forwarded messages are not a safe
-substitute. For the temporary test, send from a user in the **same Microsoft 365
-tenant** and add that actual sender to `Employee` or `EMAIL_TRACKING_ALLOWED_SENDERS`.
-The dummy `admin@example.test` address cannot send a real test email.
+Google documents [routing/header modifications](https://knowledge.workspace.google.com/admin/gmail/advanced/add-gmail-routing-settings)
+and [compliance authentication/header conditions](https://knowledge.workspace.google.com/admin/gmail/advanced/set-up-rules-for-advanced-email-content-filtering).
+Admin labels differ by console version; these are rule requirements for Tereza to
+configure and validate, not an automated tenant change. If the required verified
+routing cannot be established, leave the connector disabled and agree another
+trusted verification mechanism. Never bypass verification to make a test pass.
 
-5. Restart the CRM with the new address/secret. Run:
+Duplicate, missing and incorrect markers are skipped and counted. Existing staff
+must also have an `Employee` record or appear in `EMAIL_TRACKING_ALLOWED_SENDERS`;
+the CRM still enforces its original sender authorization. The mailbox itself does
+not have to be an employee. Use real sender/contact addresses for testing, not
+`admin@example.test`. Forwarding and user-added proof headers are not substitutes
+for these rules. Older unstamped mail cannot be retrospectively verified.
+
+### One-time mailbox authorization
+
+Run these in a local terminal with a browser on the **same computer**:
 
 ```sh
-npm run email-tracking:check  # validates configuration syntax; does not test Microsoft access
-npm run email-tracking:sync  # reads the mailbox and calls the existing CRM endpoint
+npm run email-tracking:check
+npm run email-tracking:authorize
 ```
 
-Send an email to a test contact whose real email exists in `Person.email`, CC the
-tracking mailbox, and run the sync. Confirm one interaction appears. Repeat the
-sync and confirm no second interaction appears. Also test an invalid bearer secret,
-an unapproved sender, and an external message with a forged marker. No real
-Microsoft account has been connected or tested by the code-only setup.
+The second command prints a Google consent URL. Sign in as the actual tracking
+mailbox, approve the metadata scope, and return to the terminal. The command uses
+a temporary loopback-only callback, random OAuth state and PKCE; it checks Gmail's
+profile to reject a different account. It saves the refresh token privately under
+`EMAIL_TRACKING_STATE_DIRECTORY` (0600), without printing it. The callback is not
+a public CRM route. No mailbox password is stored.
 
-The runner requests metadata/header fields only, never bodies or attachments.
-It uses Microsoft's [message delta API](https://learn.microsoft.com/en-us/graph/api/message-delta)
-to retain progress. A page is checkpointed only after all its valid messages are
-accepted by the CRM; retries reuse original Message-IDs. Drafts, messages without
-the trusted marker, and messages without the configured address in CC are skipped
-and counted. Messages deleted before collection are skipped. CRM authorization
-failures, invalid verified metadata, rate limits and network errors stop the job
-without advancing that page; fix the cause and rerun. Provider bodies/tokens and
-contact metadata are not logged. A Graph 410 may require a full safe replay after
-reviewing/removing that mailbox's cursor file.
+For a remote scheduler, authorize locally and transfer the resulting OAuth file
+securely to the same private state directory on that host. Keep its filename and
+client/mailbox settings consistent. Do not run the local callback from a remote
+terminal while opening its URL on another machine without an IT-managed tunnel.
+No Google account has been authorized by the code-only setup. Invalid/revoked grants
+require running the authorization command again.
 
-### Switching to Post Bellum's mailbox
+### Test and schedule
 
-No source-code, database, endpoint or existing-history changes are needed:
+```sh
+npm run email-tracking:sync
+```
 
-1. Pause the connector scheduler. Provision/authorize the new mailbox and update
-   the two mail-flow rules for it. Test sender verification there as above.
-2. Change `EMAIL_TRACKING_CC_ADDRESS` on **both** CRM and connector, then
-   restart/redeploy them. This same setting controls the displayed CC address,
-   endpoint validation, and the mailbox Graph reads. The URL and webhook secret
-   can stay unchanged. If the Microsoft tenant/app changes, update those three
-   Microsoft credential settings too.
-3. Run a test and resume the schedule. The connector automatically uses a different
-   cursor for the new mailbox/account/CRM combination; old cursor/history are retained.
+Send a real staff email to an existing CRM contact and CC the mailbox. After sync,
+confirm one interaction and one entry under Emailing → View all emails. Repeat the
+sync: there should be no duplicate. Also test an external forged From/marker,
+unapproved sender and a second Google account. The external marker rule must prevent
+forged headers from reaching the mailbox as trusted messages.
 
-Changing only the UI address cannot grant access to a new mailbox. Microsoft app
-permissions and the transport-rule recipient must be configured as part of a
-cutover. Old-address messages not drained before cutover will no longer be collected.
+The runner only requests Gmail `format=metadata` and the headers From, To, Cc,
+Date, Message-ID and the verification marker. No subject, snippet, body or attachment
+is fetched or posted. Common display names and quoted recipient lists are parsed;
+unsupported group-address syntax or malformed verified messages stop the page for
+review instead of guessing identities. Original sent dates must include a timezone;
+future dates and invalid Message-IDs are rejected.
 
-### Scheduling and state
+The first run scans Inbox messages and captures a history watermark **before** the
+scan. It then uses [Gmail history](https://developers.google.com/workspace/gmail/api/guides/sync)
+to catch mail arriving during that scan and later changes. Each page checkpoints only
+after all verified messages have reached the CRM. An expired history ID causes a safe
+Inbox replay; the CRM's original Message-ID deduplication prevents duplicate records.
+Drafts, removed/archived messages, and mail with no valid marker or no matching CC
+address are skipped and counted. Retain messages in Inbox until processed.
 
-The teammate managing hosting should schedule `npm run email-tracking:sync` every
-minute or at the agreed interval. The command uses Node 24 (matching the existing
-TypeScript scripts), exits nonzero on failure, and stops after 100 pages per run;
-an incomplete backlog requires another run. Monitor exit status and skipped-message
-counts, particularly `unverifiedSender`, which can indicate missing mail-flow rules.
+Schedule `npm run email-tracking:sync` every minute or at the agreed interval. It
+exits nonzero on authorization, rate-limit, network or CRM failures and after 100
+pages if a backlog remains; fix/retry with progress retained. Monitor skipped counts,
+especially `unverifiedSender`, which may mean that Workspace rules are missing.
 
-Keep `EMAIL_TRACKING_STATE_DIRECTORY` on persistent private storage outside public
-web hosting. Do not use ephemeral serverless storage for this worker. Tokens stay
-in memory; cursor files contain provider continuation URLs and are private (0600).
-Local locks prevent overlapping jobs sharing that directory. Use one worker and
-one persistent directory per connector; separate hosts must not run independent
-copies against the same mailbox. If the worker crashes, inspect the `.lock` file
-and confirm no job is running before removing it. Do not automatically delete locks
-by age while a long import may still be active. Do not delete cursor state during
-normal mailbox switches. Deleted state causes an Inbox replay, which the CRM deduplicates.
+Use persistent private storage (not an ephemeral serverless filesystem), one worker
+and one shared state directory per mailbox/destination. Files contain refresh tokens
+or provider progress and must not be served publicly. Tokens/headers/provider bodies
+are not logged. Local locks prevent overlapping runs sharing that directory. If a
+job crashes, confirm it has stopped before removing its stale `.lock` file. Do not
+remove locks merely because an import takes a long time.
+
+### Switching tracking mailboxes
+
+Pause the scheduler, have Tereza provision and approve the new mailbox/routing rules,
+change `EMAIL_TRACKING_CC_ADDRESS` on both CRM and connector, restart/redeploy the CRM,
+and authorize the new Google mailbox with `npm run email-tracking:authorize`. If the
+Google client changes, update the two `GMAIL_CLIENT_*` values too. Test, then resume.
+The connector automatically uses mailbox/client-specific authorization and progress;
+old tracking history and state are retained. The CRM endpoint, webhook secret and
+database do not need to change. Drain the old mailbox before cutover if its pending
+messages need to be recorded. Changing the displayed address alone does not grant
+access to another Google account.
 
 ## Configure SmartEmailing imports
 

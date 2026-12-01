@@ -10,9 +10,9 @@ const escapeLike = (email: string) => email.replace(/[\\%_]/g, '\\$&')
 export function emailTrackingSettings() {
     const mailbox = process.env.EMAIL_TRACKING_CC_ADDRESS?.trim().toLowerCase() ?? ''
     const secret = process.env.EMAIL_TRACKING_WEBHOOK_SECRET ?? ''
-    // Display the requested example without treating YOUR-TENANT as a working mailbox.
+    // An unconfigured mailbox is only a display suggestion; it does not enable tracking.
     const validMailbox = validEmail(mailbox) && !mailbox.endsWith('.invalid') && !mailbox.endsWith('@your-tenant.onmicrosoft.com')
-    return { mailbox: validMailbox ? mailbox : 'pb-tracker@YOUR-TENANT.onmicrosoft.com', secret,
+    return { mailbox: validMailbox ? mailbox : 'pb-tracker@postbellum.cz', secret,
         configured: validMailbox && secret.length >= 32,
         allowedSenders: (process.env.EMAIL_TRACKING_ALLOWED_SENDERS ?? '').split(',').map(email => email.trim().toLowerCase()).filter(validEmail) }
 }

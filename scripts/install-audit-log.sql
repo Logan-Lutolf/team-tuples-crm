@@ -38,7 +38,11 @@ BEGIN
     IF TG_TABLE_NAME = 'Person' AND NOT EXISTS (
         SELECT 1 FROM public."Employee" WHERE "personId" = record_id::integer
     ) THEN
-        RETURN NULL;
+        -- Ordinary contact activity is outside this audit log. Record Claude imports explicitly.
+        IF current_setting('crm.mcp_import', true) IS DISTINCT FROM 'on' THEN
+            RETURN NULL;
+        END IF;
+        record_type := 'School contact';
     END IF;
 
     IF record_type = 'Employee' AND record_name IS NULL THEN
