@@ -24,6 +24,8 @@ interface DataTableProps<TData extends RowData> {
     paginationEnabled?: boolean
     visibleRows?: number
     dataType?: string
+    searchEnabled?: boolean
+    visibilityEnabled?: boolean
 }
 
 const ROW_HEIGHT_REM = 2.75  
@@ -34,7 +36,9 @@ export function DataTable<TData extends RowData>({
     data,
     paginationEnabled = true,
     visibleRows,
-    dataType
+    dataType,
+    searchEnabled = true,
+    visibilityEnabled = true,
 }: DataTableProps<TData>) {
     const [columnVisibility, setColumnVisibility] = React.useState<ColumnVisibilityState>({})
     const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
@@ -62,37 +66,29 @@ export function DataTable<TData extends RowData>({
             } : undefined}
         >
             <div className="flex items-center py-4">
-                {/* Figure out how to let users select what they want to filter/search through */}
-                {/* <Input
-                    id="email-filter"
-                    placeholder="Filter emails..."
-                    value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
-                    onChange={(event) =>
-                        table.getColumn("email")?.setFilterValue(event.target.value)
-                    }
-                    className="max-w-sm"
-                /> */}
-                <Input
-                    id="name-filter"
-                    placeholder={`Search ${dataType ?? ""}...`}
-                    value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
-                    onChange={(event) =>
+                {searchEnabled && (
+                    <Input
+                        id="name-filter"
+                        placeholder={`Search ${dataType ?? ""}...`}
+                        value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
+                        onChange={(event) =>
                         table.getColumn("name")?.setFilterValue(event.target.value)
                     }
                     className="mr-5"
-                />
+                />)}
 
-                <DropdownMenu>
-                    <DropdownMenuTrigger render={<Button variant="outline" className="ml-auto" />}>
-                        Columns <ChevronDown/>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                        {table
-                        .getAllColumns()
-                        .filter(
-                            (column) => column.getCanHide()
-                        )
-                        .map((column) => {
+                {visibilityEnabled && (
+                    <DropdownMenu>
+                        <DropdownMenuTrigger render={<Button variant="outline" className="ml-auto" />}>
+                            Columns <ChevronDown/>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            {table
+                            .getAllColumns()
+                            .filter(
+                                (column) => column.getCanHide()
+                            )
+                            .map((column) => {
                             return (
                             <DropdownMenuCheckboxItem
                                 key={column.id}
@@ -107,7 +103,7 @@ export function DataTable<TData extends RowData>({
                             )
                         })}
                     </DropdownMenuContent>
-                </DropdownMenu>
+                </DropdownMenu>)}
         </div>
         <DashboardTable className="table-fixed">
             <TableHeader>

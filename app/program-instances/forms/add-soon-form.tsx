@@ -175,7 +175,7 @@ export function AddSoonForm() {
                             
                             <Button type="button" className="cursor-pointer" onClick={() => setCreateNew(true)}><Plus/> Create New</Button>
                         </div>
-                        <DataTable columns={cols} data={students} paginationEnabled={false} visibleRows={3}/>
+                        <DataTable columns={cols} data={students} paginationEnabled={false} visibleRows={3} searchEnabled={false} visibilityEnabled={false}/>
                     </div>
 
                     <Field className="mt-12">
