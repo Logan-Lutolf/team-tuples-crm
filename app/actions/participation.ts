@@ -5,7 +5,7 @@ import z from "zod";
 import { refresh } from "next/cache";
 import { ProgramTypes, StatusTypes } from "../types";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
-import { POST } from "../api/upload/route";
+import { POST } from "../../lib/s3";
 
 
 

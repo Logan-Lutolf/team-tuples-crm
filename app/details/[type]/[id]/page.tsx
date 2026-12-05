@@ -11,7 +11,6 @@ import { ProgramDetailsPage } from '../../pages/program-details-page'
 import { BranchDetailsPage } from '../../pages/branch-details-page'
 import { ParticipationDetailsPage } from '../../pages/participation-details-page'
 import { PersonWithRole, SavedAttachment } from '@/app/types'
-import { GET } from '@/app/api/upload/route'
 
 
 

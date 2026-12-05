@@ -43,21 +43,21 @@ export async function POST(file: File, participationId: number) {
     return result;
 }
 
-export async function GET(key: string) {
-    const dbFile = await db.orm.public.File.where({ key }).first();
-    if (!dbFile) {
-        console.error("File not found in database for key:", key);
-        return { result: "Error", message: "File not found in database." };
-    }
+// export async function GET(key: string) {
+//     const dbFile = await db.orm.public.File.where({ key }).first();
+//     if (!dbFile) {
+//         console.error("File not found in database for key:", key);
+//         return { result: "Error", message: "File not found in database." };
+//     }
     
-    const result = await s3.send(new GetObjectCommand({
-        Bucket: BUCKET,
-        Key: key,
-    }));
+//     const result = await s3.send(new GetObjectCommand({
+//         Bucket: BUCKET,
+//         Key: key,
+//     }));
 
-    if (!result.$metadata.httpStatusCode || result.$metadata.httpStatusCode !== 200) {
-        console.error("Failed to retrieve file from S3 for key:", key);
-        return { result: "Error", message: "Failed to retrieve file from S3." };
-    }
-    return result;
-}
+//     if (!result.$metadata.httpStatusCode || result.$metadata.httpStatusCode !== 200) {
+//         console.error("Failed to retrieve file from S3 for key:", key);
+//         return { result: "Error", message: "Failed to retrieve file from S3." };
+//     }
+//     return result;
+// }
