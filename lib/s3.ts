@@ -1,70 +1,49 @@
 "use server"
 
-import { NextResponse } from "next/server";
-import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
 import crypto from "crypto";
 import { db } from "@/prisma/db";
 import { getUserId } from "@/lib/auth";
 
-export const s3 = new S3Client({
-    region: "us-east-2",
-    endpoint: process.env.S3_ENDPOINT,
-    credentials: {
-        accessKeyId: process.env.S3_ACCESS_KEY_ID!,
-        secretAccessKey: process.env.S3_SECRET_ACCESS_KEY!,
-    },
+// not exported
+const s3 = new S3Client({
+  region: process.env.S3_REGION ?? "us-east-2",
+  ...(process.env.S3_ENDPOINT ? { endpoint: process.env.S3_ENDPOINT } : {}),
+  credentials: {
+    accessKeyId: process.env.S3_ACCESS_KEY_ID ?? "",
+    secretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? "",
+  },
 });
-const BUCKET = "amzn-s3-crm-imgs-089475198541-us-east-2-an";
 
+export async function uploadFile(file: File, participationId: number) {
+  try {
+    const bucket = process.env.S3_BUCKET;
+    if (!bucket) throw new Error("S3_BUCKET is not set");
 
-
-
-export async function POST(file: File, participationId: number) {
-    const key = `uploads/${crypto.randomUUID()}-${file.name}`;
+    const safeName = file.name.replace(/[^\w.\-]+/g, "_");
+    const key = `uploads/${crypto.randomUUID()}-${safeName}`;
     const currentUser = await getUserId();
-    console.log("uploading file to S3 with key:", key);
-    const result = await s3.send(new PutObjectCommand({
-        Bucket: BUCKET,
-        Key: key,
-        Body: Buffer.from(await file.arrayBuffer()),
-        ContentType: file.type, 
-    }));
-    console.log("file uploaded to S3 with key:", key);
 
-    const dbFile = await db.orm.public.File.create({
-        key: key,
-        name: file.name,
-        path: file.webkitRelativePath,
-        size: file.size,
-        type: file.type,
-        participationId: participationId,
-        uploadedById: currentUser ?? -1, // Might want to change this null handling later
+    await s3.send(new PutObjectCommand({
+      Bucket: bucket,
+      Key: key,
+      Body: Buffer.from(await file.arrayBuffer()),
+      ContentType: file.type,
+    }));
+
+    await db.orm.public.File.create({
+      key,
+      name: file.name,
+      path: file.webkitRelativePath,
+      size: file.size,
+      type: file.type,
+      participationId,
+      uploadedById: currentUser ?? -1,
     });
 
-    if (!dbFile) {
-        console.error("Failed to create file record in database for key:", key);
-        return { result: "Error", message: "Failed to create file record in database." };
-    }
-    else console.log("file record created in database for key:", key);
-
-    return result;
+    return { ok: true as const, key };
+  } catch (e) {
+    console.error("uploadFile failed:", e);
+    return { ok: false as const, error: "Upload failed" };
+  }
 }
-
-// export async function GET(key: string) {
-//     const dbFile = await db.orm.public.File.where({ key }).first();
-//     if (!dbFile) {
-//         console.error("File not found in database for key:", key);
-//         return { result: "Error", message: "File not found in database." };
-//     }
-    
-//     const result = await s3.send(new GetObjectCommand({
-//         Bucket: BUCKET,
-//         Key: key,
-//     }));
-
-//     if (!result.$metadata.httpStatusCode || result.$metadata.httpStatusCode !== 200) {
-//         console.error("Failed to retrieve file from S3 for key:", key);
-//         return { result: "Error", message: "Failed to retrieve file from S3." };
-//     }
-//     return result;
-// }

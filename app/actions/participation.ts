@@ -5,7 +5,7 @@ import z from "zod";
 import { refresh } from "next/cache";
 import { ProgramTypes, StatusTypes } from "../types";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
-import { POST } from "../../lib/s3";
+import { uploadFile } from "@/lib/s3";
 
 
 
@@ -193,7 +193,7 @@ export async function addSoonInstance(formData: FormData, attachments?: File[]) 
         // Add files to S3 bucket and their keys to Files table
         if (attachments && attachments.length > 0) {
             for (const file of attachments) {
-                const result = await POST(file, participation.id)
+                const result = await uploadFile(file, participation.id)
                 if (!result) {
                     return {result: "Error", message: "Failed to upload file to S3."}
                 }
