@@ -32,11 +32,11 @@ export const columns = columnHelper.columns([
         header: "Actions",
         cell: ({ row }) => (
         <div className="flex flex-wrap items-center justify-center gap-2">
-            <PageActionLink href={`/details/contacts/${row.original.id}`}>
+            <PageActionLink href={`/details/schools/${row.original.id}`}>
             View details
             </PageActionLink>
             <PageActionLink
-            href={`/details/contacts/${row.original.id}/delete`}
+            href={`/details/schools/${row.original.id}/delete`}
             destructive
             >
             <Trash />

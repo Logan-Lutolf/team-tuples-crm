@@ -22,6 +22,7 @@
     "email-tracking:authorize": "node --env-file-if-exists=.env.local scripts/authorize-gmail.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1185.0",
     "@base-ui/react": "^1.9.0",
     "@modelcontextprotocol/sdk": "1.32.2",
     "@prisma/orm-postgres": "8.0.0-rc.17",
@@ -34,6 +35,7 @@
     "dotenv": "^18.0.4",
     "jose": "^6.2.15",
     "lucide-react": "^1.61.0",
+    "multer": "^2.5.0",
     "next": "16.3.6",
     "next-client-cookies": "^2.1.3",
     "next-cloudinary": "^7.0.0",

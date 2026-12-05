@@ -7,5 +7,5 @@ import { columns } from "@/components/custom/columns/organization-columns";
 
 
 export function OrganizationTable({data}: {data: Organization[]}) {
-    return <DataTable columns={columns} data={data} />
+    return <DataTable columns={columns} data={data} dataType="organizations"/>
 }
