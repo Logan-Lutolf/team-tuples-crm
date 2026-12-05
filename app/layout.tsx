@@ -33,7 +33,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} h-full antialiased`}>    
+      className={`${inter.variable} h-full antialiased`}
+      suppressHydrationWarning>    
       <body className="min-h-full flex bg-var(--background-primary)">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>  
         <ToastProvider>

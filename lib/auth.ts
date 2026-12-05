@@ -12,6 +12,15 @@ export async function getUserRole() {
     return payload?.userRoles
 }
 
+export async function getUserId() {
+    const cookiesStore = await cookies()
+    const session = cookiesStore.get('session')?.value
+    const payload = await decrypt(session)
+
+    return payload?.userId
+}
+
+
 export async function canEdit() {
     const userRoles = await getUserRole()
     if (userRoles?.includes("ADMIN")) return true

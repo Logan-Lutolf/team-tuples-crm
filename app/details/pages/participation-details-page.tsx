@@ -5,6 +5,7 @@ import { ParticipationNotesContainer } from "@/components/custom/details-compone
 import { DataTable } from "@/components/ui/data-table";
 import { studentColumns } from "../columns/contacts-columns";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import AttachmentList from "@/app/program-instances/forms/attachment-list";
 
 interface ParticipationDetailsPageProps {
     part: Participation,
@@ -14,7 +15,12 @@ interface ParticipationDetailsPageProps {
 export function ParticipationDetailsPage({part, contacts}: ParticipationDetailsPageProps) {
     return (
         <div className="flex flex-col gap-8">
-            <NameInfoContainer type="participation" obj={part} />
+            
+            <div className="flex flex-row justify-between gap-8">
+                <NameInfoContainer type="participation" obj={part} />
+                <AttachmentList attachments={[]} />
+            </div>
+            
             
             <div className="flex flex-row justify-between gap-8">
                 <ParticipationInfoCardContainer part={part}/>

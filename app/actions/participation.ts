@@ -4,6 +4,8 @@ import { db } from "@/prisma/db";
 import z from "zod";
 import { refresh } from "next/cache";
 import { ProgramTypes, StatusTypes } from "../types";
+import { PutObjectCommand } from "@aws-sdk/client-s3";
+import { POST } from "../api/upload/route";
 
 
 
@@ -29,10 +31,11 @@ const theatreSchema = z.object({
     students: z.array(studentSchema),
     notes: z.string().optional(),
     startDate: z.string(),
-    endDate: z.string().or(z.literal("")).optional()
+    endDate: z.string().or(z.literal("")).optional(),
+    attachments: z.array(z.instanceof(File)).optional()
 })
 
-export async function addTheatreInstance(formData: FormData) {
+export async function addTheatreInstance(formData: FormData, attachments?: File[]) {
     // 1. Parse formData into object using schema
     const rawData = Object.fromEntries(formData)
     
@@ -76,6 +79,9 @@ export async function addTheatreInstance(formData: FormData) {
         })
 
         if (!participation) return {result: "Error", message: "Failed to create theatre participation."}
+
+        // Add files to S3 bucket and their keys to Files table
+
 
     // 4. Add coordinator to ParticipationEmployees
         const partEmp = await db.orm.public.ParticipationEmployees.create({
@@ -139,7 +145,7 @@ export async function addTheatreInstance(formData: FormData) {
 }
 
 
-export async function addSoonInstance(formData: FormData) {
+export async function addSoonInstance(formData: FormData, attachments?: File[]) {
     // 1. Parse formData into object using schema
     const rawData = Object.fromEntries(formData)
     
@@ -183,6 +189,23 @@ export async function addSoonInstance(formData: FormData) {
         })
 
         if (!participation) return {result: "Error", message: "Failed to create stories of our neighbors participation."}
+
+        // Add files to S3 bucket and their keys to Files table
+        if (attachments && attachments.length > 0) {
+            for (const file of attachments) {
+                const result = await POST(file, participation.id)
+                if (!result) {
+                    return {result: "Error", message: "Failed to upload file to S3."}
+                }
+            }
+        }
+        console.log("Files uploaded to S3 successfully.")
+
+        
+
+        
+
+
 
     // 4. Add coordinator to ParticipationEmployees
         const partEmp = await db.orm.public.ParticipationEmployees.create({
