@@ -1,12 +1,12 @@
-import { AttachmentCard } from "@/components/custom/attachment-card";
-import { AttachmentGroup } from "@/components/ui/attachment";
-
+import { AttachmentCard } from "@/components/custom/attachment-card"
+import { AttachmentGroup } from "@/components/ui/attachment"
+import { AttachmentItem, isSaved } from "@/app/types"
 
 export default function AttachmentList({
     attachments,
     onRemove,
 }: {
-    attachments: File[]
+    attachments: AttachmentItem[]
     onRemove?: (index: number) => void
 }) {
     if (attachments.length === 0) {
@@ -18,8 +18,11 @@ export default function AttachmentList({
             <AttachmentGroup>
                 {attachments.map((attachment, i) => (
                     <AttachmentCard
-                        // File has no id; name + index is stable enough for a removable list
-                        key={`${attachment.name}-${attachment.lastModified}-${i}`}
+                        key={
+                            isSaved(attachment)
+                                ? `saved-${attachment.id}`
+                                : `${attachment.name}-${attachment.lastModified}-${i}`
+                        }
                         attachment={attachment}
                         onRemove={onRemove ? () => onRemove(i) : undefined}
                     />

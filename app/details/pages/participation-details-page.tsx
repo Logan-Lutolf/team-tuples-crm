@@ -1,4 +1,4 @@
-import { Participation, PersonWithStudent } from "@/app/types";
+import { Participation, PersonWithStudent, SavedAttachment } from "@/app/types";
 import { NameInfoContainer } from "@/components/custom/details-components/name-info-container";
 import { ParticipationInfoCardContainer, ParticipationOtherInfoCardContainer } from "@/components/custom/details-components/participation-info-card-container";
 import { ParticipationNotesContainer } from "@/components/custom/details-components/participation-notes-container";
@@ -10,15 +10,16 @@ import AttachmentList from "@/app/program-instances/forms/attachment-list";
 interface ParticipationDetailsPageProps {
     part: Participation,
     contacts: PersonWithStudent[]
+    attachments: SavedAttachment[]
 }
 
-export function ParticipationDetailsPage({part, contacts}: ParticipationDetailsPageProps) {
+export function ParticipationDetailsPage({part, contacts, attachments}: ParticipationDetailsPageProps) {
     return (
         <div className="flex flex-col gap-8">
             
             <div className="flex flex-row justify-between gap-8">
                 <NameInfoContainer type="participation" obj={part} />
-                <AttachmentList attachments={[]} />
+                <AttachmentList attachments={attachments} />
             </div>
             
             

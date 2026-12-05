@@ -1,7 +1,7 @@
 "use server"
 
 import { NextResponse } from "next/server";
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 import crypto from "crypto";
 import { db } from "@/prisma/db";
 import { getUserId } from "@/lib/auth";
@@ -40,5 +40,24 @@ export async function POST(file: File, participationId: number) {
     }
     else console.log("file record created in database for key:", key);
 
+    return result;
+}
+
+export async function GET(key: string) {
+    const dbFile = await db.orm.public.File.where({ key }).first();
+    if (!dbFile) {
+        console.error("File not found in database for key:", key);
+        return { result: "Error", message: "File not found in database." };
+    }
+    
+    const result = await s3.send(new GetObjectCommand({
+        Bucket: BUCKET,
+        Key: key,
+    }));
+
+    if (!result.$metadata.httpStatusCode || result.$metadata.httpStatusCode !== 200) {
+        console.error("Failed to retrieve file from S3 for key:", key);
+        return { result: "Error", message: "Failed to retrieve file from S3." };
+    }
     return result;
 }
