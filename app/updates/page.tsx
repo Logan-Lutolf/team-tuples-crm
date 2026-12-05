@@ -106,6 +106,13 @@ export default function UpdatesPage() {
                             <li>The organization table row's “View Details” button no longer incorrectly links to a contact instead of an organization.</li>
                             <li>Fixed hydration error that caused rendering issues on some pages.</li>
                         </ul>
+                        <br/>
+
+                        <h3 className="underline">Settings:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>Made visual improvements to the user settings dialog.</li>
+                            <li>Users can now switch between dark and light mode (dark node colors are placeholders).</li>
+                        </ul>
                     </AccordionContent>
                 </AccordionItem>
 
