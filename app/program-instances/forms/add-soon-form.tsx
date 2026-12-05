@@ -170,7 +170,7 @@ export function AddSoonForm() {
                         </FieldGroup>
                     </div>
 
-                    <div className="flex flex-col gap-4 mt-12">
+                    <div className="flex flex-col gap-4 mt-8">
                         <div className="flex flex-row gap-2 justify-between">
                             {/* <StudentSearch onAdd={addExistingStudent}/> */}
                             Will be an "add existing student" search here.
@@ -180,7 +180,7 @@ export function AddSoonForm() {
                         <DataTable columns={cols} data={students} paginationEnabled={false} visibleRows={3} searchEnabled={false} visibilityEnabled={false}/>
                     </div>
                     
-                    <div className="flex flex-row gap-4 mt-12">
+                    <div className="flex flex-row gap-4 mt-4">
                         <Field className="mt-4 w-1/3">
                             <FieldLabel>Notes</FieldLabel>
                             <Textarea name="notes"/>
