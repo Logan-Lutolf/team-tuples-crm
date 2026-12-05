@@ -389,3 +389,19 @@ model SmartEmailSync {
   lockToken String?
   lockUntil TimestamptzString?
 }
+
+
+model File {
+  id Int @id @default(autoincrement())
+  key String @unique
+  name String
+  path String?
+  size Int
+  type String
+  uploadedById Int
+  uploadedAt TimestamptzString @default(now())
+
+  uploadedBy Employee @relation(fields: [uploadedById], references: [personId])
+  participation Participation @relation(fields: [participationId], references: [id])
+  participationId Int
+}

@@ -35,7 +35,7 @@ type Student = {
     email?: string,
     phone?: string,
     guardianEmail: string,
-    guardianPhone?: string
+    guardianPhone?: string,
 }
 
 
@@ -82,7 +82,7 @@ export function AddSoonForm() {
     }
 
     async function handleSubmit(formData: FormData) {
-        const result = await addSoonInstance(formData)
+        const result = await addSoonInstance(formData, attachments)
 
         if (result.result == "Success") {
             setOpen(false)

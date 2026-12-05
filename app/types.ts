@@ -172,3 +172,16 @@ export const CONTACT_TYPES = [ // Redundancy here; edit later
 ] as const
 
 
+
+
+export type SavedAttachment = {
+    id: number
+    name: string
+    size: number
+    type: string
+    url: string
+}
+
+export type AttachmentItem = File | SavedAttachment
+
+export const isSaved = (a: AttachmentItem): a is SavedAttachment => "url" in a
