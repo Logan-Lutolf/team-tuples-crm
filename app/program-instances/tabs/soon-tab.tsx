@@ -3,6 +3,7 @@ import { DataTable } from "@/components/ui/data-table";
 import { columns } from "../columns";
 import { AddSoonForm } from "../forms/add-soon-form";
 import { Search } from "@/components/custom/searches/search";
+import { NewAddSoonForm } from "../forms/new-add-page";
 
 
 
@@ -11,8 +12,8 @@ export function SoonTab({data}: {data: Participation[]}) {
         <div className="flex flex-col gap-4 mt-4">
             <div className="flex flex-row justify-end">
                 
-                
-                <AddSoonForm/>
+                <NewAddSoonForm/>
+                {/* <AddSoonForm/> */}
             </div>
             
             <DataTable columns={columns} data={data} dataType="Stories of Our Neighbors participations" />

@@ -5,7 +5,7 @@ import z from "zod";
 import { refresh } from "next/cache";
 import { ProgramTypes, StatusTypes } from "../types";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
-import { uploadFile } from "@/lib/s3";
+import { uploadFile } from "@/app/api/upload/route";
 
 
 
@@ -145,10 +145,148 @@ export async function addTheatreInstance(formData: FormData, attachments?: File[
 }
 
 
+// export async function addSoonInstance(formData: FormData, attachments?: File[]) {
+//     // 1. Parse formData into object using schema
+//     const rawData = Object.fromEntries(formData)
+    
+//     let students: unknown = []
+//     try {
+//         students = JSON.parse(String(rawData.students ?? "[]"))
+//     } catch {
+//         return { result: "Error", message: "Invalid students data." }
+//     }
+
+//     const parsed = theatreSchema.safeParse({ ...rawData, students })
+//     if (!parsed.success) {
+//         console.log(parsed.error.issues)
+//         return { result: "Error", message: "Failed to create stories of our neighbors participation: invalid form data." }
+//     }
+
+
+//     const { name, coordinator, contact, org, students: studentList, notes, startDate, endDate } = parsed.data
+//     try {
+//     // 2. Find necessary entities
+//         // 2a. Find contact; error if not found
+//         const contactResult = await db.orm.public.Person.where({id: contact}).first()
+
+//         // 2b. Find coordinator; error if not found
+//         const coordinatorResult = await db.orm.public.Person.where({id: coordinator}).first()
+
+//         // 2c. Find organization; error if not found
+//         const orgResult = await db.orm.public.Organization.where({id: org}).first()
+
+//         if (!contactResult || !coordinatorResult || !orgResult) 
+//             return {result: "Error", message: "Failed to create stories of our neighbors participation: org, contact, or coordinator not found."}
+    
+//     // 3. Create participation
+//         const participation = await db.orm.public.Participation.create({
+//             name: name,
+//             startDate: startDate,
+//             endDate: endDate, 
+//             programType: "STORIES_OF_OUR_NEIGHBORS",
+//             notes: notes,
+//             organizationId: orgResult.id
+//         })
+
+//         if (!participation) return {result: "Error", message: "Failed to create stories of our neighbors participation."}
+
+//         // Add files to S3 bucket and their keys to Files table
+//         if (attachments && attachments.length > 0) {
+//             for (const file of attachments) {
+//                 const result = await uploadFile(file, participation.id)
+//                 if (!result.ok) {
+//                     return {result: "Error", message: "Failed to upload file to S3."}
+//                 }
+//             }
+//         }
+//         console.log("Files uploaded to S3 successfully.")
+
+        
+
+        
+
+
+
+//     // 4. Add coordinator to ParticipationEmployees
+//         const partEmp = await db.orm.public.ParticipationEmployees.create({
+//             participationId: participation.id,
+//             employeeId: coordinatorResult.id
+//         })
+
+//         if (!partEmp) 
+//             return {result: "Error", message: "Failed to create stories of our neighbors participation: Adding to ParticipationEmployees table failed."}
+
+//     // 5. Add contact to ParticipationContacts
+//         const partCont = await db.orm.public.ParticipationContacts.create({
+//             participationId: participation.id,
+//             personId: contactResult.id
+//         })
+
+//         if (!partCont) 
+//             return {result: "Error", message: "Failed to create stories of our neighbors participation: Adding to ParticipationContacts table failed."}
+
+//     // 6. Create all students (iterate through array)
+//         for (const s of studentList) {
+//             // 6a. Create person
+//             const person = await db.orm.public.Person.create({
+//                 name: s.name,
+//                 dob: s.dob,
+//                 email: s.email,
+//                 phone: s.phone,
+//                 orgId: s.org ? Number(s.org) : null,
+//             })
+
+//             if (!person) 
+//                 return {result: "Error", message: "Failed to create stories of our neighbors participation: Error addding student to Person table."}
+
+//             // 6b. Create student
+//             const student = await db.orm.public.Student.create({
+//                 personId: person.id,
+//                 guardianEmail: s.guardianEmail,
+//                 guardianPhone: s.guardianPhone
+//             })
+
+//             if (!student)
+//                 return {result: "Error", message: "Failed to create stories of our neighbors participation: Error addding student to Student table."}
+
+//             // 6c. Add person to ParticipationContacts
+//             const studentPart = await db.orm.public.ParticipationContacts.create({
+//                 personId: person.id,
+//                 participationId: participation.id
+//             })
+            
+//             if (!studentPart)
+//                 return {result: "Error", message: "Failed to create stories of our neighbors participation: Error adding to ParticipationContacts table."}
+//         }
+
+//         refresh()
+//         return {result: "Success", message: "Stories of Our Neighbors instance creation successfull."}
+//     }
+//     catch (error) {
+//         console.log(error)
+//         return {result: "Error", message: "" + error}
+//     }
+// }
+
+
+
+
+
+export async function deleteParticipation(formData: FormData) {
+    
+}
+
+
+
+
+
+
 export async function addSoonInstance(formData: FormData, attachments?: File[]) {
     // 1. Parse formData into object using schema
     const rawData = Object.fromEntries(formData)
-    
+    // Files aren't part of the schema; they're handled separately below
+    delete rawData.attachments
+
     let students: unknown = []
     try {
         students = JSON.parse(String(rawData.students ?? "[]"))
@@ -162,6 +300,21 @@ export async function addSoonInstance(formData: FormData, attachments?: File[]) 
         return { result: "Error", message: "Failed to create stories of our neighbors participation: invalid form data." }
     }
 
+    // Accept files either as the second argument or appended to the FormData as "attachments"
+    const files: File[] = (attachments?.length
+        ? attachments
+        : (formData.getAll("attachments") as unknown[]).filter(
+            (f): f is File => f instanceof File && f.size > 0
+        )
+    )
+
+    // Validate files BEFORE creating anything so a bad file doesn't leave a half-created record
+    const MAX_FILE_SIZE = 4 * 1024 * 1024
+    for (const file of files) {
+        if (file.size > MAX_FILE_SIZE) {
+            return { result: "Error", message: `${file.name} is too large (max 4 MB).` }
+        }
+    }
 
     const { name, coordinator, contact, org, students: studentList, notes, startDate, endDate } = parsed.data
     try {
@@ -175,14 +328,14 @@ export async function addSoonInstance(formData: FormData, attachments?: File[]) 
         // 2c. Find organization; error if not found
         const orgResult = await db.orm.public.Organization.where({id: org}).first()
 
-        if (!contactResult || !coordinatorResult || !orgResult) 
+        if (!contactResult || !coordinatorResult || !orgResult)
             return {result: "Error", message: "Failed to create stories of our neighbors participation: org, contact, or coordinator not found."}
-    
+
     // 3. Create participation
         const participation = await db.orm.public.Participation.create({
             name: name,
             startDate: startDate,
-            endDate: endDate, 
+            endDate: endDate,
             programType: "STORIES_OF_OUR_NEIGHBORS",
             notes: notes,
             organizationId: orgResult.id
@@ -190,30 +343,13 @@ export async function addSoonInstance(formData: FormData, attachments?: File[]) 
 
         if (!participation) return {result: "Error", message: "Failed to create stories of our neighbors participation."}
 
-        // Add files to S3 bucket and their keys to Files table
-        if (attachments && attachments.length > 0) {
-            for (const file of attachments) {
-                const result = await uploadFile(file, participation.id)
-                if (!result) {
-                    return {result: "Error", message: "Failed to upload file to S3."}
-                }
-            }
-        }
-        console.log("Files uploaded to S3 successfully.")
-
-        
-
-        
-
-
-
     // 4. Add coordinator to ParticipationEmployees
         const partEmp = await db.orm.public.ParticipationEmployees.create({
             participationId: participation.id,
             employeeId: coordinatorResult.id
         })
 
-        if (!partEmp) 
+        if (!partEmp)
             return {result: "Error", message: "Failed to create stories of our neighbors participation: Adding to ParticipationEmployees table failed."}
 
     // 5. Add contact to ParticipationContacts
@@ -222,7 +358,7 @@ export async function addSoonInstance(formData: FormData, attachments?: File[]) 
             personId: contactResult.id
         })
 
-        if (!partCont) 
+        if (!partCont)
             return {result: "Error", message: "Failed to create stories of our neighbors participation: Adding to ParticipationContacts table failed."}
 
     // 6. Create all students (iterate through array)
@@ -236,7 +372,7 @@ export async function addSoonInstance(formData: FormData, attachments?: File[]) 
                 orgId: s.org ? Number(s.org) : null,
             })
 
-            if (!person) 
+            if (!person)
                 return {result: "Error", message: "Failed to create stories of our neighbors participation: Error addding student to Person table."}
 
             // 6b. Create student
@@ -254,9 +390,22 @@ export async function addSoonInstance(formData: FormData, attachments?: File[]) 
                 personId: person.id,
                 participationId: participation.id
             })
-            
+
             if (!studentPart)
                 return {result: "Error", message: "Failed to create stories of our neighbors participation: Error adding to ParticipationContacts table."}
+        }
+
+    // 7. Upload files LAST, once all DB writes have succeeded.
+        //    uploadFile returns { ok, ... } (always truthy), so check result.ok.
+        for (const file of files) {
+            const result = await uploadFile(file, participation.id)
+            if (!result.ok) {
+                refresh()
+                return {
+                    result: "Error",
+                    message: `Participation was created, but uploading "${file.name}" failed: ${result.error}`
+                }
+            }
         }
 
         refresh()
@@ -267,6 +416,16 @@ export async function addSoonInstance(formData: FormData, attachments?: File[]) 
         return {result: "Error", message: "" + error}
     }
 }
+
+
+
+
+
+
+
+
+
+
 
 
 
