@@ -1,7 +1,6 @@
 'use client'
 
 import { Field, FieldLabel } from "@/components/ui/field";
-import { deleteEmployee } from "../../actions/employee";
 import { Input } from "@/components/ui/input";
 import { DialogClose } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -25,11 +24,11 @@ export function DeleteParticipationForm({ id, name, onSuccess }: DeleteParticipa
             return;
         }
         else {
-            const result = await deleteParticipation(formData);
-            if (result.success) {
-                showToast("Participation Deleted", `Participation ${name} has been deleted successfully.`);
+            const result = await deleteParticipation(Number(formData.get("participationId") as string));
+            if (result.result == "Success") {
+                showToast(result.result, result.message, "success");
             } else {
-                showToast("Delete Failed", result.message, "error");
+                showToast(result.result, result.message, "error");
             }
             onSuccess?.();
         }
