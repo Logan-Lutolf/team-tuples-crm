@@ -171,7 +171,7 @@ model Program {
 
   participations Participation[]
   createdAt TimestamptzString @default(now())
-  updatedAt temporal.updatedAtString()
+  updatedAt TimestampString
 }
 
 
@@ -247,7 +247,7 @@ model Organization {
   address       Address?
 
   createdAt TimestamptzString @default(now())
-  updatedAt temporal.updatedAtString()
+  updatedAt TimestamptzString
 
   // interactions Interaction[]
 
@@ -265,7 +265,7 @@ model Person {
   address Address?
   dob     DateString?
   createdAt TimestamptzString @default(now())
-  updatedAt temporal.updatedAtString()
+  updatedAt TimestamptzString
 
   // FKs
   employee        Employee?

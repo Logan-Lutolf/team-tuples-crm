@@ -9,15 +9,13 @@ import { showToast } from "@/lib/utils";
 import { CoordinatorSearch } from "@/components/custom/searches/coordinator-search";
 import { PersonSearch } from "@/components/custom/searches/person-search";
 import { OrganizationSearch } from "@/components/custom/searches/organization-search";
-import { StudentSearch } from "@/components/custom/searches/student-search";
-import { Minus, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 import { DataTable } from "@/components/ui/data-table";
 import { getStudentCols } from "../columns";
 import { Textarea } from "@/components/ui/textarea";
-import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription } from "@/components/ui/drawer";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { addTheatreInstance } from "@/app/actions/participation";
-import { set } from "zod";
+import { createParticipation } from "@/app/actions/participation";
+
 
 export type StudentResult = Required<Pick<Student, "name" | "dob" | "email" | "phone" | "guardianEmail" | "guardianPhone">> & {
     id: number
@@ -80,7 +78,7 @@ export function AddTheatreForm() {
     }
 
     async function handleSubmit(formData: FormData) {
-        const result = await addTheatreInstance(formData)
+        const result = await createParticipation(formData, "MEMORY_OF_NATIONS_THEATRE")
 
         if (result.result == "Success") {
             setOpen(false)

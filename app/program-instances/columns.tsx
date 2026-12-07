@@ -5,9 +5,12 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { type DataTableFeatures } from "../../components/ui/data-table-features"
 import { Participation } from '../types'
 import { Button } from '@/components/ui/button'
-import { X } from 'lucide-react'
+import { Trash, X } from 'lucide-react'
 import { StudentResult } from './forms/add-theatre-form'
 import { camelCaseIt, dateParsing } from '@/lib/utils'
+import { PageActionLink } from '@/components/records/page-action-link'
+import { DeleteParticipationForm } from './forms/delete-form'
+import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog'
 
 type Student = {
     personId?: number
@@ -44,7 +47,24 @@ export const columns = columnHelper.columns([
         header: "Status",
         cell: ({row}) => camelCaseIt(row.original.status)
     }),
-    
+    columnHelper.display({
+        id: "actions",
+        header: "Actions",
+        cell: ({ row }) => (
+        <div className="flex flex-wrap items-center justify-center gap-2">
+            <PageActionLink href={`/details/participations/${row.original.id}`}>
+            View details
+            </PageActionLink>
+            
+            <Dialog>
+                <DialogTrigger render={<Button variant="destructive"> <Trash/> </Button>}/>
+                <DialogContent>
+                    <DeleteParticipationForm id={row.original.id} name={row.original.name}/>
+                </DialogContent>
+            </Dialog>
+        </div>
+        ),
+    }),
 ])
 
 
