@@ -1,5 +1,3 @@
-"use server"
-
 import { GetObjectCommand, S3Client } from "@aws-sdk/client-s3"
 import { getUserId } from "@/lib/auth"
 import { db } from "@/prisma/db"
@@ -18,8 +16,6 @@ export async function GET(
     const { id } = await params
     const file = await db.orm.public.File.where({ id: Number(id) }).first()
     if (!file) return new Response("Not found", { status: 404 })
-
-    // TODO: also check this user may access file.participationId
 
     try {
         const obj = await s3.send(new GetObjectCommand({ Bucket: BUCKET, Key: file.key }))
