@@ -16,7 +16,7 @@ import { getStudentCols } from "../columns";
 import { Textarea } from "@/components/ui/textarea";
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription } from "@/components/ui/drawer";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { addSoonInstance, addTheatreInstance } from "@/app/actions/participation";
+import { createParticipation } from "@/app/actions/participation";
 import { set } from "zod";
 import AttachmentList from "./attachment-list";
 
@@ -82,7 +82,7 @@ export function AddSoonForm() {
     }
 
     async function handleSubmit(formData: FormData) {
-        const result = await addSoonInstance(formData, attachments)
+        const result = await createParticipation(formData, "STORIES_OF_OUR_NEIGHBORS",attachments)
 
         if (result.result == "Success") {
             setOpen(false)
@@ -91,23 +91,23 @@ export function AddSoonForm() {
         else showToast(result.result, result.message, "error")
     }
 
-    // function addExistingStudent(s: StudentResult) {
-    // setStudents((prev) =>
-    //     prev.some((p) => p.personId === s.id)
-    //         ? prev
-    //         : [...prev, {
-    //             personId: s.id,
-    //             name: s.name,
-    //             dob: s.dob,
-    //             org: s.orgId,
-    //             orgName: s.orgName,
-    //             email: s.email,
-    //             phone: s.phone,
-    //             guardianEmail: s.guardianEmail,
-    //             guardianPhone: s.guardianPhone,
-    //         }]
-    //     )
-    // }
+    function addExistingStudent(s: StudentResult) {
+    setStudents((prev) =>
+        prev.some((p) => p.personId === s.id)
+            ? prev
+            : [...prev, {
+                personId: s.id,
+                name: s.name,
+                dob: s.dob,
+                org: s.orgId,
+                orgName: s.orgName,
+                email: s.email,
+                phone: s.phone,
+                guardianEmail: s.guardianEmail,
+                guardianPhone: s.guardianPhone,
+            }]
+        )
+    }
 
     return (
         <Dialog>
@@ -171,11 +171,11 @@ export function AddSoonForm() {
                     </div>
 
                     <div className="flex flex-col gap-4 mt-8">
-                        <div className="flex flex-row gap-2 justify-between">
+                        <div className="flex flex-row gap-2 justify-end">
                             {/* <StudentSearch onAdd={addExistingStudent}/> */}
-                            Will be an "add existing student" search here.
                             
-                            <Button type="button" className="cursor-pointer" onClick={() => setCreateNew(true)}><Plus/> Create New</Button>
+                            
+                            <Button type="button" className="cursor-pointer" onClick={() => setCreateNew(true)}><Plus/> Create New Student</Button>
                         </div>
                         <DataTable columns={cols} data={students} paginationEnabled={false} visibleRows={3} searchEnabled={false} visibilityEnabled={false}/>
                     </div>
