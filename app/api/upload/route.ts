@@ -19,7 +19,7 @@ const ALLOWED_TYPES = new Set([
 
 // not exported
 const s3 = new S3Client({
-  region: process.env.S3_REGION ?? "auto", // "auto" for Tigris (t3.storage.dev)
+  region: process.env.S3_REGION ?? "us-east-2", // "auto" for Tigris (t3.storage.dev)
   ...(process.env.S3_ENDPOINT ? { endpoint: process.env.S3_ENDPOINT } : {}),
   credentials: {
     accessKeyId: process.env.S3_ACCESS_KEY_ID ?? "",
