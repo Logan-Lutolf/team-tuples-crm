@@ -15,6 +15,7 @@ const ALLOWED_TYPES = new Set([
   "image/webp",
   "text/plain",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.sheet" // Add webp
 ]);
 
 // not exported
