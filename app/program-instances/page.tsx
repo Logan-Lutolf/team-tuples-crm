@@ -20,21 +20,14 @@ export default async function ProgramInstancesPage() {
                     <TabsList>
                         <TabsTrigger value="soon">Stories of Our Neighbors</TabsTrigger>
                         <TabsTrigger value="theatre">Theatre Production</TabsTrigger>
-                        <TabsTrigger value="storyOn">storyOn</TabsTrigger>
                         <TabsTrigger value="seminars">Seminars</TabsTrigger>
-                        {/* <TabsTrigger value="program5">Program #5</TabsTrigger> */}
                     </TabsList>
-
-                    
                 </div>
                 
                 
-                {/* <TabsContent value="seminars"><SeminarTabContainer/></TabsContent> */}
-                <TabsContent value="seminars">This tab is under construction.</TabsContent>
+                <TabsContent value="seminars"><SeminarTabContainer/></TabsContent>
                 <TabsContent value="soon"><SoonTabContainer/></TabsContent>
                 <TabsContent value="theatre"><TheatreTabContainer/></TabsContent>
-                <TabsContent value="storyOn">This tab is under construction.</TabsContent>
-                {/* <TabsContent value="program5">This tab is under construction.</TabsContent> */}
             </Tabs>
         </div>
     )

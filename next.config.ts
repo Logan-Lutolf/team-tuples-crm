@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
 module.exports = {
     experimental: {
       serverActions: {
-        bodySizeLimit: '3mb',
+        bodySizeLimit: '5mb',
       },
     },
 }
