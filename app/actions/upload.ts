@@ -15,7 +15,7 @@ const ALLOWED_TYPES = new Set([
   "image/webp",
   "text/plain",
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.sheet" // Add webp
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" // Add webp
 ]);
 
 // not exported
@@ -69,10 +69,13 @@ export async function uploadFile(file: File, participationId: number) {
     });
 
     return { ok: true as const, key };
-  } catch (e) {
-    console.error("uploadFile failed:", e);
-    return { ok: false as const, error: "Upload failed" };
-  }
+  } catch (e: any) {
+  console.error("uploadFile failed:", e);
+  return {
+    ok: false as const,
+    error: `Upload failed: ${e?.name ?? "Error"}: ${e?.message ?? String(e)}`,
+  };
+}
 }
 
 
