@@ -5,7 +5,7 @@ import z from "zod";
 import { refresh } from "next/cache";
 import { ProgramTypes, StatusTypes } from "../types";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
-import { uploadFile } from "@/app/api/upload/route";
+import { uploadFile } from "@/app/actions/upload";
 import { camelCaseIt } from "@/lib/utils";
 
 
