@@ -115,7 +115,31 @@ export default function UpdatesPage() {
                         </ul>
                     </AccordionContent>
                 </AccordionItem>
+                <AccordionItem>
+                    <AccordionTrigger>07/12/2026</AccordionTrigger>
+                    <AccordionContent>
+                        <h3 className="underline">Bug Fixes:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>Deleting a participation no longer takes you to a “Record Not Found” page.</li>
+                            <li>Fixed bug in participation endpoints that prevented deletion.</li>
+                            <li>AWS errors have been patched up.</li>
+                        </ul>
+                        <br/>
 
+                        <h3 className="underline">Login Page:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>The login page has been reworked to look a lot nicer!</li>
+                            <li>Shoutout to Mira for rush-ordering the new design.</li>
+                        </ul>
+                        <br/>
+
+                        {/* <h3 className="underline">Participations:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li></li>
+                        </ul>
+                        <br/> */}
+                    </AccordionContent>
+                </AccordionItem>
             </Accordion>
         </div>
     )
