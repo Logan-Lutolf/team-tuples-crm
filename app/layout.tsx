@@ -49,7 +49,7 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${dmSans.variable} ${lora.variable} h-full antialiased`}
       suppressHydrationWarning>    
-      <body className="min-h-full flex bg-var(--background-primary)">
+      <body className="min-h-full flex bg-var(--background-primary) font-lora">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>  
         <ToastProvider>
           <div className="flex min-w-0 flex-1 flex-col bg-primary">  
