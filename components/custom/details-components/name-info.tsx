@@ -103,7 +103,7 @@ export function NameInfo<K extends EntityType>({type, obj, editPermission}: {
             <div className="flex flex-col gap-2 text-white">
                 <div className="flex flex-row gap-2 items-center">
                     <p className="text-3xl">{config.getName(obj)}</p>
-                    {editPermission && <Button size="xs" onClick={handleEdit}><Pencil/></Button>}
+                    {editPermission && <Button size="xs" variant="default2" onClick={handleEdit}><Pencil/></Button>}
                 </div>
                 <p className="text-base font-light italic">{config.getSubtitle?.(obj)}</p>
             </div>
@@ -118,7 +118,7 @@ export function NameInfo<K extends EntityType>({type, obj, editPermission}: {
                     </Field>
 
                     <div className="flex flex-row gap-4 mb-2">
-                        <Button type="submit" size="sm"><Save/></Button>
+                        <Button type="submit" variant="default2" size="sm"><Save/></Button>
                         <Button size="sm" variant="destructive" onClick={handleEdit}><X/></Button>
                     </div>
                 </div>

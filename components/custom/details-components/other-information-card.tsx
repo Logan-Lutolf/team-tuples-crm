@@ -52,7 +52,7 @@ export function OtherInformationCard({obj, editPermissions} : OtherInformationCa
                         <CardTitle className="flex flex-row justify-between items-center">
                         <span>Other Information</span>
                         <div className="flex flex-row gap-4 mb-2">
-                            <Button type="submit" size="sm"><Save/></Button>
+                            <Button type="submit" size="sm" variant="default2"><Save/></Button>
                             <Button size="sm" variant="destructive" onClick={handleEdit}><X/></Button>
                         </div>
                         
@@ -78,7 +78,7 @@ export function OtherInformationCard({obj, editPermissions} : OtherInformationCa
                 <CardContent>
                     <div className="flex flex-row justify-between items-center">
                         <CardTitle>Other Information</CardTitle>
-                        {editPermissions && <Button size="sm" onClick={() => setEditing(!editing)}><Pencil/></Button>}
+                        {editPermissions && <Button size="sm" variant="default2" onClick={() => setEditing(!editing)}><Pencil/></Button>}
                     </div>
                     <p>Branch Assigned: {obj.branchName? camelCaseIt(obj.branchName) : "Unknown Branch"}</p>
                     {"region" in obj && <p>Region: {obj.region? camelCaseIt(obj.region) : "Unknown Region"}</p>}
