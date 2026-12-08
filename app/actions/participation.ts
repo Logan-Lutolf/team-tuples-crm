@@ -5,7 +5,7 @@ import z from "zod";
 import { refresh } from "next/cache";
 import { ProgramTypes, StatusTypes } from "../types";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
-import { uploadFile } from "@/app/api/upload/route";
+import { uploadFile } from "@/app/actions/upload";
 import { camelCaseIt } from "@/lib/utils";
 
 
@@ -290,4 +290,73 @@ export async function deleteParticipation(id: number) {
         console.log(error)
         return { result: "Error", message: `Participation deletion failed: ${error}` }
     }
+}
+
+// Add file editing later
+const updateSchema = theatreSchema.partial()
+export async function updateParticipation(formData: FormData, id: number) {
+    const parsed = updateSchema.safeParse(Object.fromEntries(formData))
+    
+    if (!parsed.data) return {result: "Error", message: "Branch update failed."}
+    const {...scalars} = parsed.data
+
+    try {
+        const part = await db.orm.public.Participation.where({id: id}).update(scalars)
+        
+        if (part) {
+            refresh()
+            return {result: "Success", message: "Participation update successful."}
+        }
+        else return {result: "Error", message: "Participation update failed."}
+    }
+    catch (error) {
+        console.log(error)
+        return {result: "Error", message: "Participation update failed."}
+    }
+}
+
+
+const optionalId = z.preprocess(
+  v => (v === undefined || v === "" ? undefined : Number(v)),
+  z.number().int().positive().optional()
+)
+
+const involvementsSchema = z.object({
+  coordinator: optionalId,   // Employee.personId
+  contact: optionalId,       // Person.id
+  org: optionalId,           // Organization.id
+})
+
+export async function updateParticipation2(formData: FormData, id: number) {
+  const parsed = involvementsSchema.safeParse(Object.fromEntries(formData))
+  if (!parsed.success) {
+    console.log(parsed.error.flatten())
+    return { result: "error", message: "Invalid input." }
+  }
+  const { coordinator, contact, org } = parsed.data
+
+  try {
+    await db.transaction(async (tx) => {
+      if (org !== undefined) {
+        await tx.orm.public.Participation.where({ id }).update({ organizationId: org })
+      }
+
+      if (coordinator !== undefined) {
+        // single coordinator per participation: replace existing rows
+        await tx.orm.public.ParticipationEmployees.where({ participationId: id }).delete()
+        await tx.orm.public.ParticipationEmployees.create({ participationId: id, employeeId: coordinator })
+      }
+
+      if (contact !== undefined) {
+        await tx.orm.public.ParticipationContacts.where({ participationId: id }).delete()
+        await tx.orm.public.ParticipationContacts.create({ participationId: id, personId: contact })
+      }
+    })
+
+    refresh()
+    return { result: "success", message: "Participation update successful." }
+  } catch (error) {
+    console.log(error)
+    return { result: "error", message: "Participation update failed." }
+  }
 }
