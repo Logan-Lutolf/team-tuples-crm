@@ -1,7 +1,32 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
-export function PageActionLink({ href, children, destructive = false, fullWidth = false }: { href: string; children: ReactNode; destructive?: boolean; fullWidth?: boolean }) {
-    return <Link href={href} prefetch={false} className={buttonVariants({ variant: destructive ? 'destructive' : 'default', className: fullWidth ? 'w-full' : undefined })}>{children}</Link>
+export function PageActionLink({
+    href,
+    children,
+    destructive = false,
+    fullWidth = false,
+    className,
+    }: {
+    href: string
+    children: ReactNode
+    destructive?: boolean
+    fullWidth?: boolean
+    className?: string
+    }) {
+    return (
+        <Link
+        href={href}
+        prefetch={false}
+        className={cn(
+            buttonVariants({ variant: destructive ? 'destructive' : 'default2' }),
+            fullWidth && 'w-full',
+            className
+        )}
+        >
+        {children}
+        </Link>
+    )
 }

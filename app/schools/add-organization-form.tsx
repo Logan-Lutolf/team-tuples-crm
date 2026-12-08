@@ -65,9 +65,9 @@ export function AddOrganizationForm({ branches }: { branches: {name: string }[] 
 
     }
     return (
-        <form className="grid grid-cols-1 gap-4 sm:grid-cols-2 [&_[data-slot=select-trigger]]:w-full" action={submit}>
+        <form className="grid grid-cols-1 gap-4 sm:grid-cols-2 [&_[data-slot=select-trigger]]:w-full text-white" action={submit}>
             <Field>
-                <FieldLabel htmlFor="name">Name</FieldLabel>
+                <FieldLabel htmlFor="name" className="text-white">Name</FieldLabel>
                 <Input 
                     id="name"
                     name="name"
@@ -77,27 +77,27 @@ export function AddOrganizationForm({ branches }: { branches: {name: string }[] 
             </Field>
 
             <Field>
-                <FieldLabel htmlFor="street">Street address</FieldLabel>
+                <FieldLabel htmlFor="street" className="text-white">Street address</FieldLabel>
                 <Input id="street" name="street" required />
             </Field>
 
             <Field>
-                <FieldLabel htmlFor="city">City</FieldLabel>
+                <FieldLabel htmlFor="city" className="text-white">City</FieldLabel>
                 <Input id="city" name="city" required />
             </Field>
             <Field>
-                <FieldLabel htmlFor="country">Country</FieldLabel>
+                <FieldLabel htmlFor="country" className="text-white">Country</FieldLabel>
                 <Input id="country" name="country" required />
             </Field>
 
         
             <Field>
-                <FieldLabel htmlFor="zipCode">Postal code</FieldLabel>
+                <FieldLabel htmlFor="zipCode" className="text-white">Postal code</FieldLabel>
                 <Input id="zipCode" name="zipCode" required />
             </Field>
             
             <Field>
-                <FieldLabel htmlFor="type">Type</FieldLabel>
+                <FieldLabel htmlFor="type" className="text-white">Type</FieldLabel>
                 <Select required items={types} defaultValue="" name="type">
                     <SelectTrigger>
                         <SelectValue />
@@ -117,7 +117,7 @@ export function AddOrganizationForm({ branches }: { branches: {name: string }[] 
 
 
             <Field>
-                <FieldLabel htmlFor="phone">Phone Number</FieldLabel>
+                <FieldLabel htmlFor="phone" className="text-white">Phone Number</FieldLabel>
                 <Input 
                     name="phone"
                     type="text"

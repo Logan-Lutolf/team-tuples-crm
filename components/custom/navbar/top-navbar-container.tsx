@@ -30,7 +30,7 @@ export async function TopNavbarContainer() {
         )
 
     return (
-        <div className="">
+        <div className="font-dm-sans">
             <TopNavbar person={person} employee={employee} />
         </div>
     )
