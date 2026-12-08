@@ -37,10 +37,10 @@ export function TopNavbar({employee, person}: TopNavbarProps) {
   const [settingsOpen, setSettingsOpen] = useState(false)
 
   return (
-    <div className="flex flex-row justify-between">
+    <div className="flex flex-row justify-between text-white">
       <Image src={"/image.png"} alt={"Post Bellum Logo"} width={300} height={10}/>
 
-    <NavigationMenu orientation="horizontal" className="mt-2">
+    <NavigationMenu orientation="horizontal" className="mt-2 mb-2">
       <NavigationMenuList>
         <NavigationMenuItem>
           <NavigationMenuLink href="/dashboard">Dashboard</NavigationMenuLink>
@@ -70,7 +70,7 @@ export function TopNavbar({employee, person}: TopNavbarProps) {
         </NavigationMenuItem>}
 
         <NavigationMenuItem>
-          <NavigationMenuTrigger className="cursor-pointer">
+          <NavigationMenuTrigger className="bg-none rounded-full px-1 hover:ring-2 hover:ring-white/40 data-open:ring-2 data-open:ring-white/60 transition-shadow">
             <Avatar>
               <AvatarImage src={employee.pfpImgUrl} alt="" height="auto" width="auto" />
               <AvatarFallback>{nameInitials(person.name)}</AvatarFallback>

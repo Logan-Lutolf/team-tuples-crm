@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { loadRecommendations } from './recommendation-data'
+import { DashboardCard } from '@/components/custom/dashboard-card';
 
 type SuggestedContact = { id: number; name: string; role: string; email: string }
 
@@ -38,17 +38,18 @@ export async function Recommendations({ organizationView }: { organizationView: 
 
     return (
         <section aria-labelledby="recommendations-title" className="grid gap-4">
-            <h2 id="recommendations-title" className="text-xl font-semibold">Recommendations</h2>
+            {/* <h2 id="recommendations-title" className="text-xl font-semibold">Recommendations</h2> */}
             <div className="grid gap-4 lg:grid-cols-2">
                 {sections.map(section => {
                     const records = recommendations.filter(record =>
                         record.kind === section.kind && record.isReconnect === section.reconnect
                     )
                     return (
-                        <Card key={section.title} size="sm">
-                            <CardHeader><h3 className="font-semibold">{section.title}</h3></CardHeader>
-                            <CardContent>
-                                {records.length === 0 ? (
+                        <DashboardCard
+                            title={section.title}
+                            key={section.title}
+                            
+                            content={records.length === 0 ? (
                                     <p className="text-muted-foreground">No recommendations yet.</p>
                                 ) : (
                                     <ul className="divide-y">
@@ -90,9 +91,9 @@ export async function Recommendations({ organizationView }: { organizationView: 
                                         })}
                                     </ul>
                                 )}
-                            </CardContent>
-                        </Card>
+                        />
                     )
+                    
                 })}
             </div>
         </section>
