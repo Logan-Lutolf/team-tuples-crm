@@ -12,7 +12,7 @@ export default async function Dashboard({ searchParams }: {
     const organizationView = (await searchParams).view === 'organizations'
 
     return <>        
-        <div className="m-6 grid gap-6 lg:m-10">
+        <div className="m-6 grid gap-6 lg:m-10 font-lora">
             <div className="flex flex-row justify-between px-5">
                 <nav aria-label="Recommendation view" className="flex gap-4">
                     <div className="relative">
