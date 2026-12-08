@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 export const dynamic = "force-dynamic"
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Geist, Geist_Mono, Inter, DM_Sans, Lora } from "next/font/google";
 import "./globals.css";
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 import "./globals.css";
@@ -10,10 +10,22 @@ import { NavbarGate } from "@/components/custom/navbar/navbar-gate";
 import { ThemeProvider } from "next-themes";
 
 
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+})
+
+const lora = Lora({
+  variable: "--font-lora",
+  subsets: ["latin"],
+})
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
+
+
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -33,7 +45,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} h-full antialiased`}
+      className={`${inter.variable} ${dmSans.variable} ${lora.variable} h-full antialiased`}
       suppressHydrationWarning>    
       <body className="min-h-full flex bg-var(--background-primary)">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>  
