@@ -52,7 +52,7 @@ export default function RootLayout({
       <body className="min-h-full flex bg-var(--background-primary)">
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem>  
         <ToastProvider>
-          <div className="flex min-w-0 flex-1 flex-col">  
+          <div className="flex min-w-0 flex-1 flex-col bg-primary">  
             <div className="w-full">
               
               <NavbarGate>
