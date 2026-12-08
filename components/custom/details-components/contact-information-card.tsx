@@ -46,7 +46,7 @@ export function ContactInformationCard({obj, editPermissions} : ContactInformati
                     <form action={handleSubmit}  className="flex flex-col gap-2">
                         <CardTitle className="flex flex-row justify-between items-center">
                         <span>Contact Information</span>
-                        <div>
+                        <div className="flex flex-row gap-4 mb-2">
                             <Button type="submit" size="sm"><Save/></Button>
                             <Button size="sm" variant="destructive" onClick={handleEdit}><X/></Button>
                         </div>

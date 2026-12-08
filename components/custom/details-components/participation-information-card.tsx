@@ -59,7 +59,7 @@ export function ParticipationInfoCard({obj, editPermissions} : ParticipationInfo
                     <form action={handleSubmit}  className="flex flex-col gap-2">
                         <CardTitle className="flex flex-row justify-between items-center">
                             <span>Important Contact Information</span>
-                            <div>
+                            <div className="flex flex-row mb-2 gap-4">
                                 <Button type="submit" size="sm"><Save/></Button>
                                 <Button size="sm" variant="destructive" onClick={handleEdit}><X/></Button>
                             </div>
