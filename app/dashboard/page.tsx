@@ -1,10 +1,8 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { currentEmployee } from '@/lib/current-employee'
-import { AdminDashboardContainer } from './containers/admin-dashboard-container'
 import { Recommendations } from './recommendations'
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
-import { RefreshCw } from 'lucide-react'
+import { Button } from '@/components/ui/button'
 
 export default async function Dashboard({ searchParams }: {
     searchParams: Promise<{ view?: string }>
@@ -13,21 +11,35 @@ export default async function Dashboard({ searchParams }: {
     if (!employee) redirect('/login')
     const organizationView = (await searchParams).view === 'organizations'
 
-    return <>
-        {/* {employee.roles.includes('ADMIN') && <AdminDashboardContainer />} */}
-        
+    return <>        
         <div className="m-6 grid gap-6 lg:m-10">
-            <div className="bg-primary text-white p-3 rounded-xl max-w-fit">
-                <h1 className="text-lg">Announcement: Updates have moved to their own page.</h1>
-                <p className="text-sm">Navigate to the updates page using the profile picture dropdown menu.</p>
+            <div className="flex flex-row justify-between px-5">
+                <nav aria-label="Recommendation view" className="flex gap-4">
+                    <div className="relative">
+                        <div className="absolute inset-0 translate-x-1 translate-y-1 bg-black" />
+                        <Link href="/dashboard" aria-current={!organizationView ? 'page' : undefined} className="underline">
+                            <Button variant="secondary" type="submit" className="relative px-8 cursor-pointer rounded-none hover:-translate-x-0.5 hover:-translate-y-0.5 hover:opacity-100 opacity-100 transition">Schools</Button>
+                        </Link>
+                        
+                    </div>
+                    <div className="relative">
+                        <div className="absolute inset-0 translate-x-1 translate-y-1 bg-black" />
+                        <Link href="/dashboard?view=organizations" aria-current={organizationView ? 'page' : undefined} className="underline">
+                            <Button variant="secondary" type="submit" className="relative px-8 cursor-pointer rounded-none hover:-translate-x-0.5 hover:-translate-y-0.5 hover:opacity-100 opacity-100 transition">Other Organizations</Button>
+                        </Link>
+                    </div>
+
+                    
+                </nav>
+                {employee.roles.includes('ADMIN') && 
+                <div className="relative">
+                    <div className="absolute inset-0 translate-x-1 translate-y-1 bg-black" />
+                    <Link href="/audit-log" className="w-fit underline">
+                        <Button variant="secondary" type="submit" className="relative px-8 cursor-pointer rounded-none hover:-translate-x-0.5 hover:-translate-y-0.5 hover:opacity-100 opacity-100 transition">Edit History</Button>
+                    </Link>
+                </div>
+                }
             </div>
-            
-            
-            <nav aria-label="Recommendation view" className="flex gap-4">
-                <Link href="/dashboard" aria-current={!organizationView ? 'page' : undefined} className="underline">Schools</Link>
-                <Link href="/dashboard?view=organizations" aria-current={organizationView ? 'page' : undefined} className="underline">Other organizations</Link>
-            </nav>
-            {employee.roles.includes('ADMIN') && <Link href="/audit-log" className="w-fit underline">Edit history</Link>}
             <Recommendations organizationView={organizationView} />
         </div>
     </>
