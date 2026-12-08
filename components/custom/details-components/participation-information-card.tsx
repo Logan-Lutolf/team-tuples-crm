@@ -11,7 +11,7 @@ import { Field } from "../../ui/field";
 import { Input } from "../../ui/input";
 import { CustomSelect } from "../custom-dropdowns";
 import { z } from 'zod'
-import { updateParticipationInvolvements, updateParticipationOtherInformation } from "@/app/actions/participation";
+import { updateParticipation, updateParticipation2, updateParticipationInvolvements, updateParticipationOtherInformation } from "@/app/actions/participation";
 import { RecordLink } from "@/components/records/record-link";
 import { CoordinatorSearch } from "../searches/coordinator-search";
 import { PersonSearch } from "../searches/person-search";
@@ -40,7 +40,7 @@ export function ParticipationInfoCard({obj, editPermissions} : ParticipationInfo
     async function handleSubmit(formData: FormData) {
         let result = null
 
-        result = await updateParticipationInvolvements(formData, obj.participation.id)
+        result = await updateParticipation2(formData, obj.participation.id)
         
         if (result != null) {
             showToast("Success", result.message as string, result.result as "success" | "error" | "warning" | undefined)
@@ -65,12 +65,10 @@ export function ParticipationInfoCard({obj, editPermissions} : ParticipationInfo
                             </div>
                         </CardTitle>
                         <Field>
-                            {/* <CoordinatorSearch/> */}
-                            Update coordinator is broken right now.
+                            <CoordinatorSearch/>
                         </Field>
                         <Field>
-                            {/* <PersonSearch/> */}
-                            Update main contact is broken right now.
+                            <PersonSearch/>
                         </Field>
                         <Field>
                             <OrganizationSearch/>
