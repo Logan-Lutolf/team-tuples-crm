@@ -1,10 +1,7 @@
 "use server"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AdminDashboardContainer } from "../dashboard/admin-dashboard-container";
 import { SoonTabContainer } from "./containers/soon-tab-container";
-import { Button } from "@/components/ui/button";
-import { AddSoonForm } from "./forms/add-soon-form";
 import { TheatreTabContainer } from "./containers/theatre-tab-container";
 import { SeminarTabContainer } from "./containers/seminar-tab-container";
 
