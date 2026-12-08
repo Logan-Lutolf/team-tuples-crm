@@ -55,7 +55,13 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center rounded-md px-4 py-2 text-sm font-medium transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted"
+  "group/navigation-menu-trigger inline-flex h-9 w-max items-center justify-center gap-1.5 rounded-md px-4 py-2 text-sm  outline-none " +
+"focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 " +
+"data-open:bg-primary/50 data-popup-open:bg-primary/50 " +
+"bg-[linear-gradient(currentColor,currentColor)] bg-no-repeat bg-origin-content bg-[length:0%_1px] bg-[position:0_100%] " +
+"hover:bg-[length:100%_1px] focus-visible:bg-[length:100%_1px] data-open:bg-[length:100%_1px] data-popup-open:bg-[length:100%_1px] " +
+"transition-[background-size,background-color,box-shadow] duration-1000 " +
+"[&_svg:not([class*='size-'])]:size-4"
 )
 
 function NavigationMenuTrigger({
@@ -128,7 +134,7 @@ function NavigationMenuLink({
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "flex items-center gap-1.5 rounded-md p-2 text-sm transition-all outline-none hover:bg-muted focus:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-sm data-[active=true]:bg-muted/50 data-[active=true]:hover:bg-muted data-[active=true]:focus:bg-muted [&_svg:not([class*='size-'])]:size-4",
+        "bg-[linear-gradient(currentColor,currentColor)] bg-no-repeat bg-[length:0%_1px] bg-[position:0_calc(100%-6px)] hover:bg-[length:100%_1px] focus-visible:bg-[length:100%_1px] data-active:bg-[length:100%_1px] transition-[background-size,box-shadow] duration-1000 flex items-center gap-1.5 rounded-md p-2 text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-sm [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}
