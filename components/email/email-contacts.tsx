@@ -78,9 +78,9 @@ export function EmailContacts({ contacts, segments, trackingAddress, trackingCon
         catch (error) { setError(error instanceof Error ? error.message : 'Could not delete the segment.') }
         finally { setBusy(false) }
     }
-    const selectClass = 'min-w-0 rounded-md border bg-background p-2'
-    return <div className="grid min-w-0 gap-6">
-        <section className="grid gap-3 rounded-xl border p-5" aria-label="Email tracking mailbox">
+const selectClass = 'min-w-0 h-9 rounded-none border border-transparent px-2.5 text-foreground bg-card'    
+return <div className="grid min-w-0 gap-6">
+        <section className="grid gap-3 rounded-xl border p-5 text-white" aria-label="Email tracking mailbox">
             <h2 className="text-lg font-semibold">Track emails with CC</h2>
             <p>CC this address when emailing contacts so the CRM can record when they were contacted.</p>
             <div className="flex flex-wrap items-center gap-3"><code className="break-all">{trackingAddress}</code><Button variant="outline" disabled={!trackingConfigured} onClick={() => copy(trackingAddress, 'Tracking address copied.')}><Copy className="size-4" />Copy CC address</Button></div>
@@ -91,7 +91,7 @@ export function EmailContacts({ contacts, segments, trackingAddress, trackingCon
         {manualCopy && <label className="grid gap-2 text-sm">Copy this text<textarea className="min-h-24 rounded-md border p-3" readOnly value={manualCopy} onFocus={e => e.target.select()} /></label>}
         <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
             <div className="grid min-w-0 overflow-hidden rounded-xl border">
-                <section className="grid gap-4 p-5" aria-labelledby="email-filters">
+                <section className="grid gap-4 p-5 text-white" aria-labelledby="email-filters">
                     <h2 id="email-filters" className="text-lg font-semibold">Filter contacts</h2>
                     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                         <label className="grid gap-2 text-sm">Name<Input type="search" maxLength={200} value={filters.name} onChange={e => changeFilter('name', e.target.value)} /></label>
@@ -118,29 +118,75 @@ export function EmailContacts({ contacts, segments, trackingAddress, trackingCon
                         </div>
                     </fieldset>
                     {filterError && <p role="alert" className="text-destructive">{filterError}</p>}
-                    <Button className="w-fit" variant="outline" onClick={() => { setFilters({ ...emptyContactFilters }); setPage(1); setNotice(''); setError(''); setManualCopy('') }}>Reset filters</Button>
+                    <Button className="w-fit hover:cursor-pointer" variant="default2" onClick={() => { setFilters({ ...emptyContactFilters }); setPage(1); setNotice(''); setError(''); setManualCopy('') }}>Reset filters</Button>
                     <form className="grid gap-3 border-t pt-4" aria-labelledby="save-segment-heading" onSubmit={e => { e.preventDefault(); void save() }}>
                         <h3 id="save-segment-heading" className="font-semibold">Save as segment</h3>
                         <div className="flex flex-wrap items-end gap-3">
                             <label className="grid gap-2 text-sm">Segment name<Input required maxLength={100} value={segmentName} onChange={e => setSegmentName(e.target.value)} /></label>
-                            <Button disabled={busy || !filtered.length || Boolean(filterError) || !segmentName.trim()} type="submit"><Save className="size-4" />Save filtered results as segment</Button>
+                            <Button variant="default2" disabled={busy || !filtered.length || Boolean(filterError) || !segmentName.trim()} type="submit"><Save className="size-4" />Save filtered results as segment</Button>
                         </div>
                     </form>
                 </section>
-                <section className="grid min-w-0 gap-4 border-t p-5" aria-labelledby="email-results">
-                    <div className="flex flex-wrap items-center justify-between gap-3"><h2 id="email-results" className="text-lg font-semibold">Filtered contacts ({rows.length})</h2><Button variant="outline" disabled={busy || !emails.length} onClick={() => copy(emails.join(', '), `Copied ${emails.length} unique email addresses.`)}><Copy className="size-4" />Copy all emails ({emails.length})</Button></div>
-                    {invalidEmailCount > 0 && <p role="status">{invalidEmailCount} contacts have missing or invalid email addresses and are excluded from copying.</p>}
-                    <div className="overflow-x-auto"><Table className="min-w-[40rem] table-fixed">
-                        <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Email</TableHead><TableHead className="w-28">Role</TableHead><TableHead>School</TableHead><TableHead className="w-40 whitespace-normal">Last email (CC or newsletter)</TableHead><TableHead className="sticky right-0 z-10 w-36 bg-background">Actions</TableHead></TableRow></TableHeader>
-                        <TableBody>{visibleRows.map(contact => <TableRow key={contact.id}>
-                            <TableCell className="break-words whitespace-normal">{contact.name}</TableCell><TableCell className="break-all whitespace-normal">{contact.email}</TableCell><TableCell><span className="block truncate" title={contact.role.replaceAll('_', ' ')}>{contact.role.replaceAll('_', ' ')}</span></TableCell><TableCell className="break-words whitespace-normal">{contact.school || '—'}</TableCell><TableCell className="whitespace-normal">{timestamp(lastEmailAt(contact))}</TableCell><TableCell className="sticky right-0 bg-background"><PageActionLink href={`/details/contacts/${contact.id}`}>View details</PageActionLink></TableCell>
-                        </TableRow>)}{!rows.length && <TableRow><TableCell colSpan={6}>No matching contacts.</TableCell></TableRow>}</TableBody>
-                    </Table></div>
-                    <nav aria-label="Contact result pages" className="flex items-center justify-end gap-3"><Button variant="outline" disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)}>Previous</Button><span>Page {currentPage} of {pageCount}</span><Button variant="outline" disabled={currentPage >= pageCount} onClick={() => setPage(currentPage + 1)}>Next</Button></nav>
-                </section>
+                <section className="grid min-w-0 gap-4 border-t p-5 text-white" aria-labelledby="email-results">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 id="email-results" className="text-lg font-semibold">Filtered contacts ({rows.length})</h2>
+        <Button className="hover:cursor-pointer" variant="default2" disabled={busy || !emails.length} onClick={() => copy(emails.join(', '), `Copied ${emails.length} unique email addresses.`)}>
+            <Copy className="size-4" />Copy all emails ({emails.length})
+        </Button>
+    </div>
+
+    {invalidEmailCount > 0 && <p role="status">{invalidEmailCount} contacts have missing or invalid email addresses and are excluded from copying.</p>}
+
+    <div className="relative mr-2 mb-2">
+        <div className="absolute inset-0 translate-x-2 translate-y-2 bg-shadow" />
+        <div className="relative overflow-x-auto border border-table-border bg-card text-card-foreground">
+            <Table className="min-w-[40rem] table-fixed">
+                <TableHeader>
+                    <TableRow className="border-b-2 border-primary bg-card-darker hover:bg-card-darker">
+                        <TableHead className="text-xs font-semibold uppercase tracking-wider text-primary">Name</TableHead>
+                        <TableHead className="text-xs font-semibold uppercase tracking-wider text-primary">Email</TableHead>
+                        <TableHead className="w-28 text-xs font-semibold uppercase tracking-wider text-primary">Role</TableHead>
+                        <TableHead className="text-xs font-semibold uppercase tracking-wider text-primary">School</TableHead>
+                        <TableHead className="w-40 whitespace-normal text-xs font-semibold uppercase tracking-wider text-primary">Last email</TableHead>
+                        <TableHead className="sticky right-0 z-10 w-36 bg-card-darker text-xs font-semibold uppercase tracking-wider text-primary">Actions</TableHead>
+                    </TableRow>
+                </TableHeader>
+                <TableBody>
+                    {visibleRows.map(contact => (
+                        <TableRow key={contact.id} className="group border-table-border hover:bg-row-hover">
+                            <TableCell className="whitespace-normal break-words font-medium">{contact.name}</TableCell>
+                            <TableCell className="whitespace-normal break-all text-muted-foreground">{contact.email}</TableCell>
+                            <TableCell>
+                                <span className="inline-block max-w-full truncate bg-sage px-2 py-0.5 text-xs text-primary" title={contact.role.replaceAll('_', ' ')}>
+                                    {contact.role.replaceAll('_', ' ')}
+                                </span>
+                            </TableCell>
+                            <TableCell className="whitespace-normal break-words">{contact.school || '—'}</TableCell>
+                            <TableCell className="whitespace-normal text-muted-foreground">{timestamp(lastEmailAt(contact))}</TableCell>
+                            <TableCell className="sticky right-0 bg-card group-hover:bg-row-hover">
+                                <PageActionLink href={`/details/contacts/${contact.id}`}>View details</PageActionLink>
+                            </TableCell>
+                        </TableRow>
+                    ))}
+                    {!rows.length && (
+                        <TableRow>
+                            <TableCell colSpan={6} className="h-24 text-center">No matching contacts.</TableCell>
+                        </TableRow>
+                    )}
+                </TableBody>
+            </Table>
+        </div>
+    </div>
+
+    <nav aria-label="Contact result pages" className="flex items-center justify-end gap-3">
+        <Button variant="outline" disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)}>Previous</Button>
+        <span>Page {currentPage} of {pageCount}</span>
+        <Button variant="outline" disabled={currentPage >= pageCount} onClick={() => setPage(currentPage + 1)}>Next</Button>
+    </nav>
+</section>
             </div>
             <aside className="min-w-0" aria-labelledby="email-segments">
-                <section className="grid gap-3 rounded-xl border p-5" aria-labelledby="email-segments">
+                <section className="grid gap-3 rounded-xl border p-5 text-white" aria-labelledby="email-segments">
                     <h2 id="email-segments" className="text-lg font-semibold">My saved segments</h2>
                     {!segments.length && <p>No saved segments yet.</p>}
                     <ul className="grid gap-3">{segments.map(segment => <li key={segment.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3">
