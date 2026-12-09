@@ -25,7 +25,7 @@ export async function MunicipalityDetailsPage({municipality, programs}: Municipa
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Programs</CardTitle>
+                    <CardTitle className="font-bold font-lora">Programs</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <DataTable columns={columns} data={programs} visibleRows={8} paginationEnabled={false}/>

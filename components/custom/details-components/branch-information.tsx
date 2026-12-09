@@ -44,8 +44,8 @@ export function BranchInformationCard({obj, editPermissions} : BranchInformation
                     <form action={handleSubmit}  className="flex flex-col gap-2">
                         <CardTitle className="flex flex-row justify-between items-center">
                         <span>Branch Information</span>
-                        <div>
-                            <Button type="submit" size="sm"><Save/></Button>
+                        <div className="flex flex-row gap-4 mb-2">
+                            <Button type="submit" size="sm" variant="default2"><Save/></Button>
                             <Button size="sm" variant="destructive" onClick={handleEdit}><X/></Button>
                         </div>
                         
@@ -78,7 +78,7 @@ export function BranchInformationCard({obj, editPermissions} : BranchInformation
                 <CardContent>
                     <CardTitle className="flex flex-row justify-between items-center">
                         <span>Branch Information</span>
-                        {editPermissions && <Button size="sm" onClick={handleEdit}><Pencil/></Button>}
+                        {editPermissions && <Button size="sm" variant="default2" onClick={handleEdit}><Pencil/></Button>}
                     </CardTitle>
                     <p className="flex flex-row items-center gap-2"><Landmark size={15}/> {camelCaseIt(obj.institute ?? "Unknown Institute")}</p>
                     <p className="flex flex-row items-center gap-2"><UserStar size={15}/> {obj.chiefId ?? "No Chief Assigned"}</p>

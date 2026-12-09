@@ -91,9 +91,27 @@ export function AddSoonForm() {
         else showToast(result.result, result.message, "error")
     }
 
+    function addExistingStudent(s: StudentResult) {
+    setStudents((prev) =>
+        prev.some((p) => p.personId === s.id)
+            ? prev
+            : [...prev, {
+                personId: s.id,
+                name: s.name,
+                dob: s.dob,
+                org: s.orgId,
+                orgName: s.orgName,
+                email: s.email,
+                phone: s.phone,
+                guardianEmail: s.guardianEmail,
+                guardianPhone: s.guardianPhone,
+            }]
+        )
+    }
+
     return (
         <Dialog>
-            <DialogTrigger render={<Button onClick={() => setOpen(true)}>Add Participation</Button>} />
+            <DialogTrigger render={<Button variant="default2" onClick={() => setOpen(true)}>Add Participation</Button>} />
             <BigDialogContent className="flex flex-col gap-4 max-h-[90vh] max-w-[110vh]">
                 <form className="p-5" action={handleSubmit}>
                     <div className="grid grid-cols-2 gap-4">
@@ -157,7 +175,7 @@ export function AddSoonForm() {
                             {/* <StudentSearch onAdd={addExistingStudent}/> */}
                             
                             
-                            <Button type="button" className="cursor-pointer" onClick={() => setCreateNew(true)}><Plus/> Create New Student</Button>
+                            <Button variant="default2" type="button" className="cursor-pointer" onClick={() => setCreateNew(true)}><Plus/> Create New Student</Button>
                         </div>
                         <DataTable columns={cols} data={students} paginationEnabled={false} visibleRows={3} searchEnabled={false} visibilityEnabled={false}/>
                     </div>
@@ -181,7 +199,7 @@ export function AddSoonForm() {
                                     placeholder="Choose File" // figure out how to modify this
                                     // onChange={(e) => e.currentTarget.form?.requestSubmit()}
                                 />
-                                <Button type="button" className="cursor-pointer" onClick={() => {
+                                <Button variant="default2" type="button" className="cursor-pointer" onClick={() => {
                                     const fileInput = document.querySelector<HTMLInputElement>('input[name="attachment"]')
                                     if (fileInput?.files && fileInput.files.length > 0) {
                                         setAttachments(prev => [...prev, fileInput.files![0]])
@@ -203,7 +221,7 @@ export function AddSoonForm() {
                     
 
                     <div className=" flex flex-row mt-4 justify-end">
-                        <DialogClose render={<Button className="w-1/5 cursor-pointer" type="submit">Submit</Button>}></DialogClose>
+                        <DialogClose render={<Button className="w-1/5 cursor-pointer" variant="default2" type="submit">Submit</Button>}></DialogClose>
                     </div>
                     
                     
@@ -276,9 +294,9 @@ export function AddSoonForm() {
                                 />
                             </Field>
                         </FieldGroup>
-                        <div className="flex flex-row gap-2 justify-end">
+                        <div className="flex flex-row gap-4 justify-end pr-4">
                             <Button onClick={() => setCreateNew(false)}>Cancel</Button>
-                            <Button onClick={() => {setCreateNew(false); submitNewStudent()}}>Submit</Button>
+                            <Button variant="default2" onClick={() => {setCreateNew(false); submitNewStudent()}}>Submit</Button>
                         </div>
                     </SheetContent>
                 </Sheet>

@@ -45,7 +45,7 @@ export function ParticipationNotes({part, editPermission}: ParticipationNotesPro
                         <CardTitle className="flex flex-row justify-between items-center">
                             <span>Notes</span>
                             <div>
-                                <Button type="submit" size="sm"><Save/></Button>
+                                <Button type="submit" size="sm" variant="default2"><Save/></Button>
                                 <Button size="sm" variant="destructive" onClick={handleEdit}><X/></Button>
                             </div>
                         </CardTitle>
@@ -67,7 +67,7 @@ export function ParticipationNotes({part, editPermission}: ParticipationNotesPro
                 <CardContent className="">
                         <CardTitle className="flex flex-row justify-between items-center">
                             <span>Notes</span>
-                            <Button size="sm" variant="default" onClick={handleEdit}><Pencil/></Button>
+                            <Button size="sm" variant="default2" onClick={handleEdit}><Pencil/></Button>
                         </CardTitle>
                         <p className="whitespace-pre-wrap break-words">{part.notes}</p>
                 </CardContent>

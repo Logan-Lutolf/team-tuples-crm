@@ -100,10 +100,10 @@ export function NameInfo<K extends EntityType>({type, obj, editPermission}: {
 
     if (!editing) {
         return (
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 text-white">
                 <div className="flex flex-row gap-2 items-center">
                     <p className="text-3xl">{config.getName(obj)}</p>
-                    {editPermission && <Button size="xs" onClick={handleEdit}><Pencil/></Button>}
+                    {editPermission && <Button size="xs" variant="default2" onClick={handleEdit}><Pencil/></Button>}
                 </div>
                 <p className="text-base font-light italic">{config.getSubtitle?.(obj)}</p>
             </div>
@@ -111,14 +111,14 @@ export function NameInfo<K extends EntityType>({type, obj, editPermission}: {
     }
     else {
         return (
-            <form action={handleSubmit}  className="flex flex-col gap-2">
+            <form action={handleSubmit}  className="flex flex-col gap-2 text-white">
                 <div className="flex flex-row gap-2 items-center">
                     <Field className="max-w-1/3">
-                        <Input name="name" defaultValue={config.getName(obj)}/>
+                        <Input name="name" defaultValue={config.getName(obj)} className="text-black"/>
                     </Field>
 
-                    <div className="">
-                        <Button type="submit" size="sm"><Save/></Button>
+                    <div className="flex flex-row gap-4 mb-2">
+                        <Button type="submit" variant="default2" size="sm"><Save/></Button>
                         <Button size="sm" variant="destructive" onClick={handleEdit}><X/></Button>
                     </div>
                 </div>

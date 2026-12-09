@@ -25,10 +25,8 @@ export function LoginForm() {
                 </Field>
 
                 <div className="flex flex-row justify-end">
-                    <div className="relative">
-                        <div className="absolute inset-0 translate-x-1 translate-y-1 bg-black" />
-                        <Button variant="default" type="submit" className="relative px-8 cursor-pointer rounded-none hover:-translate-x-0.5 hover:-translate-y-0.5 hover:opacity-100 opacity-100 transition">Submit</Button>
-                    </div>
+                        <Button variant="default2" type="submit" className="relative px-8 cursor-pointer rounded-none hover:-translate-x-0.5 hover:-translate-y-0.5 hover:opacity-100 opacity-100 transition">Submit</Button>
+                    
                 </div>
 
                 

@@ -36,7 +36,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
+  --color-popover: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
   --radius-sm: calc(var(--radius) * 0.6);
@@ -47,7 +47,13 @@
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
   --font-dm-sans: var(--font-dm-sans);
-  --font-lora: var(--font-lora)
+  --font-lora: var(--font-lora);
+  --color-card-darker: var(--card-darker);
+  --color-table-border: var(--table-border);
+  --color-row-hover: var(--row-hover);
+  --color-shadow: var(--shadow);
+  --color-sage: var(--sage);
+  --color-terracotta: var(--terracotta);
 }
 
 :root {
@@ -85,6 +91,12 @@
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
   --yellowish: oklch(0.9582 0.0345 98.06);
+  --card-darker: oklch(0.90 0.045 92);   /* wheat: header row */
+  --table-border: oklch(0.86 0.03 90);   /* warm tan: row lines */
+  --row-hover: oklch(0.935 0.04 98);     /* soft cream: row hover */
+  --shadow: oklch(0.22 0.03 175);        /* deep forest: offset shadows */
+  --sage: oklch(0.86 0.05 150);          /* sage: badges/pills */
+  --terracotta: oklch(0.62 0.13 45);     /* accent: buttons, highlights */
 }
 
 .dark {

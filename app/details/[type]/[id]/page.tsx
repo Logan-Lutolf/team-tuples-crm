@@ -242,5 +242,5 @@ export default async function RecordPage({ params }: { params: Promise<{ type: s
         }
     var list = type === 'employees' ? '/employee-management' : `/${type}`
     list = type === 'participations' ? '/program-instances' : `/${type}`
-    return <div className="m-10 grid gap-6"><Link href={list} className="w-fit underline">Back to {type}</Link><div>{content}</div></div>
+    return <div className="m-10 grid gap-6 text-white"><Link href={list} className="w-fit underline">Back to {type}</Link><div>{content}</div></div>
 }

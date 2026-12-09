@@ -16,7 +16,7 @@ export default async function EmailPage() {
     ])
     const tracking = emailTrackingSettings()
     return <article className="m-6 grid min-w-0 gap-6 lg:m-10">
-        <h1 className="text-2xl font-semibold">SmartEmailing / CC tracking</h1>
+        <h1 className="text-2xl font-semibold text-white">SmartEmailing / CC tracking</h1>
         <EmailContacts contacts={contacts} segments={segments} trackingAddress={tracking.mailbox} trackingConfigured={tracking.configured} />
     </article>
 }

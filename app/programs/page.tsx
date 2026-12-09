@@ -28,7 +28,7 @@ export default async function ProgramsPage({ searchParams }: { searchParams?: Pr
     return <div className="m-10 flex min-w-0 flex-1 flex-col gap-4">
         {/* <PageActionLink href="/create/programs" fullWidth>Add a Program</PageActionLink> */}
         <Dialog>
-            <DialogTrigger render={<Button><Plus/> Add a Program</Button>}/>
+            <DialogTrigger render={<Button variant="default2"><Plus/> Add a Program</Button>}/>
             <DialogContent>
                 <AddProgramForm/>
             </DialogContent>
