@@ -43,8 +43,8 @@ export function ParticipationNotes({part, editPermission}: ParticipationNotesPro
                 <CardContent className="">
                     <form action={handleSubmit}  className="flex flex-col gap-2">
                         <CardTitle className="flex flex-row justify-between items-center">
-                            <span>Notes</span>
-                            <div>
+                            <span className="font-bold font-lora">Notes</span>
+                            <div className="flex flex-row gap-4 mb-2">
                                 <Button type="submit" size="sm" variant="default2"><Save/></Button>
                                 <Button size="sm" variant="destructive" onClick={handleEdit}><X/></Button>
                             </div>
@@ -66,7 +66,7 @@ export function ParticipationNotes({part, editPermission}: ParticipationNotesPro
             <Card className="w-full">
                 <CardContent className="">
                         <CardTitle className="flex flex-row justify-between items-center">
-                            <span>Notes</span>
+                            <span className="font-bold font-lora">Notes</span>
                             <Button size="sm" variant="default2" onClick={handleEdit}><Pencil/></Button>
                         </CardTitle>
                         <p className="whitespace-pre-wrap break-words">{part.notes}</p>
