@@ -2229,7 +2229,7 @@
               "updatedAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/timestamptz-string@1",
+                  "codecId": "pg/timestamp-string@1",
                   "kind": "scalar"
                 }
               }
@@ -4515,8 +4515,8 @@
                   "nullable": false
                 },
                 "updatedAt": {
-                  "codecId": "pg/timestamptz-string@1",
-                  "dataType": "pg/timestamptz",
+                  "codecId": "pg/timestamp-string@1",
+                  "dataType": "pg/timestamp",
                   "nullable": false
                 }
               },
@@ -4940,59 +4940,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "a0566a168b32300e36c45322abfd449bc5ff1aaa55f836e2c964cb19b810b55a"
-  },
-  "execution": {
-    "executionHash": "14c7516309eafe84ffffc5c92343e7ca806a3666570a05043144ed505dc95bf9",
-    "mutations": {
-      "defaults": [
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator"
-          },
-          "onUpdate": {
-            "id": "timestampNow",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "Organization",
-            "field": "updatedAt",
-            "namespace": "public"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator"
-          },
-          "onUpdate": {
-            "id": "timestampNow",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "Person",
-            "field": "updatedAt",
-            "namespace": "public"
-          }
-        },
-        {
-          "onCreate": {
-            "id": "timestampNow",
-            "kind": "generator"
-          },
-          "onUpdate": {
-            "id": "timestampNow",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "Program",
-            "field": "updatedAt",
-            "namespace": "public"
-          }
-        }
-      ]
-    }
+    "storageHash": "08206e6e461f3cad79b45f8510975cb5f128e9a88ff45f1f02eb649b00e08a2b"
   },
   "capabilities": {
     "postgres": {
