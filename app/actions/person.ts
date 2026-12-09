@@ -113,6 +113,7 @@ export async function createPerson (formData: FormData){
             phone: phone,
             dob: dob,
             orgId: org,
+            updatedAt: new Date().toISOString(),
         })
 
         if (!person) return {result: "Error", message: "Failed to create person: Error in Person database call."}

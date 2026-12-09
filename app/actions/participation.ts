@@ -228,6 +228,7 @@ export async function createParticipation(formData: FormData, type: ProgramTypes
                     email: s.email,
                     phone: s.phone,
                     orgId: s.org ? Number(s.org) : null,
+                    updatedAt: new Date().toISOString(),
                 })
 
                 await tx.orm.public.Student.create({

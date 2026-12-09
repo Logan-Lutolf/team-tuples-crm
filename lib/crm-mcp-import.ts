@@ -161,7 +161,7 @@ export async function runImport(employeeId: number, secret: string, requestedCha
             switch (operation.action) {
                 case 'create_school': {
                     const { name, type, email, phone } = operation
-                    const school = await orm.Organization.create({ name, type, email, phone })
+                    const school = await orm.Organization.create({ name, type, email, phone, updatedAt: new Date().toISOString(), })
                     applied.push({ action: operation.action, id: school.id })
                     break
                 }
@@ -173,7 +173,7 @@ export async function runImport(employeeId: number, secret: string, requestedCha
                 }
                 case 'create_contact': {
                     const { name, email, phone, schoolId, role } = operation
-                    const person = await orm.Person.create({ name, email, phone, orgId: schoolId })
+                    const person = await orm.Person.create({ name, email, phone, orgId: schoolId, updatedAt: new Date().toISOString(), })
                     await orm.PersonRoles.create({ personId: person.id, type: role })
                     applied.push({ action: operation.action, id: person.id })
                     break

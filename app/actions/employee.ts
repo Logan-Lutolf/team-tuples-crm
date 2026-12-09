@@ -147,8 +147,9 @@ export async function createEmployee(formData: FormData) {
         const person = await db.orm.public.Person.create({
             name,
             email,
-            phone: phone || null,
-            dob: dob
+            phone: phone,
+            dob: dob,
+            updatedAt: new Date().toISOString(),
         })
 
         const employee = await db.orm.public.Employee.create({

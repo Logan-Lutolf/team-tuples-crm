@@ -46,7 +46,8 @@ export async function createOrganization(formData: FormData) {
                 country: data?.country,
                 zipCode: data?.zipCode
             },
-            branchName: data?.branch || null
+            branchName: data?.branch || null,
+            updatedAt: new Date().toISOString(),
         })
 
         if (org) return {result: "success", message: "Organization created successfully."}

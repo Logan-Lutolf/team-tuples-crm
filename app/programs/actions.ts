@@ -23,7 +23,7 @@ export async function saveProgram(form: FormData) {
                 if (!await tx.orm.public.Program.where({ id: programId }).first()) throw new Error('Not found')
                 await tx.orm.public.Program.where({ id: programId }).update(data)
             })
-        } else await db.orm.public.Program.create(data)
+        } else await db.orm.public.Program.create({...data, updatedAt: new Date().toISOString(),})
     } catch { return { error: 'Could not save this program. Refresh and try again.' } }
     revalidatePath('/programs')
     revalidatePath('/schools')

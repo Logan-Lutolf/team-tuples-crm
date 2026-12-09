@@ -33,7 +33,7 @@ export async function createStudent(formData: FormData) {
     // Create person
     try {
 
-        const person = await db.orm.public.Person.create(scalars)
+        const person = await db.orm.public.Person.create({...scalars, updatedAt: new Date().toISOString(),})
 
         // Create student
         if (person) {

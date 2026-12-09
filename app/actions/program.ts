@@ -42,7 +42,7 @@ export async function createProgram(formData: FormData) {
     const {...scalars} = parsed.data
 
     try {
-        const program = await db.orm.public.Program.create(scalars)
+        const program = await db.orm.public.Program.create({...scalars, updatedAt: new Date().toISOString()})
         
         if (program) { 
             refresh()

@@ -128,7 +128,7 @@ async function findOrCreatePerson(data: {
 }) {
   const existing = await orm.Person.where({ email: data.email }).first();
   if (existing) return existing;
-  return orm.Person.create(data);
+  return orm.Person.create({...data, updatedAt: new Date().toISOString()});
 }
 
 async function createEmployee(
@@ -232,6 +232,7 @@ async function seedSampleData(adminIds: number[]) {
         relationship: (["POOR", "AVERAGE", "EXCELLENT"] as const)[i % 3],
         address: { street: "Hlavní 1", city: c.city, country: "Czechia", zipCode: "110 00" },
         branchName: c.branch,
+        updatedAt: new Date().toISOString(),
       });
     }
     orgIds.push(org.id);
@@ -282,7 +283,7 @@ async function seedSampleData(adminIds: number[]) {
   const programIds: Record<string, number> = {};
   for (const p of PROGRAMS) {
     let program = await orm.Program.where({ name: p.name }).first();
-    if (!program) program = await orm.Program.create({ name: p.name, description: p.description });
+    if (!program) program = await orm.Program.create({ name: p.name, description: p.description, updatedAt: new Date().toISOString(), });
     programIds[p.type] = program.id;
   }
 
