@@ -37,7 +37,7 @@ export function AddEmployeeForm({ onSuccess }: AddEmployeeFormProps) {
     }
 
     return (
-        <form className="flex flex-col gap-3" action={handleSubmit}>
+        <form className="flex flex-col gap-3 text-black" action={handleSubmit}>
             <Field>
                 <FieldLabel htmlFor="full-name">Full Name</FieldLabel>
                 <Input 
@@ -74,16 +74,6 @@ export function AddEmployeeForm({ onSuccess }: AddEmployeeFormProps) {
                 />
             </Field>
 
-            {/* <Select name="branch">
-                <SelectTrigger>
-                    <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                    <SelectGroup>
-                        <SelectItem>PRAHA</SelectItem>
-                    </SelectGroup>
-                </SelectContent>
-            </Select> */}
 
             <Accordion>
                 <AccordionItem>
@@ -112,7 +102,7 @@ export function AddEmployeeForm({ onSuccess }: AddEmployeeFormProps) {
             </Field>
             
 
-            <DialogClose render={<Button type="submit">Submit</Button>}/>
+            <DialogClose render={<Button className="hover:cursor-pointer" type="submit">Submit</Button>}/>
         </form>
     )
 }
