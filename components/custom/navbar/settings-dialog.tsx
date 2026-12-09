@@ -13,6 +13,7 @@ import { Attachment, AttachmentContent, AttachmentMedia } from "@/components/ui/
 import { ImageIcon, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Switch } from "@/components/ui/switch";
+import { AttachmentCard } from "../attachment-card";
 
 
 
@@ -54,20 +55,18 @@ export function SettingsDialog({employee, person}: SettingsDialogProps) {
     return (
         <DialogContent>
             <DialogHeader className="text-lg">Settings</DialogHeader>
-            <div className="flex flex-row gap-5">
+            <div className="grid grid-cols-[1fr_1fr] gap-3 justify-center">
                 <form action={handleSubmit} className="flex flex-col gap-2 items-center justify-start">
                     <span className="text-xs">Change Profile Picture</span>
-                    {/* <Avatar size="lg">
-                        <AvatarImage src={employee.pfpImgUrl}/>
-                        <AvatarFallback>{nameInitials(person.name)}</AvatarFallback>
-                    </Avatar> */}
 
-                    <Attachment>
-                        <AttachmentMedia>
-                            <ImageIcon/>
+                    <Attachment className="w-1/3 justify-center items-center">
+                        <AttachmentMedia className="rounded-full">
+                            <Avatar size="lg">
+                                <AvatarImage src={employee.pfpImgUrl}/>
+                                <AvatarFallback>{nameInitials(person.name)}</AvatarFallback>
+                            </Avatar>
                         </AttachmentMedia>
                         <Input
-                            className="w-1/3"
                             name="img"
                             type="file"
                             placeholder="Choose File" // figure out how to modify this
@@ -83,16 +82,17 @@ export function SettingsDialog({employee, person}: SettingsDialogProps) {
                     
                 </form>
 
-                <Separator orientation="vertical"/>
-
-                <div className="flex flex-col gap-2 items-center justify-start">
-                    {isDark ?  <Moon/> : <Sun/>}
-                    <Switch
-                        defaultChecked={isDark}
-                        onCheckedChange={handleThemeChange}
-                    />
+                <div className="flex flex-col gap-2 h-full justify-start items-center">
+                    <span className="text-xs">Change Theme</span>
+                    <div className="h-full w-full flex flex-col gap-2 items-center justify-center border rounded-2xl align-center">
+                        
+                        {isDark ?  <Moon/> : <Sun/>}
+                        <Switch
+                            defaultChecked={isDark}
+                            onCheckedChange={handleThemeChange}
+                        />
+                    </div>
                 </div>
-
             </div>
         </DialogContent>
     )

@@ -2,8 +2,6 @@ import { Participation, ParticipationInfo } from "@/app/types";
 import { ParticipationInfoCard, ParticipationOtherInfoCard } from "./participation-information-card";
 import { getUserRole } from "@/lib/auth";
 import { db } from "@/prisma/db";
-import { RecordLink } from "@/components/records/record-link";
-
 
 export async function ParticipationInfoCardContainer({part} : {part: Participation}) {
     let permission: boolean = false

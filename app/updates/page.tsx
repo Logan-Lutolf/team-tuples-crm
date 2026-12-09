@@ -87,7 +87,57 @@ export default function UpdatesPage() {
                             <li>Added light and dark mode switch.</li>
                             <li>Improved the layout and design of the settings dialog (specifically changing pfp).</li>
                         </ul>
+                    </AccordionContent>
+                </AccordionItem>
+                <AccordionItem>
+                    <AccordionTrigger>05/12/2026</AccordionTrigger>
+                    <AccordionContent>
+                        <h3 className="underline">Participations:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>Files can now be added to a given participation on its creation.</li>
+                            <li>Files related to a participation can be viewed in their participation's details page.</li>
+                            <li>Any uploaded files are stored in an AWS S3 bucket (this will need to be changed after we leave, since it is my own bucket right now)</li>
+                            <li>File deletion is coming soon for Admins.</li>
+                        </ul>
+                        <br/>
 
+                        <h3 className="underline">Bug Fixes:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>The organization table row's “View Details” button no longer incorrectly links to a contact instead of an organization.</li>
+                            <li>Fixed hydration error that caused rendering issues on some pages.</li>
+                        </ul>
+                        <br/>
+
+                        <h3 className="underline">Settings:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>Made visual improvements to the user settings dialog.</li>
+                            <li>Users can now switch between dark and light mode (dark node colors are placeholders).</li>
+                        </ul>
+                    </AccordionContent>
+                </AccordionItem>
+                <AccordionItem>
+                    <AccordionTrigger>07/12/2026</AccordionTrigger>
+                    <AccordionContent>
+                        <h3 className="underline">Bug Fixes:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>Deleting a participation no longer takes you to a “Record Not Found” page.</li>
+                            <li>Fixed bug in participation endpoints that prevented deletion.</li>
+                            <li>AWS errors have been patched up.</li>
+                        </ul>
+                        <br/>
+
+                        <h3 className="underline">Login Page:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li>The login page has been reworked to look a lot nicer!</li>
+                            <li>Shoutout to Mira for rush-ordering the new design.</li>
+                        </ul>
+                        <br/>
+
+                        {/* <h3 className="underline">Participations:</h3>
+                        <ul className="list-disc list-inside pl-5">
+                            <li></li>
+                        </ul>
+                        <br/> */}
                     </AccordionContent>
                 </AccordionItem>
             </Accordion>

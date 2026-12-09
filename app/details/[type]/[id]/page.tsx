@@ -10,7 +10,7 @@ import { EmployeeDetailsPage } from '../../pages/employee-details-page'
 import { ProgramDetailsPage } from '../../pages/program-details-page'
 import { BranchDetailsPage } from '../../pages/branch-details-page'
 import { ParticipationDetailsPage } from '../../pages/participation-details-page'
-import { PersonWithRole } from '@/app/types'
+import { PersonWithRole, SavedAttachment } from '@/app/types'
 
 
 
@@ -179,8 +179,19 @@ export default async function RecordPage({ params }: { params: Promise<{ type: s
                     p.student != null
                 )
 
-            if (participation && students) {
-                content = <ParticipationDetailsPage part={participation} contacts={students}/>
+
+            const files = await db.orm.public.File.where({ participationId: id }).all().toArray()
+
+            const attachments: SavedAttachment[] = files.map((f) => ({
+                id: f.id,
+                name: f.name,
+                size: f.size,
+                type: f.type,
+                url: `/api/files/${f.id}`,
+            }))
+
+            if (participation && students && files && attachments) {
+                content = <ParticipationDetailsPage part={participation} contacts={students} attachments={attachments} />
             }
         } 
         else {
@@ -231,5 +242,5 @@ export default async function RecordPage({ params }: { params: Promise<{ type: s
         }
     var list = type === 'employees' ? '/employee-management' : `/${type}`
     list = type === 'participations' ? '/program-instances' : `/${type}`
-    return <div className="m-10 grid gap-6"><Link href={list} className="w-fit underline">Back to {type}</Link><div>{content}</div></div>
+    return <div className="m-10 grid gap-6 text-white"><Link href={list} className="w-fit underline">Back to {type}</Link><div>{content}</div></div>
 }

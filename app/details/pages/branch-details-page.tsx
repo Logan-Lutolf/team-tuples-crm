@@ -27,7 +27,7 @@ export function BranchDetailsPage({branch, employees, contacts}: BranchDetailsPa
             {/* Branch Employees */}
             <Card>
                 <CardContent>
-                    <CardTitle>Branch Employees</CardTitle>
+                    <CardTitle className="font-bold font-lora">Branch Employees</CardTitle>
                     <DataTable columns={employeeColumns} data={employees} paginationEnabled={false} visibleRows={5}/>
                 </CardContent>
             </Card>
@@ -35,7 +35,7 @@ export function BranchDetailsPage({branch, employees, contacts}: BranchDetailsPa
             {/* Branch Contacts */}
             <Card>
                 <CardContent>
-                    <CardTitle>Branch Contacts</CardTitle>
+                    <CardTitle className="font-bold font-lora">Branch Contacts</CardTitle>
                     <DataTable columns={contactColumns} data={contacts} paginationEnabled={false} visibleRows={5}/>
                 </CardContent>
             </Card>

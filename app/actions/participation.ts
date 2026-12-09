@@ -4,6 +4,9 @@ import { db } from "@/prisma/db";
 import z from "zod";
 import { refresh } from "next/cache";
 import { ProgramTypes, StatusTypes } from "../types";
+import { PutObjectCommand } from "@aws-sdk/client-s3";
+import { uploadFile } from "@/app/actions/upload";
+import { camelCaseIt } from "@/lib/utils";
 
 
 
@@ -29,221 +32,9 @@ const theatreSchema = z.object({
     students: z.array(studentSchema),
     notes: z.string().optional(),
     startDate: z.string(),
-    endDate: z.string().or(z.literal("")).optional()
+    endDate: z.string().or(z.literal("")).optional(),
+    attachments: z.array(z.instanceof(File)).optional()
 })
-
-export async function addTheatreInstance(formData: FormData) {
-    // 1. Parse formData into object using schema
-    const rawData = Object.fromEntries(formData)
-    
-    let students: unknown = []
-    try {
-        students = JSON.parse(String(rawData.students ?? "[]"))
-    } catch {
-        return { result: "Error", message: "Invalid students data." }
-    }
-
-    const parsed = theatreSchema.safeParse({ ...rawData, students })
-    if (!parsed.success) {
-        console.log(parsed.error.issues)
-        return { result: "Error", message: "Failed to create theatre participation: invalid form data." }
-    }
-
-
-    const { name, coordinator, contact, org, students: studentList, notes, startDate, endDate } = parsed.data
-    try {
-    // 2. Find necessary entities
-        // 2a. Find contact; error if not found
-        const contactResult = await db.orm.public.Person.where({id: contact}).first()
-
-        // 2b. Find coordinator; error if not found
-        const coordinatorResult = await db.orm.public.Person.where({id: coordinator}).first()
-
-        // 2c. Find organization; error if not found
-        const orgResult = await db.orm.public.Organization.where({id: org}).first()
-
-        if (!contactResult || !coordinatorResult || !orgResult) 
-            return {result: "Error", message: "Failed to create theatre participation: org, contact, or coordinator not found."}
-    
-    // 3. Create participation
-        const participation = await db.orm.public.Participation.create({
-            name: name,
-            startDate: startDate,
-            endDate: endDate, 
-            programType: "MEMORY_OF_NATIONS_THEATRE",
-            notes: notes,
-            organizationId: orgResult.id
-        })
-
-        if (!participation) return {result: "Error", message: "Failed to create theatre participation."}
-
-    // 4. Add coordinator to ParticipationEmployees
-        const partEmp = await db.orm.public.ParticipationEmployees.create({
-            participationId: participation.id,
-            employeeId: coordinatorResult.id
-        })
-
-        if (!partEmp) 
-            return {result: "Error", message: "Failed to create theatre participation: Adding to ParticipationEmployees table failed."}
-
-    // 5. Add contact to ParticipationContacts
-        const partCont = await db.orm.public.ParticipationContacts.create({
-            participationId: participation.id,
-            personId: contactResult.id
-        })
-
-        if (!partCont) 
-            return {result: "Error", message: "Failed to create theatre participation: Adding to ParticipationContacts table failed."}
-
-    // 6. Create all students (iterate through array)
-        for (const s of studentList) {
-            // 6a. Create person
-            const person = await db.orm.public.Person.create({
-                name: s.name,
-                dob: s.dob,
-                email: s.email,
-                phone: s.phone,
-                orgId: s.org ? Number(s.org) : null,
-            })
-
-            if (!person) 
-                return {result: "Error", message: "Failed to create theatre participation: Error addding student to Person table."}
-
-            // 6b. Create student
-            const student = await db.orm.public.Student.create({
-                personId: person.id,
-                guardianEmail: s.guardianEmail,
-                guardianPhone: s.guardianPhone
-            })
-
-            if (!student)
-                return {result: "Error", message: "Failed to create theatre participation: Error addding student to Student table."}
-
-            // 6c. Add person to ParticipationContacts
-            const studentPart = await db.orm.public.ParticipationContacts.create({
-                personId: person.id,
-                participationId: participation.id
-            })
-            
-            if (!studentPart)
-                return {result: "Error", message: "Failed to create theatre participation: Error adding to ParticipationContacts table."}
-        }
-
-        refresh()
-        return {result: "Success", message: "Theatre instance creation successfull."}
-    }
-    catch (error) {
-        console.log(error)
-        return {result: "Error", message: "" + error}
-    }
-}
-
-
-export async function addSoonInstance(formData: FormData) {
-    // 1. Parse formData into object using schema
-    const rawData = Object.fromEntries(formData)
-    
-    let students: unknown = []
-    try {
-        students = JSON.parse(String(rawData.students ?? "[]"))
-    } catch {
-        return { result: "Error", message: "Invalid students data." }
-    }
-
-    const parsed = theatreSchema.safeParse({ ...rawData, students })
-    if (!parsed.success) {
-        console.log(parsed.error.issues)
-        return { result: "Error", message: "Failed to create stories of our neighbors participation: invalid form data." }
-    }
-
-
-    const { name, coordinator, contact, org, students: studentList, notes, startDate, endDate } = parsed.data
-    try {
-    // 2. Find necessary entities
-        // 2a. Find contact; error if not found
-        const contactResult = await db.orm.public.Person.where({id: contact}).first()
-
-        // 2b. Find coordinator; error if not found
-        const coordinatorResult = await db.orm.public.Person.where({id: coordinator}).first()
-
-        // 2c. Find organization; error if not found
-        const orgResult = await db.orm.public.Organization.where({id: org}).first()
-
-        if (!contactResult || !coordinatorResult || !orgResult) 
-            return {result: "Error", message: "Failed to create stories of our neighbors participation: org, contact, or coordinator not found."}
-    
-    // 3. Create participation
-        const participation = await db.orm.public.Participation.create({
-            name: name,
-            startDate: startDate,
-            endDate: endDate, 
-            programType: "STORIES_OF_OUR_NEIGHBORS",
-            notes: notes,
-            organizationId: orgResult.id
-        })
-
-        if (!participation) return {result: "Error", message: "Failed to create stories of our neighbors participation."}
-
-    // 4. Add coordinator to ParticipationEmployees
-        const partEmp = await db.orm.public.ParticipationEmployees.create({
-            participationId: participation.id,
-            employeeId: coordinatorResult.id
-        })
-
-        if (!partEmp) 
-            return {result: "Error", message: "Failed to create stories of our neighbors participation: Adding to ParticipationEmployees table failed."}
-
-    // 5. Add contact to ParticipationContacts
-        const partCont = await db.orm.public.ParticipationContacts.create({
-            participationId: participation.id,
-            personId: contactResult.id
-        })
-
-        if (!partCont) 
-            return {result: "Error", message: "Failed to create stories of our neighbors participation: Adding to ParticipationContacts table failed."}
-
-    // 6. Create all students (iterate through array)
-        for (const s of studentList) {
-            // 6a. Create person
-            const person = await db.orm.public.Person.create({
-                name: s.name,
-                dob: s.dob,
-                email: s.email,
-                phone: s.phone,
-                orgId: s.org ? Number(s.org) : null,
-            })
-
-            if (!person) 
-                return {result: "Error", message: "Failed to create stories of our neighbors participation: Error addding student to Person table."}
-
-            // 6b. Create student
-            const student = await db.orm.public.Student.create({
-                personId: person.id,
-                guardianEmail: s.guardianEmail,
-                guardianPhone: s.guardianPhone
-            })
-
-            if (!student)
-                return {result: "Error", message: "Failed to create stories of our neighbors participation: Error addding student to Student table."}
-
-            // 6c. Add person to ParticipationContacts
-            const studentPart = await db.orm.public.ParticipationContacts.create({
-                personId: person.id,
-                participationId: participation.id
-            })
-            
-            if (!studentPart)
-                return {result: "Error", message: "Failed to create stories of our neighbors participation: Error adding to ParticipationContacts table."}
-        }
-
-        refresh()
-        return {result: "Success", message: "Stories of Our Neighbors instance creation successfull."}
-    }
-    catch (error) {
-        console.log(error)
-        return {result: "Error", message: "" + error}
-    }
-}
 
 
 
@@ -345,3 +136,227 @@ export async function updateParticipationNameAndType(formData: FormData, partId:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* CHARLOTTE'S STANDARD VERSION */
+
+class ParticipationError extends Error {}
+
+export async function createParticipation(formData: FormData, type: ProgramTypes, attachments?: File[]) {
+    // ...auth check here...
+
+    // --- parse + validate (unchanged) ---
+    const rawData = Object.fromEntries(formData)
+    delete rawData.attachments
+
+    let students: unknown = []
+    try {
+        students = JSON.parse(String(rawData.students ?? "[]"))
+    } catch {
+        return { result: "Error", message: "Invalid students data." }
+    }
+
+    const parsed = theatreSchema.safeParse({ ...rawData, students })
+    if (!parsed.success) {
+        console.log(parsed.error.issues)
+        return { result: "Error", message: `Failed to create ${camelCaseIt(type)}: invalid form data.` }
+    }
+
+    const files: File[] = attachments?.length
+        ? attachments
+        : (formData.getAll("attachments") as unknown[]).filter(
+            (f): f is File => f instanceof File && f.size > 0
+        )
+
+    const MAX_FILE_SIZE = 4 * 1024 * 1024
+    for (const file of files) {
+        if (file.size > MAX_FILE_SIZE) {
+            return { result: "Error", message: `${file.name} is too large (max 4 MB).` }
+        }
+    }
+
+    const { name, coordinator, contact, org, students: studentList, notes, startDate, endDate } = parsed.data
+
+    // --- all DB writes in one transaction ---
+    let participationId: number
+    try {
+        participationId = await db.transaction(async (tx) => {
+            const contactResult = await tx.orm.public.Person.where({ id: contact }).first()
+            const coordinatorResult = await tx.orm.public.Employee.where({ personId: coordinator }).first()
+            const orgResult = await tx.orm.public.Organization.where({ id: org }).first()
+
+            if (!contactResult || !coordinatorResult || !orgResult) {
+                throw new ParticipationError("org, contact, or coordinator not found.")
+            }
+
+            const participation = await tx.orm.public.Participation.create({
+                name,
+                startDate,
+                endDate,
+                programType: type, // confirm this matches the ProgramType enum
+                notes,
+                organizationId: orgResult.id,
+            })
+
+            await tx.orm.public.ParticipationEmployees.create({
+                participationId: participation.id,
+                employeeId: coordinatorResult.personId,
+            })
+
+            await tx.orm.public.ParticipationContacts.create({
+                participationId: participation.id,
+                personId: contactResult.id,
+            })
+
+            for (const s of studentList) {
+                const person = await tx.orm.public.Person.create({
+                    name: s.name,
+                    dob: s.dob,
+                    email: s.email,
+                    phone: s.phone,
+                    orgId: s.org ? Number(s.org) : null,
+                })
+
+                await tx.orm.public.Student.create({
+                    personId: person.id,
+                    guardianEmail: s.guardianEmail,
+                    guardianPhone: s.guardianPhone,
+                })
+
+                await tx.orm.public.ParticipationContacts.create({
+                    participationId: participation.id,
+                    personId: person.id,
+                })
+            }
+
+            return participation.id
+        })
+    } catch (error) {
+        if (error instanceof ParticipationError) {
+            return { result: "Error", message: `Failed to create ${camelCaseIt(type)}: ${error.message}` }
+        }
+        console.log(error)
+        return { result: "Error", message: `Failed to create ${camelCaseIt(type)}.` }
+    }
+
+    // --- uploads after commit ---
+    for (const file of files) {
+        const result = await uploadFile(file, participationId)
+        if (!result.ok) {
+            refresh()
+            return {
+                result: "Error",
+                message: `Participation was created, but uploading "${file.name}" failed: ${result.error}`,
+            }
+        }
+    }
+
+    refresh()
+    return { result: "Success", message: `${camelCaseIt(type)} instance creation successful.` }
+}
+
+
+export async function deleteParticipation(id: number) {
+    try {
+        const deleted = await db.transaction(async (tx) => {
+            await tx.orm.public.ParticipationContacts.where({ participationId: id }).deleteAll()
+            await tx.orm.public.ParticipationEmployees.where({ participationId: id }).deleteAll()
+            await tx.orm.public.File.where({ participationId: id }).deleteAll()
+
+            return tx.orm.public.Participation.where({ id }).delete()
+        })
+
+        if (!deleted) {
+            return { result: "Error", message: "Participation deletion failed: Participation not found." }
+        }
+
+        // Side effects only after commit
+        refresh()
+        return { result: "Success", message: "Participation deletion successful." }
+    } catch (error) {
+        console.log(error)
+        return { result: "Error", message: `Participation deletion failed: ${error}` }
+    }
+}
+
+// Add file editing later
+const updateSchema = theatreSchema.partial()
+export async function updateParticipation(formData: FormData, id: number) {
+    const parsed = updateSchema.safeParse(Object.fromEntries(formData))
+    
+    if (!parsed.data) return {result: "Error", message: "Branch update failed."}
+    const {...scalars} = parsed.data
+
+    try {
+        const part = await db.orm.public.Participation.where({id: id}).update(scalars)
+        
+        if (part) {
+            refresh()
+            return {result: "Success", message: "Participation update successful."}
+        }
+        else return {result: "Error", message: "Participation update failed."}
+    }
+    catch (error) {
+        console.log(error)
+        return {result: "Error", message: "Participation update failed."}
+    }
+}
+
+
+const optionalId = z.preprocess(
+  v => (v === undefined || v === "" ? undefined : Number(v)),
+  z.number().int().positive().optional()
+)
+
+const involvementsSchema = z.object({
+  coordinator: optionalId,   // Employee.personId
+  contact: optionalId,       // Person.id
+  org: optionalId,           // Organization.id
+})
+
+export async function updateParticipation2(formData: FormData, id: number) {
+  const parsed = involvementsSchema.safeParse(Object.fromEntries(formData))
+  if (!parsed.success) {
+    console.log(parsed.error.flatten())
+    return { result: "error", message: "Invalid input." }
+  }
+  const { coordinator, contact, org } = parsed.data
+
+  try {
+    await db.transaction(async (tx) => {
+      if (org !== undefined) {
+        await tx.orm.public.Participation.where({ id }).update({ organizationId: org })
+      }
+
+      if (coordinator !== undefined) {
+        // single coordinator per participation: replace existing rows
+        await tx.orm.public.ParticipationEmployees.where({ participationId: id }).delete()
+        await tx.orm.public.ParticipationEmployees.create({ participationId: id, employeeId: coordinator })
+      }
+
+      if (contact !== undefined) {
+        await tx.orm.public.ParticipationContacts.where({ participationId: id }).delete()
+        await tx.orm.public.ParticipationContacts.create({ participationId: id, personId: contact })
+      }
+    })
+
+    refresh()
+    return { result: "success", message: "Participation update successful." }
+  } catch (error) {
+    console.log(error)
+    return { result: "error", message: "Participation update failed." }
+  }
+}

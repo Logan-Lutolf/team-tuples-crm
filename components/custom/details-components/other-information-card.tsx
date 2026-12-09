@@ -50,9 +50,9 @@ export function OtherInformationCard({obj, editPermissions} : OtherInformationCa
                     
                     <form action={handleSubmit}  className="flex flex-col gap-2">
                         <CardTitle className="flex flex-row justify-between items-center">
-                        <span>Other Information</span>
-                        <div>
-                            <Button type="submit" size="sm"><Save/></Button>
+                        <span className="font-bold font-lora">Other Information</span>
+                        <div className="flex flex-row gap-4 mb-2">
+                            <Button type="submit" size="sm" variant="default2"><Save/></Button>
                             <Button size="sm" variant="destructive" onClick={handleEdit}><X/></Button>
                         </div>
                         
@@ -77,13 +77,13 @@ export function OtherInformationCard({obj, editPermissions} : OtherInformationCa
             <Card className="w-1/2">
                 <CardContent>
                     <div className="flex flex-row justify-between items-center">
-                        <CardTitle>Other Information</CardTitle>
-                        {editPermissions && <Button size="sm" onClick={() => setEditing(!editing)}><Pencil/></Button>}
+                        <CardTitle className="font-lora font-bold">Other Information</CardTitle>
+                        {editPermissions && <Button size="sm" variant="default2" onClick={() => setEditing(!editing)}><Pencil/></Button>}
                     </div>
-                    <p>Branch Assigned: {obj.branchName? camelCaseIt(obj.branchName) : "Unknown Branch"}</p>
-                    {"region" in obj && <p>Region: {obj.region? camelCaseIt(obj.region) : "Unknown Region"}</p>}
-                    <p>Created: {dateParsing(obj.createdAt)}</p>
-                    <p>Last Modified: {dateParsing(obj.updatedAt) ?? "Unmodified"}</p>
+                    <p><span className="font-semibold">Branch Assigned:</span> {obj.branchName? camelCaseIt(obj.branchName) : "Unknown Branch"}</p>
+                    {"region" in obj && <p><span className="font-semibold">Region:</span> {obj.region? camelCaseIt(obj.region) : "Unknown Region"}</p>}
+                    <p><span className="font-semibold">Created:</span> {dateParsing(obj.createdAt)}</p>
+                    <p><span className="font-semibold">Last Modified:</span> {dateParsing(obj.updatedAt) ?? "Unmodified"}</p>
                 </CardContent>
             </Card>
         )    

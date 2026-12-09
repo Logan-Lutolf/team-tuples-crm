@@ -3,22 +3,12 @@ import { LoginForm } from "./login-form"
 
 export default function LoginPage() {
     return (
-        <div className="grid min-h-svh lg:grid-cols-2">
-            {/* Left: image */}
-            <div className="relative">
-                <Image
-                    src="/peace-sign.png"
-                    alt=""
-                    fill
-                    priority
-                    className="object-fit absolute left-10"
-                />
-            </div>
-
-            {/* Right: form */}
-            <div className="flex items-center justify-center p-8">
-                <div className="w-full max-w-sm">
-                    <LoginForm />
+        <div className="flex items-center justify-center w-full h-full">
+            <div className="relative w-md">
+                <div className="absolute inset-0 translate-x-4 translate-y-4 bg-black" />
+                
+                <div className="relative">
+                <LoginForm />
                 </div>
             </div>
         </div>

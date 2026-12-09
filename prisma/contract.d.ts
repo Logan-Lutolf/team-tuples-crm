@@ -18,9 +18,8 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'9a921cd1414135690c064c7bf8559d818fdc64aae07d96b3badb617b3465fc32'>;
-export type ExecutionHash =
-  ExecutionHashBase<'14c7516309eafe84ffffc5c92343e7ca806a3666570a05043144ed505dc95bf9'>;
+  StorageHashBase<'08206e6e461f3cad79b45f8510975cb5f128e9a88ff45f1f02eb649b00e08a2b'>;
+export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -335,6 +334,17 @@ export type FieldOutputTypes = {
         | null;
       readonly role: 'ADMIN' | 'MAIN_COORDINATOR' | 'LOCAL_COORDINATOR';
     };
+    readonly File: {
+      readonly id: CodecTypes['pg/int4@1']['output'];
+      readonly key: CodecTypes['pg/text@1']['output'];
+      readonly name: CodecTypes['pg/text@1']['output'];
+      readonly participationId: CodecTypes['pg/int4@1']['output'];
+      readonly path: CodecTypes['pg/text@1']['output'] | null;
+      readonly size: CodecTypes['pg/int4@1']['output'];
+      readonly type: CodecTypes['pg/text@1']['output'];
+      readonly uploadedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly uploadedById: CodecTypes['pg/int4@1']['output'];
+    };
     readonly Interaction: {
       readonly contactedAt: CodecTypes['pg/timestamptz-string@1']['output'];
       readonly employeeId: CodecTypes['pg/int4@1']['output'] | null;
@@ -469,7 +479,7 @@ export type FieldOutputTypes = {
       readonly description: CodecTypes['pg/text@1']['output'] | null;
       readonly id: CodecTypes['pg/int4@1']['output'];
       readonly name: CodecTypes['pg/text@1']['output'];
-      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly updatedAt: CodecTypes['pg/timestamp-string@1']['output'];
     };
     readonly SmartEmailContact: {
       readonly blacklisted: CodecTypes['pg/bool@1']['output'];
@@ -611,6 +621,17 @@ export type FieldInputTypes = {
         | null;
       readonly role: 'ADMIN' | 'MAIN_COORDINATOR' | 'LOCAL_COORDINATOR';
     };
+    readonly File: {
+      readonly id: CodecTypes['pg/int4@1']['input'];
+      readonly key: CodecTypes['pg/text@1']['input'];
+      readonly name: CodecTypes['pg/text@1']['input'];
+      readonly participationId: CodecTypes['pg/int4@1']['input'];
+      readonly path: CodecTypes['pg/text@1']['input'] | null;
+      readonly size: CodecTypes['pg/int4@1']['input'];
+      readonly type: CodecTypes['pg/text@1']['input'];
+      readonly uploadedAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly uploadedById: CodecTypes['pg/int4@1']['input'];
+    };
     readonly Interaction: {
       readonly contactedAt: CodecTypes['pg/timestamptz-string@1']['input'];
       readonly employeeId: CodecTypes['pg/int4@1']['input'] | null;
@@ -745,7 +766,7 @@ export type FieldInputTypes = {
       readonly description: CodecTypes['pg/text@1']['input'] | null;
       readonly id: CodecTypes['pg/int4@1']['input'];
       readonly name: CodecTypes['pg/text@1']['input'];
-      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly updatedAt: CodecTypes['pg/timestamp-string@1']['input'];
     };
     readonly SmartEmailContact: {
       readonly blacklisted: CodecTypes['pg/bool@1']['input'];
@@ -887,6 +908,17 @@ export type StorageColumnTypes = {
         | null;
       readonly role: 'ADMIN' | 'MAIN_COORDINATOR' | 'LOCAL_COORDINATOR';
     };
+    readonly File: {
+      readonly id: CodecTypes['pg/int4@1']['output'];
+      readonly key: CodecTypes['pg/text@1']['output'];
+      readonly name: CodecTypes['pg/text@1']['output'];
+      readonly participationId: CodecTypes['pg/int4@1']['output'];
+      readonly path: CodecTypes['pg/text@1']['output'] | null;
+      readonly size: CodecTypes['pg/int4@1']['output'];
+      readonly type: CodecTypes['pg/text@1']['output'];
+      readonly uploadedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly uploadedById: CodecTypes['pg/int4@1']['output'];
+    };
     readonly Interaction: {
       readonly contactedAt: CodecTypes['pg/timestamptz-string@1']['output'];
       readonly employeeId: CodecTypes['pg/int4@1']['output'] | null;
@@ -1021,7 +1053,7 @@ export type StorageColumnTypes = {
       readonly description: CodecTypes['pg/text@1']['output'] | null;
       readonly id: CodecTypes['pg/int4@1']['output'];
       readonly name: CodecTypes['pg/text@1']['output'];
-      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+      readonly updatedAt: CodecTypes['pg/timestamp-string@1']['output'];
     };
     readonly SmartEmailContact: {
       readonly blacklisted: CodecTypes['pg/bool@1']['output'];
@@ -1163,6 +1195,17 @@ export type StorageColumnInputTypes = {
         | null;
       readonly role: 'ADMIN' | 'MAIN_COORDINATOR' | 'LOCAL_COORDINATOR';
     };
+    readonly File: {
+      readonly id: CodecTypes['pg/int4@1']['input'];
+      readonly key: CodecTypes['pg/text@1']['input'];
+      readonly name: CodecTypes['pg/text@1']['input'];
+      readonly participationId: CodecTypes['pg/int4@1']['input'];
+      readonly path: CodecTypes['pg/text@1']['input'] | null;
+      readonly size: CodecTypes['pg/int4@1']['input'];
+      readonly type: CodecTypes['pg/text@1']['input'];
+      readonly uploadedAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly uploadedById: CodecTypes['pg/int4@1']['input'];
+    };
     readonly Interaction: {
       readonly contactedAt: CodecTypes['pg/timestamptz-string@1']['input'];
       readonly employeeId: CodecTypes['pg/int4@1']['input'] | null;
@@ -1297,7 +1340,7 @@ export type StorageColumnInputTypes = {
       readonly description: CodecTypes['pg/text@1']['input'] | null;
       readonly id: CodecTypes['pg/int4@1']['input'];
       readonly name: CodecTypes['pg/text@1']['input'];
-      readonly updatedAt: CodecTypes['pg/timestamptz-string@1']['input'];
+      readonly updatedAt: CodecTypes['pg/timestamp-string@1']['input'];
     };
     readonly SmartEmailContact: {
       readonly blacklisted: CodecTypes['pg/bool@1']['input'];
@@ -1451,6 +1494,20 @@ export namespace Models {
     employee: public_Employee;
     program: public_Program | null;
     readonly [RelationKeys]?: 'employee' | 'program';
+  };
+  export type public_File = {
+    id: CodecTypes['pg/int4@1']['output'];
+    key: CodecTypes['pg/text@1']['output'];
+    name: CodecTypes['pg/text@1']['output'];
+    participationId: CodecTypes['pg/int4@1']['output'];
+    path: CodecTypes['pg/text@1']['output'] | null;
+    size: CodecTypes['pg/int4@1']['output'];
+    type: CodecTypes['pg/text@1']['output'];
+    uploadedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    uploadedById: CodecTypes['pg/int4@1']['output'];
+    participation: public_Participation;
+    uploadedBy: public_Employee;
+    readonly [RelationKeys]?: 'participation' | 'uploadedBy';
   };
   export type public_Interaction = {
     contactedAt: CodecTypes['pg/timestamptz-string@1']['output'];
@@ -1633,7 +1690,7 @@ export namespace Models {
     description: CodecTypes['pg/text@1']['output'] | null;
     id: CodecTypes['pg/int4@1']['output'];
     name: CodecTypes['pg/text@1']['output'];
-    updatedAt: CodecTypes['pg/timestamptz-string@1']['output'];
+    updatedAt: CodecTypes['pg/timestamp-string@1']['output'];
     assignments: public_EmployeeAssignment[];
     interactions: public_Interaction[];
     participations: public_Participation[];
@@ -1700,6 +1757,7 @@ export declare const models: {
     EmailSegment: Models.public_EmailSegment;
     Employee: Models.public_Employee;
     EmployeeAssignment: Models.public_EmployeeAssignment;
+    File: Models.public_File;
     Interaction: Models.public_Interaction;
     Municipality: Models.public_Municipality;
     MunicipalityPrograms: Models.public_MunicipalityPrograms;
@@ -2015,6 +2073,111 @@ type ContractBase = Omit<
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
                     readonly tableName: 'Program';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly File: {
+              columns: {
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly key: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly participationId: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly path: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly size: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly type: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly uploadedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly many: false;
+                };
+                readonly uploadedById: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['key'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'File_participationId_idx_1840362d';
+                  readonly prefix: 'File_participationId_idx';
+                  readonly columns: readonly ['participationId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'File_uploadedById_idx_b92fad21';
+                  readonly prefix: 'File_uploadedById_idx';
+                  readonly columns: readonly ['uploadedById'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'File';
+                    readonly columns: readonly ['uploadedById'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Employee';
+                    readonly columns: readonly ['personId'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'File';
+                    readonly columns: readonly ['participationId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Participation';
                     readonly columns: readonly ['id'];
                   };
                 },
@@ -2889,8 +3052,8 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly updatedAt: {
-                  readonly dataType: 'pg/timestamptz';
-                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly dataType: 'pg/timestamp';
+                  readonly codecId: 'pg/timestamp-string@1';
                   readonly nullable: false;
                   readonly many: false;
                 };
@@ -3309,6 +3472,7 @@ type ContractBase = Omit<
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'EmployeeAssignment';
     };
+    readonly File: { readonly namespace: 'public' & NamespaceId; readonly model: 'File' };
     readonly Interaction: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'Interaction';
@@ -3645,6 +3809,90 @@ type ContractBase = Omit<
                 readonly programId: { readonly column: 'programId' };
                 readonly region: { readonly column: 'region' };
                 readonly role: { readonly column: 'role' };
+              };
+            };
+          };
+          readonly File: {
+            readonly fields: {
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly key: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly participationId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly path: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly size: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly type: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly uploadedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-string@1';
+                };
+              };
+              readonly uploadedById: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+            };
+            readonly relations: {
+              readonly participation: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Participation';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['participationId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly uploadedBy: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Employee';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['uploadedById'];
+                  readonly targetFields: readonly ['personId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'File';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly id: { readonly column: 'id' };
+                readonly key: { readonly column: 'key' };
+                readonly name: { readonly column: 'name' };
+                readonly participationId: { readonly column: 'participationId' };
+                readonly path: { readonly column: 'path' };
+                readonly size: { readonly column: 'size' };
+                readonly type: { readonly column: 'type' };
+                readonly uploadedAt: { readonly column: 'uploadedAt' };
+                readonly uploadedById: { readonly column: 'uploadedById' };
               };
             };
           };
@@ -4443,7 +4691,7 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: {
                   readonly kind: 'scalar';
-                  readonly codecId: 'pg/timestamptz-string@1';
+                  readonly codecId: 'pg/timestamp-string@1';
                 };
               };
             };
@@ -5033,40 +5281,6 @@ type ContractBase = Omit<
     };
   };
   readonly extensions: {};
-  readonly execution: {
-    readonly executionHash: ExecutionHash;
-    readonly mutations: {
-      readonly defaults: readonly [
-        {
-          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
-          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'Organization';
-            readonly field: 'updatedAt';
-            readonly namespace: 'public';
-          };
-        },
-        {
-          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
-          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'Person';
-            readonly field: 'updatedAt';
-            readonly namespace: 'public';
-          };
-        },
-        {
-          readonly onCreate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
-          readonly onUpdate: { readonly id: 'timestampNow'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'Program';
-            readonly field: 'updatedAt';
-            readonly namespace: 'public';
-          };
-        },
-      ];
-    };
-  };
   readonly meta: {};
   readonly valueObjects: {
     readonly Address: {

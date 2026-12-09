@@ -16,8 +16,9 @@ import { getStudentCols } from "../columns";
 import { Textarea } from "@/components/ui/textarea";
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription } from "@/components/ui/drawer";
 import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
-import { addTheatreInstance } from "@/app/actions/participation";
+import { createParticipation } from "@/app/actions/participation";
 import { set } from "zod";
+import AttachmentList from "./attachment-list";
 
 export type StudentResult = Required<Pick<Student, "name" | "dob" | "email" | "phone" | "guardianEmail" | "guardianPhone">> & {
     id: number
@@ -34,14 +35,15 @@ type Student = {
     email?: string,
     phone?: string,
     guardianEmail: string,
-    guardianPhone?: string
+    guardianPhone?: string,
 }
 
 
-export function AddTheatreForm() {
+export function AddSoonForm() {
     const [open, setOpen] = useState(false)
     const [createNew, setCreateNew] = useState(false)
     const [students, setStudents] = useState<Student[]>([])
+    const [attachments, setAttachments] = useState<File[]>([])
 
     // Could probably optimize this
     const [newName, setNewName] = useState("")
@@ -80,7 +82,7 @@ export function AddTheatreForm() {
     }
 
     async function handleSubmit(formData: FormData) {
-        const result = await addTheatreInstance(formData)
+        const result = await createParticipation(formData, "MEMORY_OF_NATIONS_THEATRE",attachments)
 
         if (result.result == "Success") {
             setOpen(false)
@@ -89,27 +91,27 @@ export function AddTheatreForm() {
         else showToast(result.result, result.message, "error")
     }
 
-    // function addExistingStudent(s: StudentResult) {
-    // setStudents((prev) =>
-    //     prev.some((p) => p.personId === s.id)
-    //         ? prev
-    //         : [...prev, {
-    //             personId: s.id,
-    //             name: s.name,
-    //             dob: s.dob,
-    //             org: s.orgId,
-    //             orgName: s.orgName,
-    //             email: s.email,
-    //             phone: s.phone,
-    //             guardianEmail: s.guardianEmail,
-    //             guardianPhone: s.guardianPhone,
-    //         }]
-    //     )
-    // }
+    function addExistingStudent(s: StudentResult) {
+    setStudents((prev) =>
+        prev.some((p) => p.personId === s.id)
+            ? prev
+            : [...prev, {
+                personId: s.id,
+                name: s.name,
+                dob: s.dob,
+                org: s.orgId,
+                orgName: s.orgName,
+                email: s.email,
+                phone: s.phone,
+                guardianEmail: s.guardianEmail,
+                guardianPhone: s.guardianPhone,
+            }]
+        )
+    }
 
     return (
         <Dialog>
-            <DialogTrigger render={<Button onClick={() => setOpen(true)}>Add Participation</Button>} />
+            <DialogTrigger render={<Button variant="default2" onClick={() => setOpen(true)}>Add Participation</Button>} />
             <BigDialogContent className="flex flex-col gap-4 max-h-[90vh] max-w-[110vh]">
                 <form className="p-5" action={handleSubmit}>
                     <div className="grid grid-cols-2 gap-4">
@@ -168,23 +170,58 @@ export function AddTheatreForm() {
                         </FieldGroup>
                     </div>
 
-                    <div className="flex flex-col gap-4 mt-12">
-                        <div className="flex flex-row gap-2 justify-between">
+                    <div className="flex flex-col gap-4 mt-8">
+                        <div className="flex flex-row gap-2 justify-end">
                             {/* <StudentSearch onAdd={addExistingStudent}/> */}
-                            Will be an "add existing student" search here.
                             
-                            <Button type="button" className="cursor-pointer" onClick={() => setCreateNew(true)}><Plus/> Create New</Button>
+                            
+                            <Button variant="default2" type="button" className="cursor-pointer" onClick={() => setCreateNew(true)}><Plus/> Create New Student</Button>
                         </div>
-                        <DataTable columns={cols} data={students} paginationEnabled={false} visibleRows={3}/>
+                        <DataTable columns={cols} data={students} paginationEnabled={false} visibleRows={3} searchEnabled={false} visibilityEnabled={false}/>
                     </div>
+                    
+                    <div className="flex flex-row gap-4 mt-4">
+                        <Field className="mt-4 w-1/3">
+                            <FieldLabel>Notes</FieldLabel>
+                            <Textarea name="notes"/>
+                        </Field>
 
-                    <Field className="mt-12">
-                        <FieldLabel>Notes</FieldLabel>
-                        <Textarea name="notes"/>
-                    </Field>
+                        <div className="mt-4 w-2/3 flex flex-col gap-2">
+                            <div className="flex flex-row gap-2 justify-between items-center">
+                                <FieldLabel>Attachments</FieldLabel>
+                                <div className="flex flex-row gap-2 justify-end items-center">
+
+                                
+                                <Input
+                                    className="w-1/3"
+                                    name="attachment"
+                                    type="file"
+                                    placeholder="Choose File" // figure out how to modify this
+                                    // onChange={(e) => e.currentTarget.form?.requestSubmit()}
+                                />
+                                <Button variant="default2" type="button" className="cursor-pointer" onClick={() => {
+                                    const fileInput = document.querySelector<HTMLInputElement>('input[name="attachment"]')
+                                    if (fileInput?.files && fileInput.files.length > 0) {
+                                        setAttachments(prev => [...prev, fileInput.files![0]])
+                                        fileInput.value = "" // reset the input so the same file can be added again if needed
+                                    }
+                                }}><Plus/> Add</Button>
+                                </div>
+                            </div>
+                            <div className="flex flex-row gap-2 justify-evenly items-center">
+                            </div>
+                            
+                            <AttachmentList attachments={attachments} onRemove={(index) => {
+                                setAttachments(prev => prev.filter((_, i) => i !== index))
+                            }} />
+                        </div>
+                        
+
+                    </div>
+                    
 
                     <div className=" flex flex-row mt-4 justify-end">
-                        <DialogClose render={<Button className="w-1/5 cursor-pointer" type="submit">Submit</Button>}></DialogClose>
+                        <DialogClose render={<Button className="w-1/5 cursor-pointer" variant="default2" type="submit">Submit</Button>}></DialogClose>
                     </div>
                     
                     
@@ -194,13 +231,13 @@ export function AddTheatreForm() {
 
 
                 <Sheet open={createNew}>
-                    <SheetContent className="px-4">
-                        <SheetHeader className="mt-2 -px-4">
+                    <SheetContent className="">
+                        <SheetHeader className="mt-2">
                             <SheetTitle>Create New Student</SheetTitle>
                             <SheetDescription>This will automatically create a new student in the list below, as well as the database.</SheetDescription>
                         </SheetHeader>
 
-                        <FieldGroup className="flex flex-col gap-2">
+                        <FieldGroup className="flex flex-col gap-2 px-4">
                             <Field>
                                 <FieldLabel>Student Name:</FieldLabel>
                                 <Input 
@@ -257,9 +294,9 @@ export function AddTheatreForm() {
                                 />
                             </Field>
                         </FieldGroup>
-                        <div className="flex flex-row gap-2 justify-end">
+                        <div className="flex flex-row gap-4 justify-end pr-4">
                             <Button onClick={() => setCreateNew(false)}>Cancel</Button>
-                            <Button onClick={() => {setCreateNew(false); submitNewStudent()}}>Submit</Button>
+                            <Button variant="default2" onClick={() => {setCreateNew(false); submitNewStudent()}}>Submit</Button>
                         </div>
                     </SheetContent>
                 </Sheet>

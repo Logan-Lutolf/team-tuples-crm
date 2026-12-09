@@ -37,17 +37,17 @@ export function TopNavbar({employee, person}: TopNavbarProps) {
   const [settingsOpen, setSettingsOpen] = useState(false)
 
   return (
-    <div className="flex flex-row justify-between">
-      <Image src={"/image.png"} alt={"Post Bellum Logo"} width={300} height={10}/>
+    <div className="flex flex-row justify-between text-white">
+      <Image src={"/new-logo.png"} alt={"Post Bellum Logo"} width={400} height={10}/>
 
-    <NavigationMenu orientation="horizontal" className="mt-2">
+    <NavigationMenu orientation="horizontal" className="mt-2 mb-2">
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuLink href="/dashboard">Dashboard</NavigationMenuLink>
+          <NavigationMenuLink href="/dashboard">DASHBOARD</NavigationMenuLink>
         </NavigationMenuItem>
 
         <NavigationMenuItem>
-          <NavigationMenuTrigger className="cursor-pointer">Searches</NavigationMenuTrigger>
+          <NavigationMenuTrigger className="cursor-pointer">SEARCHES</NavigationMenuTrigger>
           <NavigationMenuContent>
             {searchlinks.map((link) => {
               return (
@@ -58,19 +58,19 @@ export function TopNavbar({employee, person}: TopNavbarProps) {
         </NavigationMenuItem>
 
         <NavigationMenuItem>
-          <NavigationMenuLink href="/employee-management">Employees</NavigationMenuLink>
+          <NavigationMenuLink href="/employee-management">EMPLOYEES</NavigationMenuLink>
         </NavigationMenuItem>
         
         <NavigationMenuItem>
-          <NavigationMenuLink href="/program-instances">Participations</NavigationMenuLink>
+          <NavigationMenuLink href="/program-instances">PARTICIPATIONS</NavigationMenuLink>
         </NavigationMenuItem>
 
         {canUseEmailContacts(employee.role) && <NavigationMenuItem>
-          <NavigationMenuLink href="/email">Emailing</NavigationMenuLink>
+          <NavigationMenuLink href="/email">EMAILING</NavigationMenuLink>
         </NavigationMenuItem>}
 
         <NavigationMenuItem>
-          <NavigationMenuTrigger className="cursor-pointer">
+          <NavigationMenuTrigger className="bg-none rounded-full px-1 hover:ring-2 hover:ring-white/40 data-open:ring-2 data-open:ring-white/60 transition-shadow">
             <Avatar>
               <AvatarImage src={employee.pfpImgUrl} alt="" height="auto" width="auto" />
               <AvatarFallback>{nameInitials(person.name)}</AvatarFallback>

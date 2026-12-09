@@ -41,7 +41,7 @@ const relationships = [
 
 function SubmitButton() {
     const { pending } = useFormStatus()
-    return <Button type="submit" disabled={pending} className="sm:col-span-2">{pending ? "Saving…" : "Submit"}</Button>
+    return <Button variant="default2" type="submit" disabled={pending} className="sm:col-span-2">{pending ? "Saving…" : "Submit"}</Button>
 }
 
 export function AddOrganizationForm({ branches }: { branches: {name: string }[] }) {
@@ -65,9 +65,9 @@ export function AddOrganizationForm({ branches }: { branches: {name: string }[] 
 
     }
     return (
-        <form className="grid grid-cols-1 gap-4 sm:grid-cols-2 [&_[data-slot=select-trigger]]:w-full" action={submit}>
+        <form className="bg-card grid grid-cols-1 gap-4 sm:grid-cols-2 [&_[data-slot=select-trigger]]:w-full text-black" action={submit}>
             <Field>
-                <FieldLabel htmlFor="name">Name</FieldLabel>
+                <FieldLabel htmlFor="name" className="">Name</FieldLabel>
                 <Input 
                     id="name"
                     name="name"
@@ -77,27 +77,27 @@ export function AddOrganizationForm({ branches }: { branches: {name: string }[] 
             </Field>
 
             <Field>
-                <FieldLabel htmlFor="street">Street address</FieldLabel>
+                <FieldLabel htmlFor="street" className="">Street address</FieldLabel>
                 <Input id="street" name="street" required />
             </Field>
 
             <Field>
-                <FieldLabel htmlFor="city">City</FieldLabel>
+                <FieldLabel htmlFor="city" className="">City</FieldLabel>
                 <Input id="city" name="city" required />
             </Field>
             <Field>
-                <FieldLabel htmlFor="country">Country</FieldLabel>
+                <FieldLabel htmlFor="country" className="">Country</FieldLabel>
                 <Input id="country" name="country" required />
             </Field>
 
         
             <Field>
-                <FieldLabel htmlFor="zipCode">Postal code</FieldLabel>
+                <FieldLabel htmlFor="zipCode" className="">Postal code</FieldLabel>
                 <Input id="zipCode" name="zipCode" required />
             </Field>
             
             <Field>
-                <FieldLabel htmlFor="type">Type</FieldLabel>
+                <FieldLabel htmlFor="type" className="">Type</FieldLabel>
                 <Select required items={types} defaultValue="" name="type">
                     <SelectTrigger>
                         <SelectValue />
@@ -117,7 +117,7 @@ export function AddOrganizationForm({ branches }: { branches: {name: string }[] 
 
 
             <Field>
-                <FieldLabel htmlFor="phone">Phone Number</FieldLabel>
+                <FieldLabel htmlFor="phone" className="text-black">Phone Number</FieldLabel>
                 <Input 
                     name="phone"
                     type="text"

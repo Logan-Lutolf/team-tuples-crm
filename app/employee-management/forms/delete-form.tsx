@@ -49,7 +49,7 @@ export function DeleteEmployeeForm({ employeeId, employeeName, onSuccess }: Dele
                 />
             </Field>
             <div className="flex flex-row justify-end gap-4 mt-3">
-                <DialogClose render={<Button>Cancel</Button>}/>
+                <DialogClose render={<Button variant="default">Cancel</Button>}/>
                 <Button type='submit' variant={"destructive"}>Delete</Button>
             </div>
             

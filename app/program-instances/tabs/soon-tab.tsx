@@ -10,8 +10,6 @@ export function SoonTab({data}: {data: Participation[]}) {
     return (
         <div className="flex flex-col gap-4 mt-4">
             <div className="flex flex-row justify-end">
-                
-                
                 <AddSoonForm/>
             </div>
             

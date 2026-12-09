@@ -171,7 +171,7 @@ model Program {
 
   participations Participation[]
   createdAt TimestamptzString @default(now())
-  updatedAt temporal.updatedAtString()
+  updatedAt TimestampString
 }
 
 
@@ -247,7 +247,7 @@ model Organization {
   address       Address?
 
   createdAt TimestamptzString @default(now())
-  updatedAt temporal.updatedAtString()
+  updatedAt TimestamptzString
 
   // interactions Interaction[]
 
@@ -265,7 +265,7 @@ model Person {
   address Address?
   dob     DateString?
   createdAt TimestamptzString @default(now())
-  updatedAt temporal.updatedAtString()
+  updatedAt TimestamptzString
 
   // FKs
   employee        Employee?
@@ -388,4 +388,20 @@ model SmartEmailSync {
   lastError String?
   lockToken String?
   lockUntil TimestamptzString?
+}
+
+
+model File {
+  id Int @id @default(autoincrement())
+  key String @unique
+  name String
+  path String?
+  size Int
+  type String
+  uploadedById Int
+  uploadedAt TimestamptzString @default(now())
+
+  uploadedBy Employee @relation(fields: [uploadedById], references: [personId])
+  participation Participation @relation(fields: [participationId], references: [id])
+  participationId Int
 }

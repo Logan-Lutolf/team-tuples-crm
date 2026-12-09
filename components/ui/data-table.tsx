@@ -24,6 +24,8 @@ interface DataTableProps<TData extends RowData> {
     paginationEnabled?: boolean
     visibleRows?: number
     dataType?: string
+    searchEnabled?: boolean
+    visibilityEnabled?: boolean
 }
 
 const ROW_HEIGHT_REM = 2.75  
@@ -34,7 +36,9 @@ export function DataTable<TData extends RowData>({
     data,
     paginationEnabled = true,
     visibleRows,
-    dataType
+    dataType,
+    searchEnabled = true,
+    visibilityEnabled = true,
 }: DataTableProps<TData>) {
     const [columnVisibility, setColumnVisibility] = React.useState<ColumnVisibilityState>({})
     const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>([])
@@ -62,37 +66,29 @@ export function DataTable<TData extends RowData>({
             } : undefined}
         >
             <div className="flex items-center py-4">
-                {/* Figure out how to let users select what they want to filter/search through */}
-                {/* <Input
-                    id="email-filter"
-                    placeholder="Filter emails..."
-                    value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
-                    onChange={(event) =>
-                        table.getColumn("email")?.setFilterValue(event.target.value)
-                    }
-                    className="max-w-sm"
-                /> */}
-                <Input
-                    id="name-filter"
-                    placeholder={`Search ${dataType ?? ""}...`}
-                    value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
-                    onChange={(event) =>
+                {searchEnabled && (
+                    <Input
+                        id="name-filter"
+                        placeholder={`Search ${dataType ?? ""}...`}
+                        value={(table.getColumn("name")?.getFilterValue() as string) ?? ""}
+                        onChange={(event) =>
                         table.getColumn("name")?.setFilterValue(event.target.value)
                     }
                     className="mr-5"
-                />
+                />)}
 
-                <DropdownMenu>
-                    <DropdownMenuTrigger render={<Button variant="outline" className="ml-auto" />}>
-                        Columns <ChevronDown/>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                        {table
-                        .getAllColumns()
-                        .filter(
-                            (column) => column.getCanHide()
-                        )
-                        .map((column) => {
+                {visibilityEnabled && (
+                    <DropdownMenu>
+                        <DropdownMenuTrigger render={<Button variant="outline" className="ml-auto bg-card text-primary" />}>
+                            Columns <ChevronDown/>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                            {table
+                            .getAllColumns()
+                            .filter(
+                                (column) => column.getCanHide()
+                            )
+                            .map((column) => {
                             return (
                             <DropdownMenuCheckboxItem
                                 key={column.id}
@@ -107,15 +103,15 @@ export function DataTable<TData extends RowData>({
                             )
                         })}
                     </DropdownMenuContent>
-                </DropdownMenu>
+                </DropdownMenu>)}
         </div>
-        <DashboardTable className="table-fixed">
-            <TableHeader>
+        <DashboardTable className="table-fixed bg-card relative">
+            <TableHeader className="">
             {table.getHeaderGroups().map((headerGroup) => (
-                <TableRow key={headerGroup.id}>
+                <TableRow key={headerGroup.id} className="bg-card-darker hover:bg-card-darker border-b-2 border-primary">
                 {headerGroup.headers.map((header) => {
                     return (
-                    <TableHead key={header.id} style={{width: header.getSize()}}>
+                    <TableHead key={header.id} style={{width: header.getSize()}} className="text-left text-primary text-xs uppercase tracking-wider font-semibold">
                         {header.isPlaceholder ? null : (
                         <table.FlexRender header={header} />
                         )}
@@ -131,9 +127,10 @@ export function DataTable<TData extends RowData>({
                 <TableRow
                     key={row.id}
                     data-state={row.getIsSelected() && "selected"}
+                    className="border-table-border hover:bg-row-hover"
                 >
                     {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id} style={{width: cell.column.getSize()}}>
+                    <TableCell key={cell.id} style={{width: cell.column.getSize()}} className="text-left">
                         <table.FlexRender cell={cell} />
                     </TableCell>
                     ))}
@@ -155,6 +152,7 @@ export function DataTable<TData extends RowData>({
                 size="sm"
                 onClick={() => table.previousPage()}
                 disabled={!table.getCanPreviousPage()}
+                className="bg-card"
             >
                 Previous
             </Button>
@@ -163,6 +161,7 @@ export function DataTable<TData extends RowData>({
                 size="sm"
                 onClick={() => table.nextPage()}
                 disabled={!table.getCanNextPage()}
+                className="bg-card hover:cursor-pointer"
             >
                 Next
             </Button>

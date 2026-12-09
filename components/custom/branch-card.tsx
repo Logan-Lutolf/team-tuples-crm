@@ -16,8 +16,8 @@ export function BranchCard({name, imgUrl, id}: BranchCardProps) {
     const link = `/details/branches/${id}`
     
     return (
-        <div className="bg-background flex flex-col rounded-3xl overflow-hidden object-cover w-72 h-64 shadow-2xs hover:-translate-x-2 hover:-translate-y-2 transition cursor-pointer">
-            <Link href={link} className="rounded-t-3xl h-4/5 object-cover">
+        <div className="bg-card flex flex-col rounded-none overflow-hidden object-cover w-72 h-64 shadow-2xs hover:-translate-x-2 hover:-translate-y-2 transition cursor-pointer">
+            <Link href={link} className="h-4/5 object-cover">
                 <img src={imgUrl} alt={name} className="h-full w-full object-cover"/>
             </Link>
             <div className="h-1/5 place-items-center py-3">

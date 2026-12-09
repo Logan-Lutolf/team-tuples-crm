@@ -19,7 +19,7 @@ export default async function MunicipalitiesPage({ searchParams }: { searchParam
     const href = (page: number) => `/municipalities?${new URLSearchParams({ search, page: String(page) })}`
     return <div className="m-10 flex min-w-0 flex-1 flex-col gap-4">
         <Dialog>
-            <DialogTrigger render={<Button><Plus/> Add a Municipality</Button>} />
+            <DialogTrigger render={<Button variant="default2"><Plus/> Add a Municipality</Button>} />
             <DialogContent>
                 <AddMunicipalityForm/>
             </DialogContent>
