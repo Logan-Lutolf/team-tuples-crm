@@ -78,133 +78,155 @@ export function EmailContacts({ contacts, segments, trackingAddress, trackingCon
         catch (error) { setError(error instanceof Error ? error.message : 'Could not delete the segment.') }
         finally { setBusy(false) }
     }
-const selectClass = 'min-w-0 h-9 rounded-none border border-transparent px-2.5 text-foreground bg-card'    
-return <div className="grid min-w-0 gap-6">
-        <section className="grid gap-3 rounded-xl border p-5 text-white" aria-label="Email tracking mailbox">
-            <h2 className="text-lg font-semibold">Track emails with CC</h2>
-            <p>CC this address when emailing contacts so the CRM can record when they were contacted.</p>
-            <div className="flex flex-wrap items-center gap-3"><code className="break-all">{trackingAddress}</code><Button variant="outline" disabled={!trackingConfigured} onClick={() => copy(trackingAddress, 'Tracking address copied.')}><Copy className="size-4" />Copy CC address</Button></div>
-            <div><PageActionLink href="/email/tracked">View all emails</PageActionLink></div>
-        </section>
-        {notice && <p role="status" aria-live="polite">{notice}</p>}
-        {error && <p role="alert" className="text-destructive">{error}</p>}
-        {manualCopy && <label className="grid gap-2 text-sm">Copy this text<textarea className="min-h-24 rounded-md border p-3" readOnly value={manualCopy} onFocus={e => e.target.select()} /></label>}
-        <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
-            <div className="grid min-w-0 overflow-hidden rounded-xl border">
-                <section className="grid gap-4 p-5 text-white" aria-labelledby="email-filters">
-                    <h2 id="email-filters" className="text-lg font-semibold">Filter contacts</h2>
+// 
+
+const selectClass = 'min-w-0 h-9 rounded-none border border-table-border bg-background px-2.5 text-foreground'
+const inputClass = 'border-table-border bg-background'
+const cardClass = 'bg-card text-card-foreground shadow-[6px_6px_0_0_var(--shadow)] ring-1 ring-foreground/10'
+const headingClass = 'font-lora text-lg font-semibold text-primary'
+const labelClass = 'text-xs font-semibold uppercase tracking-wider text-primary'
+const noticeClass = 'border-l-4 border-terracotta bg-card px-4 py-3 text-sm text-card-foreground'
+
+return <div className="grid min-w-0 gap-8 mr-2 mb-2">
+    <section className={`grid gap-3 p-6 ${cardClass}`} aria-label="Email tracking mailbox">
+        <h2 className={headingClass}>Track emails with CC</h2>
+        <p className="text-muted-foreground">CC this address when emailing contacts so the CRM can record when they were contacted.</p>
+        <div className="flex flex-wrap items-center gap-3">
+            <code className="break-all bg-card-darker px-3 py-2 text-sm">{trackingAddress}</code>
+            <Button variant="default" disabled={!trackingConfigured} onClick={() => copy(trackingAddress, 'Tracking address copied.')}><Copy className="size-4" />Copy CC address</Button>
+        </div>
+        <div><PageActionLink href="/email/tracked">View all emails</PageActionLink></div>
+    </section>
+
+    {notice && <p role="status" aria-live="polite" className={noticeClass}>{notice}</p>}
+    {error && <p role="alert" className="border-l-4 border-destructive bg-card px-4 py-3 text-sm text-destructive">{error}</p>}
+    {manualCopy && <label className="grid gap-2 text-sm text-white">Copy this text<textarea className="min-h-24 rounded-none border border-table-border bg-card p-3 text-card-foreground" readOnly value={manualCopy} onFocus={e => e.target.select()} /></label>}
+
+    <div className="grid min-w-0 items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
+        <div className={`grid min-w-0 overflow-hidden ${cardClass}`}>
+            <section className="grid gap-4 p-6" aria-labelledby="email-filters">
+                <h2 id="email-filters" className={headingClass}>Filter contacts</h2>
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    <label className="grid gap-2 text-sm font-medium">Name<Input className={inputClass} type="search" maxLength={200} value={filters.name} onChange={e => changeFilter('name', e.target.value)} /></label>
+                    <label className="grid gap-2 text-sm font-medium">Email<Input className={inputClass} type="search" maxLength={200} value={filters.email} onChange={e => changeFilter('email', e.target.value)} /></label>
+                    <label className="grid gap-2 text-sm font-medium">Contact role<select className={selectClass} value={filters.role} onChange={e => changeFilter('role', e.target.value)}><option value="">All roles</option>{roles.map(role => <option key={role} value={role}>{role.replaceAll('_', ' ')}</option>)}</select></label>
+                    <label className="grid gap-2 text-sm font-medium">School / organization<select className={selectClass} value={filters.school} onChange={e => changeFilter('school', e.target.value)}><option value="">All organizations</option><option value="none">No organization assigned</option>{schools.map(([id, name]) => <option key={id} value={String(id)}>{name || 'Unnamed organization'}</option>)}</select></label>
+                    <label className="grid gap-2 text-sm font-medium">Branch<select className={selectClass} value={filters.branch} onChange={e => changeFilter('branch', e.target.value)}><option value="">All branches</option><option value="none">No branch assigned</option>{branches.map(([id, name]) => <option key={id} value={String(id)}>{name || 'Unnamed branch'}</option>)}</select></label>
+                    <label className="grid gap-2 text-sm font-medium">Region<select className={selectClass} value={filters.region} onChange={e => changeFilter('region', e.target.value)}><option value="">All regions</option>{regions.map(region => <option key={region} value={region}>{region}</option>)}</select></label>
+                    <label className="grid gap-2 text-sm font-medium">Last email (CC or newsletter)<select className={selectClass} value={filters.lastEmail} onChange={e => changeFilter('lastEmail', e.target.value as ContactFilters['lastEmail'])}><option value="any">Any</option><option value="never">Never tracked</option><option value="contacted">Has a tracked email</option></select></label>
+                    <label className="grid gap-2 text-sm font-medium">Emailed on or after<Input className={inputClass} type="date" disabled={filters.lastEmail === 'never'} value={filters.since} onChange={e => changeFilter('since', e.target.value)} /></label>
+                    <label className="grid gap-2 text-sm font-medium">Emailed on or before<Input className={inputClass} type="date" disabled={filters.lastEmail === 'never'} value={filters.until} onChange={e => changeFilter('until', e.target.value)} /></label>
+                </div>
+
+                <fieldset className="grid gap-4 border-t border-table-border pt-4">
+                    <legend className={`pr-3 ${labelClass}`}>SmartEmailing filters</legend>
+                    <p className="text-sm text-muted-foreground">Subscription status belongs to each mailing list. A contact can be subscribed to one list and unsubscribed from another. Select a list to filter its status.</p>
                     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                        <label className="grid gap-2 text-sm">Name<Input type="search" maxLength={200} value={filters.name} onChange={e => changeFilter('name', e.target.value)} /></label>
-                        <label className="grid gap-2 text-sm">Email<Input type="search" maxLength={200} value={filters.email} onChange={e => changeFilter('email', e.target.value)} /></label>
-                        <label className="grid gap-2 text-sm">Contact role<select className={selectClass} value={filters.role} onChange={e => changeFilter('role', e.target.value)}><option value="">All roles</option>{roles.map(role => <option key={role} value={role}>{role.replaceAll('_', ' ')}</option>)}</select></label>
-                        <label className="grid gap-2 text-sm">School / organization<select className={selectClass} value={filters.school} onChange={e => changeFilter('school', e.target.value)}><option value="">All organizations</option><option value="none">No organization assigned</option>{schools.map(([id, name]) => <option key={id} value={String(id)}>{name || 'Unnamed organization'}</option>)}</select></label>
-                        <label className="grid gap-2 text-sm">Branch<select className={selectClass} value={filters.branch} onChange={e => changeFilter('branch', e.target.value)}><option value="">All branches</option><option value="none">No branch assigned</option>{branches.map(([id, name]) => <option key={id} value={String(id)}>{name || 'Unnamed branch'}</option>)}</select></label>
-                        <label className="grid gap-2 text-sm">Region<select className={selectClass} value={filters.region} onChange={e => changeFilter('region', e.target.value)}><option value="">All regions</option>{regions.map(region => <option key={region} value={region}>{region}</option>)}</select></label>
-                        <label className="grid gap-2 text-sm">Last email (CC or newsletter)<select className={selectClass} value={filters.lastEmail} onChange={e => changeFilter('lastEmail', e.target.value as ContactFilters['lastEmail'])}><option value="any">Any</option><option value="never">Never tracked</option><option value="contacted">Has a tracked email</option></select></label>
-                        <label className="grid gap-2 text-sm">Emailed on or after<Input type="date" disabled={filters.lastEmail === 'never'} value={filters.since} onChange={e => changeFilter('since', e.target.value)} /></label>
-                        <label className="grid gap-2 text-sm">Emailed on or before<Input type="date" disabled={filters.lastEmail === 'never'} value={filters.until} onChange={e => changeFilter('until', e.target.value)} /></label>
+                        <label className="grid gap-2 text-sm font-medium">Mailing list<select className={selectClass} value={filters.mailingList} onChange={e => changeFilter('mailingList', e.target.value)}><option value="">All lists</option>{mailingLists.map(([id, name]) => <option key={id} value={String(id)}>{name}</option>)}</select></label>
+                        <label className="grid gap-2 text-sm font-medium">{filters.mailingList ? 'Subscription in selected list' : 'Subscriptions across lists'}<select className={selectClass} value={filters.subscription} onChange={e => changeFilter('subscription', e.target.value as ContactFilters['subscription'])}><option value="any">Any status</option><option value="subscribed">{filters.mailingList ? 'Subscribed' : 'Subscribed to at least one list'}</option><option value="unsubscribed">{filters.mailingList ? 'Unsubscribed' : 'Unsubscribed from at least one list'}</option><option value="blacklisted">Blacklisted</option><option value="unknown">No current data</option></select></label>
+                        <label className="grid gap-2 text-sm font-medium">Current bounce status<select className={selectClass} value={filters.bounce} onChange={e => changeFilter('bounce', e.target.value as ContactFilters['bounce'])}><option value="any">Any status</option><option value="hard">Permanent bounce</option><option value="soft">Temporary bounce</option><option value="none">No bounce flag</option><option value="unknown">No current data</option></select></label>
+                        <label className="grid gap-2 text-sm font-medium">Newsletter / campaign name<Input className={inputClass} type="search" maxLength={200} value={filters.campaign} onChange={e => changeFilter('campaign', e.target.value)} /></label>
+                        <label className="grid gap-2 text-sm font-medium">Reported engagement<select className={selectClass} value={filters.engagement} onChange={e => changeFilter('engagement', e.target.value as ContactFilters['engagement'])}><option value="any">Any engagement</option><option value="opened">Open reported</option><option value="clicked">Click reported</option><option value="unopened">No open reported</option><option value="unclicked">No click reported</option></select></label>
+                        <label className="grid gap-2 text-sm font-medium">Engagement on or after<Input className={inputClass} type="date" disabled={filters.engagement === 'any'} value={filters.engagementSince} onChange={e => changeFilter('engagementSince', e.target.value)} /></label>
+                        <label className="grid gap-2 text-sm font-medium">Engagement on or before<Input className={inputClass} type="date" disabled={filters.engagement === 'any'} value={filters.engagementUntil} onChange={e => changeFilter('engagementUntil', e.target.value)} /></label>
                     </div>
-                    <fieldset className="grid gap-4 border-t pt-4">
-                        <legend className="pt-4 font-semibold">SmartEmailing filters</legend>
-                        <p className="text-sm text-muted-foreground">Subscription status belongs to each mailing list. A contact can be subscribed to one list and unsubscribed from another. Select a list to filter its status.</p>
-                        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                            <label className="grid gap-2 text-sm">Mailing list<select className={selectClass} value={filters.mailingList} onChange={e => changeFilter('mailingList', e.target.value)}><option value="">All lists</option>{mailingLists.map(([id, name]) => <option key={id} value={String(id)}>{name}</option>)}</select></label>
-                            <label className="grid gap-2 text-sm">{filters.mailingList ? 'Subscription in selected list' : 'Subscriptions across lists'}<select className={selectClass} value={filters.subscription} onChange={e => changeFilter('subscription', e.target.value as ContactFilters['subscription'])}><option value="any">Any status</option><option value="subscribed">{filters.mailingList ? 'Subscribed' : 'Subscribed to at least one list'}</option><option value="unsubscribed">{filters.mailingList ? 'Unsubscribed' : 'Unsubscribed from at least one list'}</option><option value="blacklisted">Blacklisted</option><option value="unknown">No current data</option></select></label>
-                            <label className="grid gap-2 text-sm">Current bounce status<select className={selectClass} value={filters.bounce} onChange={e => changeFilter('bounce', e.target.value as ContactFilters['bounce'])}><option value="any">Any status</option><option value="hard">Permanent bounce</option><option value="soft">Temporary bounce</option><option value="none">No bounce flag</option><option value="unknown">No current data</option></select></label>
-                            <label className="grid gap-2 text-sm">Newsletter / campaign name<Input type="search" maxLength={200} value={filters.campaign} onChange={e => changeFilter('campaign', e.target.value)} /></label>
-                            <label className="grid gap-2 text-sm">Reported engagement<select className={selectClass} value={filters.engagement} onChange={e => changeFilter('engagement', e.target.value as ContactFilters['engagement'])}><option value="any">Any engagement</option><option value="opened">Open reported</option><option value="clicked">Click reported</option><option value="unopened">No open reported</option><option value="unclicked">No click reported</option></select></label>
-                            <label className="grid gap-2 text-sm">Engagement on or after<Input type="date" disabled={filters.engagement === 'any'} value={filters.engagementSince} onChange={e => changeFilter('engagementSince', e.target.value)} /></label>
-                            <label className="grid gap-2 text-sm">Engagement on or before<Input type="date" disabled={filters.engagement === 'any'} value={filters.engagementUntil} onChange={e => changeFilter('engagementUntil', e.target.value)} /></label>
-                        </div>
-                    </fieldset>
-                    {filterError && <p role="alert" className="text-destructive">{filterError}</p>}
-                    <Button className="w-fit hover:cursor-pointer" variant="default2" onClick={() => { setFilters({ ...emptyContactFilters }); setPage(1); setNotice(''); setError(''); setManualCopy('') }}>Reset filters</Button>
-                    <form className="grid gap-3 border-t pt-4" aria-labelledby="save-segment-heading" onSubmit={e => { e.preventDefault(); void save() }}>
-                        <h3 id="save-segment-heading" className="font-semibold">Save as segment</h3>
-                        <div className="flex flex-wrap items-end gap-3">
-                            <label className="grid gap-2 text-sm">Segment name<Input required maxLength={100} value={segmentName} onChange={e => setSegmentName(e.target.value)} /></label>
-                            <Button variant="default2" disabled={busy || !filtered.length || Boolean(filterError) || !segmentName.trim()} type="submit"><Save className="size-4" />Save filtered results as segment</Button>
-                        </div>
-                    </form>
-                </section>
-                <section className="grid min-w-0 gap-4 border-t p-5 text-white" aria-labelledby="email-results">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="email-results" className="text-lg font-semibold">Filtered contacts ({rows.length})</h2>
-        <Button className="hover:cursor-pointer" variant="default2" disabled={busy || !emails.length} onClick={() => copy(emails.join(', '), `Copied ${emails.length} unique email addresses.`)}>
-            <Copy className="size-4" />Copy all emails ({emails.length})
-        </Button>
-    </div>
+                </fieldset>
 
-    {invalidEmailCount > 0 && <p role="status">{invalidEmailCount} contacts have missing or invalid email addresses and are excluded from copying.</p>}
+                {filterError && <p role="alert" className="border-l-4 border-destructive bg-card-darker px-4 py-3 text-sm text-destructive">{filterError}</p>}
+                <Button className="w-fit hover:cursor-pointer" variant="default" onClick={() => { setFilters({ ...emptyContactFilters }); setPage(1); setNotice(''); setError(''); setManualCopy('') }}>Reset filters</Button>
 
-    <div className="relative mr-2 mb-2">
-        <div className="absolute inset-0 translate-x-2 translate-y-2 bg-shadow" />
-        <div className="relative overflow-x-auto border border-table-border bg-card text-card-foreground">
-            <Table className="min-w-[40rem] table-fixed">
-                <TableHeader>
-                    <TableRow className="border-b-2 border-primary bg-card-darker hover:bg-card-darker">
-                        <TableHead className="text-xs font-semibold uppercase tracking-wider text-primary">Name</TableHead>
-                        <TableHead className="text-xs font-semibold uppercase tracking-wider text-primary">Email</TableHead>
-                        <TableHead className="w-28 text-xs font-semibold uppercase tracking-wider text-primary">Role</TableHead>
-                        <TableHead className="text-xs font-semibold uppercase tracking-wider text-primary">School</TableHead>
-                        <TableHead className="w-40 whitespace-normal text-xs font-semibold uppercase tracking-wider text-primary">Last email</TableHead>
-                        <TableHead className="sticky right-0 z-10 w-36 bg-card-darker text-xs font-semibold uppercase tracking-wider text-primary">Actions</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {visibleRows.map(contact => (
-                        <TableRow key={contact.id} className="group border-table-border hover:bg-row-hover">
-                            <TableCell className="whitespace-normal break-words font-medium">{contact.name}</TableCell>
-                            <TableCell className="whitespace-normal break-all text-muted-foreground">{contact.email}</TableCell>
-                            <TableCell>
-                                <span className="inline-block max-w-full truncate bg-sage px-2 py-0.5 text-xs text-primary" title={contact.role.replaceAll('_', ' ')}>
-                                    {contact.role.replaceAll('_', ' ')}
-                                </span>
-                            </TableCell>
-                            <TableCell className="whitespace-normal break-words">{contact.school || '—'}</TableCell>
-                            <TableCell className="whitespace-normal text-muted-foreground">{timestamp(lastEmailAt(contact))}</TableCell>
-                            <TableCell className="sticky right-0 bg-card group-hover:bg-row-hover">
-                                <PageActionLink href={`/details/contacts/${contact.id}`}>View details</PageActionLink>
-                            </TableCell>
-                        </TableRow>
-                    ))}
-                    {!rows.length && (
-                        <TableRow>
-                            <TableCell colSpan={6} className="h-24 text-center">No matching contacts.</TableCell>
-                        </TableRow>
-                    )}
-                </TableBody>
-            </Table>
+                <form className="grid gap-3 border-t border-table-border pt-4" aria-labelledby="save-segment-heading" onSubmit={e => { e.preventDefault(); void save() }}>
+                    <h3 id="save-segment-heading" className={labelClass}>Save as segment</h3>
+                    <div className="flex flex-wrap items-end gap-3">
+                        <label className="grid gap-2 text-sm font-medium">Segment name<Input className={inputClass} required maxLength={100} value={segmentName} onChange={e => setSegmentName(e.target.value)} /></label>
+                        <Button variant="default2" disabled={busy || !filtered.length || Boolean(filterError) || !segmentName.trim()} type="submit"><Save className="size-4" />Save filtered results as segment</Button>
+                    </div>
+                </form>
+            </section>
+
+            <section className="grid min-w-0 gap-4 border-t-2 border-primary p-6" aria-labelledby="email-results">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h2 id="email-results" className={headingClass}>Filtered contacts ({rows.length})</h2>
+                    <Button className="hover:cursor-pointer" variant="default2" disabled={busy || !emails.length} onClick={() => copy(emails.join(', '), `Copied ${emails.length} unique email addresses.`)}>
+                        <Copy className="size-4" />Copy all emails ({emails.length})
+                    </Button>
+                </div>
+
+                {invalidEmailCount > 0 && <p role="status" className="border-l-4 border-terracotta bg-card-darker px-4 py-3 text-sm">{invalidEmailCount} contacts have missing or invalid email addresses and are excluded from copying.</p>}
+
+                <div className="overflow-x-auto border border-table-border">
+                    <Table className="min-w-[40rem] table-fixed">
+                        <TableHeader>
+                            <TableRow className="border-b-2 border-primary bg-card-darker hover:bg-card-darker">
+                                <TableHead className={labelClass}>Name</TableHead>
+                                <TableHead className={labelClass}>Email</TableHead>
+                                <TableHead className={`w-28 ${labelClass}`}>Role</TableHead>
+                                <TableHead className={labelClass}>School</TableHead>
+                                <TableHead className={`w-40 whitespace-normal ${labelClass}`}>Last email</TableHead>
+                                <TableHead className={`sticky right-0 z-10 w-40 bg-card-darker ${labelClass}`}>Actions</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {visibleRows.map(contact => (
+                                <TableRow key={contact.id} className="group border-table-border hover:bg-row-hover">
+                                    <TableCell className="whitespace-normal break-words font-medium">{contact.name}</TableCell>
+                                    <TableCell className="whitespace-normal break-all text-muted-foreground">{contact.email}</TableCell>
+                                    <TableCell>
+                                        <span className="inline-block max-w-full truncate bg-sage px-2 py-0.5 text-xs text-primary" title={contact.role.replaceAll('_', ' ')}>
+                                            {contact.role.replaceAll('_', ' ')}
+                                        </span>
+                                    </TableCell>
+                                    <TableCell className="whitespace-normal break-words">{contact.school || '—'}</TableCell>
+                                    <TableCell className="whitespace-normal text-muted-foreground">{timestamp(lastEmailAt(contact))}</TableCell>
+                                    <TableCell className="sticky right-0 bg-card group-hover:bg-row-hover">
+                                        <PageActionLink href={`/details/contacts/${contact.id}`}>View details</PageActionLink>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                            {!rows.length && (
+                                <TableRow>
+                                    <TableCell colSpan={6} className="h-24 text-center text-muted-foreground">No matching contacts.</TableCell>
+                                </TableRow>
+                            )}
+                        </TableBody>
+                    </Table>
+                </div>
+
+                <nav aria-label="Contact result pages" className="flex items-center justify-end gap-3 text-sm">
+                    <Button variant="default" disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)}>Previous</Button>
+                    <span>Page {currentPage} of {pageCount}</span>
+                    <Button variant="default" disabled={currentPage >= pageCount} onClick={() => setPage(currentPage + 1)}>Next</Button>
+                </nav>
+            </section>
         </div>
-    </div>
 
-    <nav aria-label="Contact result pages" className="flex items-center justify-end gap-3">
-        <Button variant="outline" disabled={currentPage <= 1} onClick={() => setPage(currentPage - 1)}>Previous</Button>
-        <span>Page {currentPage} of {pageCount}</span>
-        <Button variant="outline" disabled={currentPage >= pageCount} onClick={() => setPage(currentPage + 1)}>Next</Button>
-    </nav>
-</section>
-            </div>
-            <aside className="min-w-0" aria-labelledby="email-segments">
-                <section className="grid gap-3 rounded-xl border p-5 text-white" aria-labelledby="email-segments">
-                    <h2 id="email-segments" className="text-lg font-semibold">My saved segments</h2>
-                    {!segments.length && <p>No saved segments yet.</p>}
-                    <ul className="grid gap-3">{segments.map(segment => <li key={segment.id} className="flex flex-wrap items-center justify-between gap-3 rounded-lg border p-3">
-                        <div><h3 className="font-medium">{segment.name}</h3><p className="text-sm">{segment.contactCount} contacts · saved {timestamp(segment.createdAt)}</p></div>
-                        <div className="flex flex-wrap gap-2"><Button variant="outline" disabled={busy} aria-expanded={Boolean(expandedSegments[segment.id])} aria-controls={`segment-people-${segment.id}`} onClick={() => openSegment(segment.id)}>{expandedSegments[segment.id] ? 'Hide snapshot' : 'View snapshot'}</Button><Button variant="outline" disabled={busy} onClick={() => openSegment(segment.id, true)}><Copy className="size-4" />Copy emails</Button><Button variant="ghost" disabled={busy} aria-label={`Delete segment ${segment.name}`} onClick={() => removeSegment(segment)}><Trash className="size-4" /></Button></div>
-                        {expandedSegments[segment.id] && <div id={`segment-people-${segment.id}`} className="w-full min-w-0 border-t pt-3">
-                            <ul aria-label={`People in ${segment.name}`} className="max-h-96 divide-y overflow-y-auto">
-                                {expandedSegments[segment.id].contacts.map(contact => <li key={contact.id} className="grid gap-1 py-3">
-                                    <span className="font-medium">{contact.name}</span>
-                                    <span className="break-all text-sm">{contact.email}</span>
-                                    <span className="text-sm">{contact.role.replaceAll('_', ' ')}{contact.school ? ` · ${contact.school}` : ''}</span>
-                                </li>)}
-                                {!expandedSegments[segment.id].contacts.length && <li>No people in this segment.</li>}
-                            </ul>
-                        </div>}
-                    </li>)}</ul>
-                </section>
-            </aside>
-        </div>
+        <aside className="min-w-0" aria-labelledby="email-segments">
+            <section className={`grid gap-4 p-6 ${cardClass}`} aria-labelledby="email-segments">
+                <h2 id="email-segments" className={headingClass}>My saved segments</h2>
+                {!segments.length && <p className="text-muted-foreground">No saved segments yet.</p>}
+                <ul className="grid gap-3">{segments.map(segment => <li key={segment.id} className="flex flex-wrap items-center justify-between gap-3 border border-table-border bg-background/40 p-4">
+                    <div>
+                        <h3 className="font-medium">{segment.name}</h3>
+                        <p className="text-sm text-muted-foreground">{segment.contactCount} contacts · saved {timestamp(segment.createdAt)}</p>
+                    </div>
+                    <div className="flex flex-wrap gap-3">
+                        <Button variant="default" size="sm" disabled={busy} aria-expanded={Boolean(expandedSegments[segment.id])} aria-controls={`segment-people-${segment.id}`} onClick={() => openSegment(segment.id)}>{expandedSegments[segment.id] ? 'Hide snapshot' : 'View snapshot'}</Button>
+                        <Button variant="default2" size="sm" disabled={busy} onClick={() => openSegment(segment.id, true)}><Copy className="size-4" />Copy emails</Button>
+                        <Button variant="ghost" size="sm" offset={false} disabled={busy} aria-label={`Delete segment ${segment.name}`} onClick={() => removeSegment(segment)}><Trash className="size-4 text-destructive" /></Button>
+                    </div>
+                    {expandedSegments[segment.id] && <div id={`segment-people-${segment.id}`} className="w-full min-w-0 border-t border-table-border pt-3">
+                        <ul aria-label={`People in ${segment.name}`} className="max-h-96 divide-y divide-table-border overflow-y-auto">
+                            {expandedSegments[segment.id].contacts.map(contact => <li key={contact.id} className="grid gap-1 py-3">
+                                <span className="font-medium">{contact.name}</span>
+                                <span className="break-all text-sm text-muted-foreground">{contact.email}</span>
+                                <span className="text-sm text-muted-foreground">{contact.role.replaceAll('_', ' ')}{contact.school ? ` · ${contact.school}` : ''}</span>
+                            </li>)}
+                            {!expandedSegments[segment.id].contacts.length && <li className="py-3 text-muted-foreground">No people in this segment.</li>}
+                        </ul>
+                    </div>}
+                </li>)}</ul>
+            </section>
+        </aside>
     </div>
+</div>
 }
