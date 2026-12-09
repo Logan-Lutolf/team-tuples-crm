@@ -15,11 +15,18 @@ const dmSans = DM_Sans({
   subsets: ["latin"],
 })
 
+// const lora = Lora({
+//   variable: "--font-lora",
+//   subsets: ["latin"],
+//   weight: "600", 
+//   style: "italic",
+// })
+
 const lora = Lora({
   variable: "--font-lora",
   subsets: ["latin"],
-  weight: "600", 
-  style: "italic",
+  weight: "variable", 
+  style: "normal",
 })
 
 const geistSans = Geist({
