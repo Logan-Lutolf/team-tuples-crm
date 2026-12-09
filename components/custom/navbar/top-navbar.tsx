@@ -38,7 +38,7 @@ export function TopNavbar({employee, person}: TopNavbarProps) {
 
   return (
     <div className="flex flex-row justify-between text-white">
-      <Image src={"/image.png"} alt={"Post Bellum Logo"} width={300} height={10}/>
+      <Image src={"/new-logo.png"} alt={"Post Bellum Logo"} width={400} height={10}/>
 
     <NavigationMenu orientation="horizontal" className="mt-2 mb-2">
       <NavigationMenuList>

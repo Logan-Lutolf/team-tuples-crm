@@ -36,7 +36,7 @@ export function EmployeeDetailsPage({person, participations, assignments, employ
             {/* Program Participations */} 
             <Card>
                 <CardContent>
-                    <CardTitle>Program Participations</CardTitle>
+                    <CardTitle className="font-bold font-lora">Program Participations</CardTitle>
                     <DataTable columns={participationColumns} data={participations} paginationEnabled={false} visibleRows={5}/>
                 </CardContent>
             </Card>
@@ -45,7 +45,7 @@ export function EmployeeDetailsPage({person, participations, assignments, employ
             {/* Contact History */}
             <Card>
                 <CardContent>
-                    <CardTitle>Contact History</CardTitle>
+                    <CardTitle className="font-bold font-lora">Contact History</CardTitle>
                     <DataTable columns={historyColumns} data={interactions} paginationEnabled={false} visibleRows={5}/>
                 </CardContent>
             </Card>
@@ -53,7 +53,7 @@ export function EmployeeDetailsPage({person, participations, assignments, employ
             {/* Assignments */}
             <Card>
                 <CardContent>
-                    <CardTitle>Assignments</CardTitle>
+                    <CardTitle className="font-bold font-lora">Assignments</CardTitle>
                     <DataTable columns={assignmentColumns} data={assignments} paginationEnabled={false} visibleRows={5}/>
                 </CardContent>
             </Card>

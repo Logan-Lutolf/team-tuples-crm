@@ -32,7 +32,7 @@ export function AddMunicipalityForm() {
                     required
                 />
             </Field>
-            <DialogClose render={<Button type="submit">Submit</Button>}/>
+            <DialogClose render={<Button variant="default2" type="submit">Submit</Button>}/>
         </form>
     )
 }

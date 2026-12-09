@@ -18,7 +18,7 @@ export default async function EmployeeManagementPage(
     return (
         <div className="flex min-w-0 flex-1 flex-col gap-4 m-10">
             <Dialog>
-                <DialogTrigger render={<Button>Add an Employee</Button>}/>
+                <DialogTrigger render={<Button variant="default2">Add an Employee</Button>}/>
 
                 <DialogContent>
                     <AddEmployeeForm />

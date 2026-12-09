@@ -41,7 +41,7 @@ export function OrganizationDetailsPage({organization, participations, contacts}
             {/* Organization Contacts */}
             <Card>
                 <CardContent>
-                    <CardTitle>Organization Contacts</CardTitle>
+                    <CardTitle className="font-bold font-lora">Organization Contacts</CardTitle>
                     <DataTable columns={contactColumns} data={rows} paginationEnabled={false} visibleRows={5}/>
                 </CardContent>
             </Card>
@@ -49,15 +49,10 @@ export function OrganizationDetailsPage({organization, participations, contacts}
             {/* Program Participations */} 
             <Card>
                 <CardContent>
-                    <CardTitle>Program Participations</CardTitle>
+                    <CardTitle className="font-bold font-lora">Program Participations</CardTitle>
                     <DataTable columns={participationColumns} data={participations} paginationEnabled={false} visibleRows={5}/>
                 </CardContent>
             </Card>
-
-            {/* Contact History
-            <div>
-                <span>Contact History</span>
-            </div> */}
         </div>
     )
 }

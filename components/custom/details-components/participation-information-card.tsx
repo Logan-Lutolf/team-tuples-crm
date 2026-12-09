@@ -134,7 +134,7 @@ export function ParticipationOtherInfoCard({obj, editPermissions} : Participatio
                     
                     <form action={handleSubmit}  className="flex flex-col gap-2">
                         <CardTitle className="flex flex-row justify-between items-center">
-                            <span>Other Information</span>
+                            <span className="font-bold font-lora">Other Information</span>
                             <div>
                                 <Button type="submit" size="sm" variant="default2"><Save/></Button>
                                 <Button size="sm" variant="destructive" onClick={handleEdit}><X/></Button>

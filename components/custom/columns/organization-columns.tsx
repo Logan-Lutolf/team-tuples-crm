@@ -31,7 +31,7 @@ export const columns = columnHelper.columns([
     }),
     columnHelper.accessor("region", {
         header: "Region",
-        cell: ({ row }) => camelCaseIt(row.original.region ?? "Unknown Region"),
+        cell: ({ row }) => <span className="text-muted-foreground">{camelCaseIt(row.original.region ?? "Unknown Region")}</span>,
     }),
     columnHelper.accessor("branchName", {
         header: "Branch Assigned",
