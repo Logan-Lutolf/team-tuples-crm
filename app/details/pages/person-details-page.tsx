@@ -37,7 +37,7 @@ export function PersonDetailsPage({person, participations, interactions}: Person
             {/* Program Participations */} 
             <Card>
                 <CardContent>
-                    <CardTitle>Program Participations</CardTitle>
+                    <CardTitle className="font-bold font-lora">Program Participations</CardTitle>
                     <DataTable columns={participationColumns} data={participations} paginationEnabled={false} visibleRows={5}/>
                 </CardContent>
             </Card>
@@ -46,7 +46,7 @@ export function PersonDetailsPage({person, participations, interactions}: Person
             {/* Contact History */}
             <Card>
                 <CardContent>
-                    <CardTitle>Contact History</CardTitle>
+                    <CardTitle className="font-bold font-lora">Contact History</CardTitle>
                     <DataTable columns={contactColumns} data={interactions} paginationEnabled={false} visibleRows={5}/>
                 </CardContent>
             </Card>

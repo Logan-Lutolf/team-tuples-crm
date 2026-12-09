@@ -45,7 +45,7 @@ export function ContactInformationCard({obj, editPermissions} : ContactInformati
                     
                     <form action={handleSubmit}  className="flex flex-col gap-2">
                         <CardTitle className="flex flex-row justify-between items-center">
-                        <span>Contact Information</span>
+                        <span className="font-semibold font-lora">Contact Information</span>
                         <div className="flex flex-row gap-4 mb-2">
                             <Button type="submit" variant="default2" size="sm"><Save/></Button>
                             <Button size="sm" variant="destructive" onClick={handleEdit}><X/></Button>
@@ -83,7 +83,7 @@ export function ContactInformationCard({obj, editPermissions} : ContactInformati
             <Card className="w-1/2">
                 <CardContent>
                     <CardTitle className="flex flex-row justify-between items-center">
-                        <span>Contact Information</span>
+                        <span className="font-bold font-lora">Contact Information</span>
                         {editPermissions && <Button size="sm" variant="default2" onClick={handleEdit}><Pencil/></Button>}
                     </CardTitle>
                     <p className="flex flex-row items-center gap-2"><Mail size={15}/> {obj.email ?? "Unknown"}</p>

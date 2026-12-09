@@ -33,7 +33,7 @@ export function ParticipationDetailsPage({part, contacts, attachments}: Particip
             {/* Program Participations */} 
             <Card>
                 <CardContent>
-                    <CardTitle>Involved Students</CardTitle>
+                    <CardTitle className="font-bold font-lora">Involved Students</CardTitle>
                     <DataTable columns={studentColumns} data={contacts} paginationEnabled={false} visibleRows={5}/>  
                 </CardContent>
             </Card>

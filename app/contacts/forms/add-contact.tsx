@@ -104,7 +104,7 @@ export function AddContactForm({
                 <OrganizationSearch />
             </Field>
 
-            <Button type="submit">Submit</Button>
+            <Button variant="default2" type="submit">Submit</Button>
         </form>
     )
 }

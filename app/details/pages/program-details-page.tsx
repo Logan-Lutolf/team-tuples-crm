@@ -14,7 +14,7 @@ export function ProgramDetailsPage({program}: ProgramDetailsPageProps) {
         
             <Card>
                 <CardHeader>
-                    <CardTitle>Description</CardTitle>
+                    <CardTitle className="font-bold font-lora">Description</CardTitle>
                 </CardHeader>
                 <CardContent>{program.description}</CardContent>
             </Card>
