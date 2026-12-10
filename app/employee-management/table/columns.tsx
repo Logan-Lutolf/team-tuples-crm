@@ -5,7 +5,7 @@ import { createColumnHelper } from "@tanstack/react-table"
 import { type DataTableFeatures } from "../../../components/ui/data-table-features"
 import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
-import { nameInitials } from "@/lib/utils"
+import { camelCaseIt, nameInitials } from "@/lib/utils"
 import { EmployeePerson } from '@/app/types'
 import { PageActionLink } from '@/components/records/page-action-link'
 import { Trash } from 'lucide-react'
@@ -29,6 +29,7 @@ export const columns = columnHelper.columns([
         },
     }),
     columnHelper.accessor("person.name", {
+        id: "name",
         header: "Name",
         cell: ({ row }) => <RecordLink type="employees" id={row.original.person.id}>{row.original.person.name}</RecordLink>,
     }),
@@ -39,8 +40,9 @@ export const columns = columnHelper.columns([
         header: "Roles",
         cell: ({ row }) => {
             return (
+                
                 <div className="flex flex-wrap justify-center gap-1">
-                    {row.original.employee.role.map(role => <Badge key={role} variant="outline" className="max-w-full whitespace-normal break-words">{role.replaceAll('_', ' ')}</Badge>)}
+                    {row.original.employee.role.map(role => <span key={role}  className="bg-sage text-primary px-2 py-0.5 text-sm">{camelCaseIt(role)}</span>)}
                 </div>
 
             )

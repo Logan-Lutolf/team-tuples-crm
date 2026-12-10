@@ -39,7 +39,7 @@ export async function EmployeeTableContainer({search, cursor, dir} : EmployeeTab
 
     return (
         <>
-            <DataTable columns={columns} data={employees} />
+            <DataTable columns={columns} data={employees} searchEnabled dataType="employees"/>
         </>
         
     )
